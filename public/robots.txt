@@ -1,0 +1,37 @@
+# Robots & AI crawlers policy — jeromelebel.com
+User-agent: *
+Allow: /
+Disallow: /stats/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /stats/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /stats/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /stats/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /stats/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /stats/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /stats/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /stats/
+
+Sitemap: https://jeromelebel.com/sitemap.xml
+# AI-readable portfolio summaries:
+# https://jeromelebel.com/llms.txt
+# https://jeromelebel.com/llms-full.txt

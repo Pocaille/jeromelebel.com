@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "generated": "2026-12-06",
+  "loopSeconds": 48,
+  "webgl": "WebGL2 / GLSL ES 3.00",
+  "uniforms": {
+    "u_resolution": "vec2, taille du canvas en pixels",
+    "u_time": "float, secondes",
+    "u_mouse": "vec2, 0..1 (y vers le haut), subtil ; optionnel",
+    "u_intensity": "float, 0..1, atténue sous du texte"
+  },
+  "intensityNote": "recommendedIntensity = valeur donnant un contraste ≥ 4.5:1 entre le texte recommandé et le 97e centile de luminance de l'image (mesuré sur une image à t=8 s).",
+  "costNote": "relativeCost : salt = 1, mesuré sur CPU (SwiftShader) donc indicatif seulement ; la performance sur vrai GPU n'a pas été mesurée.",
+  "shaders": [
+    {
+      "id": "dither-coast",
+      "name": "Dither Coast",
+      "file": "dither-coast.frag",
+      "description": "Vol bas au-dessus d'une côte océanique violette, soleil couchant corail et silhouettes de falaises, en gros pixels tramés façon PS1.",
+      "descriptionEn": "Low flyby over a purple dithered ocean coast at sunset, coral sun and cliff silhouettes, PS1-style chunky pixels.",
+      "palette": {
+        "bg": "#000019",
+        "primary": "#292973",
+        "accent": "#F78463",
+        "secondary": "#7B4A9C",
+        "textRecommended": "#FFEFB5",
+        "ramp": [
+          "#000019",
+          "#292973",
+          "#7B4A9C",
+          "#F78463",
+          "#FFEFB5"
+        ]
+      },
+      "recommendedScale": 0.5,
+      "recommendedIntensity": 0.65,
+      "dimmedMeanColor": "#201A41",
+      "virtualWidth": 320,
+      "loopSeconds": 48,
+      "relativeCost": 1.9,
+      "source": {
+        "look": "dither-coast",
+        "version": "v1",
+        "preset": "start"
+      },
+      "notes": [
+        "Preset « start » figé ; tous les réglages sont des constantes en tête de fichier ; beat/BPM/audio retirés (beatAmount valait déjà 0).",
+        "Boucle parfaite de 48 s (l'original : 32 s à 120 BPM) ; u_time peut être ramené modulo un multiple de 48 sans saut visible.",
+        "Grille de pixels tramés reconstruite depuis le canvas (VIRTUAL_WIDTH, réglable) ; trame PS1 Bayer 4×4 en 5 bits conservée.",
+        "Retirés : mode dôme, objectif, bloom/grain/vignette, chaîne post ; caméra Flyby simplifiée.",
+        "u_mouse : parallaxe subtile (±0.10 rad lacet, ±0.05 rad tangage) ; (0,0) = neutre ; fovFit() resserre le champ en portrait.",
+        "u_intensity multiplie la couleur finale (0 = noir, 1 = plein).",
+        "Autres styles du look conservés via la constante styleMode (testés à la compilation) ; styleMode 0 utilisé."
+      ]
+    },
+    {
+      "id": "ember-thundra",
+      "name": "Ember Thundra",
+      "file": "ember-thundra.frag",
+      "description": "Toundra enneigée bleue sous un ciel de braise : collines tramées, neige qui dérive et soleil orange bas sur l'horizon.",
+      "descriptionEn": "Blue snowy tundra under an ember-orange sky: dithered hills, drifting snow and a low orange sun.",
+      "palette": {
+        "bg": "#08103A",
+        "primary": "#214A9C",
+        "accent": "#F76B19",
+        "secondary": "#5A9CE6",
+        "textRecommended": "#FFFFCE",
+        "ramp": [
+          "#08103A",
+          "#214A9C",
+          "#5A9CE6",
+          "#F76B19",
+          "#FFC55A"
+        ]
+      },
+      "recommendedScale": 0.5,
+      "recommendedIntensity": 0.55,
+      "dimmedMeanColor": "#3D3A4B",
+      "virtualWidth": 512,
+      "loopSeconds": 48,
+      "relativeCost": 2.2,
+      "source": {
+        "look": "ember-tundra-dither",
+        "version": "v1",
+        "preset": "start"
+      },
+      "notes": [
+        "Preset « start » figé ; tous les réglages sont des constantes en tête de fichier ; beat/BPM/audio retirés (beatAmount valait déjà 0).",
+        "Boucle parfaite de 48 s (l'original : 32 s à 120 BPM) ; u_time peut être ramené modulo un multiple de 48 sans saut visible.",
+        "Grille de pixels tramés reconstruite depuis le canvas (VIRTUAL_WIDTH, réglable) ; trame PS1 Bayer 4×4 en 5 bits conservée.",
+        "Retirés : mode dôme, objectif, bloom/grain/vignette, chaîne post ; caméra Flyby simplifiée.",
+        "u_mouse : parallaxe subtile (±0.10 rad lacet, ±0.05 rad tangage) ; (0,0) = neutre ; fovFit() resserre le champ en portrait.",
+        "u_intensity multiplie la couleur finale (0 = noir, 1 = plein).",
+        "Autres styles conservés via styleMode (testés à la compilation) ; styleMode 0 utilisé."
+      ]
+    },
+    {
+      "id": "salt-flats-dither",
+      "name": "Salt Flats Dither",
+      "file": "salt-flats-dither.frag",
+      "description": "Désert de sel craquelé aux tons orange brûlé et ambre, monolithes au loin et gros soleil crème, en trame ordonnée.",
+      "descriptionEn": "Cracked salt flats in burnt orange and amber, distant monoliths and a big cream sun, ordered dither.",
+      "palette": {
+        "bg": "#100008",
+        "primary": "#DE6319",
+        "accent": "#FFC563",
+        "secondary": "#732110",
+        "textRecommended": "#FFFFDE",
+        "ramp": [
+          "#100008",
+          "#732110",
+          "#DE6319",
+          "#FFC563",
+          "#FFFFDE"
+        ]
+      },
+      "recommendedScale": 0.75,
+      "recommendedIntensity": 0.45,
+      "dimmedMeanColor": "#5E3618",
+      "virtualWidth": 320,
+      "loopSeconds": 48,
+      "relativeCost": 1.0,
+      "source": {
+        "look": "salt-flats-dither",
+        "version": "v1",
+        "preset": "start"
+      },
+      "notes": [
+        "Preset « start » figé ; tous les réglages sont des constantes en tête de fichier ; beat/BPM/audio retirés (beatAmount valait déjà 0).",
+        "Boucle parfaite de 48 s (l'original : 32 s à 120 BPM) ; u_time peut être ramené modulo un multiple de 48 sans saut visible.",
+        "Grille de pixels tramés reconstruite depuis le canvas (VIRTUAL_WIDTH, réglable) ; trame PS1 Bayer 4×4 en 5 bits conservée.",
+        "Retirés : mode dôme, objectif, bloom/grain/vignette, chaîne post ; caméra Flyby simplifiée.",
+        "u_mouse : parallaxe subtile (±0.10 rad lacet, ±0.05 rad tangage) ; (0,0) = neutre ; fovFit() resserre le champ en portrait.",
+        "u_intensity multiplie la couleur finale (0 = noir, 1 = plein).",
+        "Une grande dalle passe près de la caméra vers t≈13–15 s de chaque boucle (décor, pas un flash)."
+      ]
+    },
+    {
+      "id": "dune-dither",
+      "name": "dune-dither",
+      "file": "dune-dither.frag",
+      "description": "Marche lente entre des dunes rouille avec ruines éparses, palette de 4 teintes (prune, rouille, orange, crème) tramée en pixels.",
+      "descriptionEn": "Slow walk through rust-colored dunes with scattered ruins, a 4-tone dithered palette (plum, rust, orange, cream).",
+      "palette": {
+        "bg": "#191919",
+        "primary": "#943A19",
+        "accent": "#E67B3A",
+        "secondary": "#9C4219",
+        "textRecommended": "#FFFFE6",
+        "ramp": [
+          "#191919",
+          "#943A19",
+          "#E67B3A",
+          "#FFE6B5",
+          "#FFFFE6"
+        ]
+      },
+      "recommendedScale": 0.4,
+      "recommendedIntensity": 0.45,
+      "dimmedMeanColor": "#462919",
+      "virtualWidth": 256,
+      "loopSeconds": 48,
+      "relativeCost": 7.4,
+      "source": {
+        "look": "dune-dither",
+        "version": "v2",
+        "preset": "start"
+      },
+      "notes": [
+        "Preset « start » figé ; tous les réglages sont des constantes en tête de fichier ; beat/BPM/audio retirés (beatAmount valait déjà 0).",
+        "Boucle parfaite de 48 s (l'original : 32 s à 120 BPM) ; u_time peut être ramené modulo un multiple de 48 sans saut visible.",
+        "Grille de pixels tramés reconstruite depuis le canvas (VIRTUAL_WIDTH, réglable) ; trame PS1 Bayer 4×4 en 5 bits conservée.",
+        "Retirés : mode dôme, objectif, bloom/grain/vignette, chaîne post ; caméra Flyby simplifiée.",
+        "u_mouse : parallaxe subtile (±0.10 rad lacet, ±0.05 rad tangage) ; (0,0) = neutre ; fovFit() resserre le champ en portrait.",
+        "u_intensity multiplie la couleur finale (0 = noir, 1 = plein).",
+        "March allégé (120 pas), texel le plus proche, sans tremblement PS1 ni mapping affine, portée FAR 40 : le plus coûteux des 4, échelle 0.4 conseillée."
+      ]
+    }
+  ]
+}
