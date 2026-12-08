@@ -7,7 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE_ORIGIN = 'https://jeromelebel.com';
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/brand/yt-demo-2026.jpg`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/brand/og-cover.jpg`;
+const DEMO_VIDEO_THUMBNAIL = `${SITE_ORIGIN}/assets/brand/yt-demo-2026.jpg`;
 
 function escapeHtml(str) {
   return String(str)
@@ -240,7 +241,10 @@ function renderHtml(template, meta) {
   const title = escapeHtml(meta.title);
   const desc = escapeHtml(meta.description);
   const canonical = escapeHtml(meta.canonical);
-  const ogImage = escapeHtml(meta.ogImage || DEFAULT_OG_IMAGE);
+  const rawOgImage = meta.ogImage || DEFAULT_OG_IMAGE;
+  const ogImage = escapeHtml(rawOgImage);
+  const ogImageType = rawOgImage.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+  const isDefaultOg = rawOgImage === DEFAULT_OG_IMAGE;
   const altFr = escapeHtml(meta.canonical);
   const altEn = escapeHtml(`${meta.canonical}${meta.canonical.includes('?') ? '&' : '?'}lang=en`);
 
@@ -269,6 +273,34 @@ function renderHtml(template, meta) {
   html = html.replace(
     /<meta\s+property="og:image"[^>]*>/,
     `<meta property="og:image" content="${ogImage}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:secure_url"[^>]*>/,
+    `<meta property="og:image:secure_url" content="${ogImage}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:type"[^>]*>/,
+    `<meta property="og:image:type" content="${ogImageType}" />`
+  );
+  if (!isDefaultOg) {
+    html = html.replace(/\s*<meta\s+property="og:image:width"[^>]*>/, '');
+    html = html.replace(/\s*<meta\s+property="og:image:height"[^>]*>/, '');
+  }
+  html = html.replace(
+    /<meta\s+property="og:image:alt"[^>]*>/,
+    `<meta property="og:image:alt" content="${title}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"[^>]*>/,
+    `<meta name="twitter:title" content="${title}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[^>]*>/,
+    `<meta name="twitter:description" content="${desc}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"[^>]*>/,
+    `<meta name="twitter:image" content="${ogImage}" />`
   );
 
   if (meta.jsonLd) {
@@ -589,7 +621,7 @@ async function main() {
     '@type': 'VideoObject',
     name: SITE_CONTENT.home.demoVideo.title.fr,
     description: SITE_CONTENT.home.summaryLine.fr,
-    thumbnailUrl: [DEFAULT_OG_IMAGE],
+    thumbnailUrl: [DEMO_VIDEO_THUMBNAIL],
     embedUrl: `https://www.youtube-nocookie.com/embed/${SITE_CONTENT.home.demoVideo.youtubeId}`,
     contentUrl: `https://www.youtube.com/watch?v=${SITE_CONTENT.home.demoVideo.youtubeId}`,
     url: `${SITE_ORIGIN}/`,

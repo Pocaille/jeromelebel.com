@@ -39,7 +39,7 @@ const ShaderPusherView = lazy(loadShaderPusherView);
 const LANG_STORAGE_KEY = 'jl_portfolio_lang';
 const FX_STORAGE_KEY = 'jl_portfolio_fx';
 const SITE_ORIGIN = 'https://jeromelebel.com';
-const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/brand/yt-demo-2026.jpg`;
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/brand/og-cover.jpg`;
 
 interface ParsedLocation {
   route: RouteId;
@@ -356,6 +356,11 @@ export function App() {
     );
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage);
+    setMetaTag('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', ogImage);
+    setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', pageTitle);
+    setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
+    setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
     setCanonicalLink(canonicalUrl);
   }, [route, projectId, unknownPath, lang]);
 
