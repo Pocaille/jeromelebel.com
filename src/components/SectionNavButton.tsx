@@ -1,8 +1,135 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Lang } from '../data/content';
 
 const CIPHER_GLYPHS = '/+=*<>#01:;';
 const DECODE_DURATION_MS = 185;
+
+type SweepDirection = 'ltr' | 'rtl';
+type HorizontalEdge = 'left' | 'right';
+
+let pointerListenerCount = 0;
+let lastMouseX: number | null = null;
+let lastMouseTime = 0;
+let lastMouseDeltaX = 0;
+
+function handleWindowPointerMove(e: PointerEvent) {
+  if (e.pointerType !== 'mouse') return;
+  const now = performance.now();
+  if (lastMouseX !== null && now - lastMouseTime < 250) {
+    const dx = e.clientX - lastMouseX;
+    if (Math.abs(dx) >= 1) {
+      lastMouseDeltaX = dx;
+    }
+  } else {
+    lastMouseDeltaX = 0;
+  }
+  lastMouseX = e.clientX;
+  lastMouseTime = now;
+}
+
+function usePointerDirectionTracker() {
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (pointerListenerCount === 0) {
+      window.addEventListener('pointermove', handleWindowPointerMove, {
+        passive: true,
+      });
+    }
+    pointerListenerCount += 1;
+    return () => {
+      pointerListenerCount = Math.max(0, pointerListenerCount - 1);
+      if (pointerListenerCount === 0) {
+        window.removeEventListener('pointermove', handleWindowPointerMove);
+      }
+    };
+  }, []);
+}
+
+function detectEntryDirection(
+  e: ReactPointerEvent<HTMLElement>,
+  el: HTMLElement | null
+): SweepDirection {
+  const rect = el?.getBoundingClientRect();
+
+  // 1. Direct pointer transition from another nav button
+  if (rect && e.relatedTarget instanceof Element) {
+    const fromBtn = e.relatedTarget.closest('.nav-fx-btn');
+    if (fromBtn && fromBtn !== el) {
+      const fromRect = fromBtn.getBoundingClientRect();
+      const fromCenter = fromRect.left + fromRect.width / 2;
+      const curCenter = rect.left + rect.width / 2;
+      if (Math.abs(fromCenter - curCenter) > 4) {
+        return fromCenter > curCenter ? 'rtl' : 'ltr';
+      }
+    }
+  }
+
+  // 2. Recent horizontal mouse velocity (handles fast sweeps across gaps)
+  const now = performance.now();
+  if (lastMouseX !== null && now - lastMouseTime < 250) {
+    const dx = e.clientX - lastMouseX;
+    const effectiveDx = Math.abs(dx) >= 2 ? dx : lastMouseDeltaX;
+    if (Math.abs(effectiveDx) >= 2) {
+      return effectiveDx < 0 ? 'rtl' : 'ltr';
+    }
+  }
+
+  // 3. Vertical entry fallback: compare entry point to button midpoint
+  if (rect) {
+    return e.clientX >= rect.left + rect.width / 2 ? 'rtl' : 'ltr';
+  }
+
+  return 'ltr';
+}
+
+function detectExitEdge(
+  e: ReactPointerEvent<HTMLElement>,
+  el: HTMLElement | null
+): HorizontalEdge {
+  const rect = el?.getBoundingClientRect();
+
+  // 1. Direct pointer transition to another nav button: retract toward it
+  if (rect && e.relatedTarget instanceof Element) {
+    const toBtn = e.relatedTarget.closest('.nav-fx-btn');
+    if (toBtn && toBtn !== el) {
+      const toRect = toBtn.getBoundingClientRect();
+      const toCenter = toRect.left + toRect.width / 2;
+      const curCenter = rect.left + rect.width / 2;
+      if (Math.abs(toCenter - curCenter) > 4) {
+        return toCenter > curCenter ? 'right' : 'left';
+      }
+    }
+  }
+
+  // 2. Compare exit point to button edges / midpoint
+  if (rect) {
+    if (e.clientX <= rect.left + 4) return 'left';
+    if (e.clientX >= rect.right - 4) return 'right';
+    return e.clientX >= rect.left + rect.width / 2 ? 'right' : 'left';
+  }
+
+  return 'left';
+}
+
+function applySweepDataset(
+  el: HTMLElement | null,
+  direction: SweepDirection,
+  laserOrigin?: HorizontalEdge
+) {
+  if (!el) return;
+  el.dataset.sweep = direction;
+  if (laserOrigin) {
+    el.dataset.laserOrigin = laserOrigin;
+  }
+}
+
+function restartBurstClass(el: HTMLElement | null) {
+  if (!el) return;
+  el.classList.remove('is-bursting');
+  void el.offsetWidth;
+  el.classList.add('is-bursting');
+}
 
 function useCipherBurst(goalText: string) {
   const [displayText, setDisplayText] = useState(goalText);
@@ -12,6 +139,7 @@ function useCipherBurst(goalText: string) {
   const rafRef = useRef<number | null>(null);
   const burstTimerRef = useRef<number | null>(null);
   const goalRef = useRef(goalText);
+  const sweepDirRef = useRef<SweepDirection>('ltr');
 
   goalRef.current = goalText;
 
@@ -27,9 +155,16 @@ function useCipherBurst(goalText: string) {
   }, []);
 
   const triggerBurstTo = useCallback(
-    (nextTarget?: string, durationMs = DECODE_DURATION_MS) => {
+    (
+      nextTarget?: string,
+      durationMs = DECODE_DURATION_MS,
+      direction?: SweepDirection
+    ) => {
       const target = nextTarget ?? goalRef.current;
       goalRef.current = target;
+      const activeDirection = direction ?? sweepDirRef.current;
+      sweepDirRef.current = activeDirection;
+      applySweepDataset(elRef.current, activeDirection);
 
       if (
         typeof window === 'undefined' ||
@@ -41,8 +176,7 @@ function useCipherBurst(goalText: string) {
 
       stopAnimation();
 
-      setBursting(false);
-      void elRef.current?.offsetWidth;
+      restartBurstClass(elRef.current);
       setBursting(true);
 
       burstTimerRef.current = window.setTimeout(() => {
@@ -51,8 +185,6 @@ function useCipherBurst(goalText: string) {
       }, 230);
 
       const start = performance.now();
-      const chars = Array.from(target);
-      const len = chars.length;
       let tick = 0;
 
       const step = (now: number) => {
@@ -68,6 +200,7 @@ function useCipherBurst(goalText: string) {
 
         const activeGoal = Array.from(goalRef.current);
         const activeLen = activeGoal.length;
+        const denom = Math.max(1, activeLen - 1);
         let next = '';
 
         for (let i = 0; i < activeLen; i += 1) {
@@ -76,14 +209,15 @@ function useCipherBurst(goalText: string) {
             next += ch;
             continue;
           }
-          const threshold = (i / Math.max(1, len - 1)) * 0.66;
+          const orderIdx = activeDirection === 'rtl' ? activeLen - 1 - i : i;
+          const threshold = (orderIdx / denom) * 0.66;
           if (progress >= threshold + 0.34) {
             next += ch;
           } else if (progress >= threshold - 0.14) {
-            const glyphIdx = (i * 7 + tick * 3) % CIPHER_GLYPHS.length;
+            const glyphIdx = (orderIdx * 7 + tick * 3) % CIPHER_GLYPHS.length;
             next += CIPHER_GLYPHS[glyphIdx];
           } else {
-            const glyphIdx = (i * 5 + tick * 2) % CIPHER_GLYPHS.length;
+            const glyphIdx = (orderIdx * 5 + tick * 2) % CIPHER_GLYPHS.length;
             next += CIPHER_GLYPHS[glyphIdx];
           }
         }
@@ -135,6 +269,7 @@ export function SectionNavButton({
   onNavigate,
   onPreload,
 }: SectionNavButtonProps) {
+  usePointerDirectionTracker();
   const targetText = lang === 'fr' ? fr : en;
   const {
     displayText,
@@ -174,13 +309,21 @@ export function SectionNavButton({
       onPointerEnter={(e) => {
         onPreload?.();
         if (e.pointerType === 'mouse') {
-          triggerBurstTo(targetText);
+          const dir = detectEntryDirection(e, elRef.current);
+          applySweepDataset(elRef.current, dir, dir === 'rtl' ? 'right' : 'left');
+          triggerBurstTo(targetText, DECODE_DURATION_MS, dir);
+        }
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse' && elRef.current) {
+          elRef.current.dataset.laserOrigin = detectExitEdge(e, elRef.current);
         }
       }}
       onFocus={(e) => {
         onPreload?.();
         if (e.currentTarget.matches(':focus-visible')) {
-          triggerBurstTo(targetText);
+          applySweepDataset(elRef.current, 'ltr', 'left');
+          triggerBurstTo(targetText, DECODE_DURATION_MS, 'ltr');
         }
       }}
       onClick={(e) => {
@@ -228,6 +371,7 @@ export function BrandNavButton({
   isCurrent,
   onNavigateHome,
 }: BrandNavButtonProps) {
+  usePointerDirectionTracker();
   const hoverLabel = lang === 'fr' ? hoverFr : hoverEn;
   const [hoveredDesktop, setHoveredDesktop] = useState(false);
 
@@ -241,12 +385,14 @@ export function BrandNavButton({
     stopAnimation,
     triggerBurstTo,
   } = useCipherBurst(activeGoal);
+  const hoveredDesktopRef = useRef(hoveredDesktop);
+  hoveredDesktopRef.current = hoveredDesktop;
 
   useEffect(() => {
     stopAnimation();
     setBursting(false);
-    setDisplayText(hoveredDesktop ? hoverLabel : brandName);
-  }, [lang, hoverLabel, brandName, hoveredDesktop, stopAnimation, setBursting, setDisplayText]);
+    setDisplayText(hoveredDesktopRef.current ? hoverLabel : brandName);
+  }, [lang, hoverLabel, brandName, stopAnimation, setBursting, setDisplayText]);
 
   const canMorphDesktop = () =>
     typeof window !== 'undefined' &&
@@ -266,20 +412,28 @@ export function BrandNavButton({
       aria-label={`${brandName} — ${hoverLabel}`}
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse' && canMorphDesktop()) {
+          const dir = detectEntryDirection(e, elRef.current);
+          applySweepDataset(elRef.current, dir, dir === 'rtl' ? 'right' : 'left');
           setHoveredDesktop(true);
-          triggerBurstTo(hoverLabel, 175);
+          triggerBurstTo(hoverLabel, 175, dir);
         }
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse' && hoveredDesktop) {
-          setHoveredDesktop(false);
-          triggerBurstTo(brandName, 145);
+        if (e.pointerType === 'mouse' && elRef.current) {
+          const exitEdge = detectExitEdge(e, elRef.current);
+          elRef.current.dataset.laserOrigin = exitEdge;
+          if (hoveredDesktop) {
+            const exitDir: SweepDirection = exitEdge === 'left' ? 'rtl' : 'ltr';
+            setHoveredDesktop(false);
+            triggerBurstTo(brandName, 145, exitDir);
+          }
         }
       }}
       onFocus={(e) => {
         if (e.currentTarget.matches(':focus-visible') && canMorphDesktop()) {
+          applySweepDataset(elRef.current, 'ltr', 'left');
           setHoveredDesktop(true);
-          triggerBurstTo(hoverLabel, 175);
+          triggerBurstTo(hoverLabel, 175, 'ltr');
         }
       }}
       onBlur={() => {
@@ -323,11 +477,17 @@ interface LangNavButtonProps {
 }
 
 export function LangNavButton({ lang, ariaLabel, onToggle }: LangNavButtonProps) {
+  usePointerDirectionTracker();
   const [bursting, setBursting] = useState(false);
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const timerRef = useRef<number | null>(null);
+  const sweepDirRef = useRef<SweepDirection>('ltr');
 
-  const fireBurst = () => {
+  const fireBurst = (direction?: SweepDirection) => {
+    const activeDirection = direction ?? sweepDirRef.current;
+    sweepDirRef.current = activeDirection;
+    applySweepDataset(btnRef.current, activeDirection);
+
     if (
       typeof window === 'undefined' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -337,8 +497,7 @@ export function LangNavButton({ lang, ariaLabel, onToggle }: LangNavButtonProps)
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
-    setBursting(false);
-    void btnRef.current?.offsetWidth;
+    restartBurstClass(btnRef.current);
     setBursting(true);
     timerRef.current = window.setTimeout(() => {
       setBursting(false);
@@ -367,7 +526,20 @@ export function LangNavButton({ lang, ariaLabel, onToggle }: LangNavButtonProps)
       }}
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse') {
-          fireBurst();
+          const dir = detectEntryDirection(e, btnRef.current);
+          applySweepDataset(btnRef.current, dir, dir === 'rtl' ? 'right' : 'left');
+          fireBurst(dir);
+        }
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse' && btnRef.current) {
+          btnRef.current.dataset.laserOrigin = detectExitEdge(e, btnRef.current);
+        }
+      }}
+      onFocus={(e) => {
+        if (e.currentTarget.matches(':focus-visible')) {
+          applySweepDataset(btnRef.current, 'ltr', 'left');
+          fireBurst('ltr');
         }
       }}
       aria-label={ariaLabel}
