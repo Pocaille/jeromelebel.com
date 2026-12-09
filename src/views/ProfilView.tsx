@@ -217,7 +217,7 @@ export function ProfilView({ lang, onNavigateHub, buildHref }: ProfilViewProps) 
               rel="noopener noreferrer"
               className="contact-social-link"
             >
-              XN Québec ↗
+              {lang === 'fr' ? 'Membre XN Québec ↗' : 'XN Québec Member ↗'}
             </a>
             <a
               href={CONTACT_INFO.acreaUrl}
