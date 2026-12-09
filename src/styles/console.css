@@ -1923,7 +1923,8 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 34px;
+  z-index: 2;
+  width: 36px;
   height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1936,6 +1937,7 @@ body {
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
@@ -1947,16 +1949,23 @@ body {
   right: 8px;
 }
 
-.case-album-nav:hover {
+.case-album-nav:hover,
+.case-album-nav:focus-visible {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #111115;
+}
+
+.case-album-nav:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 2px;
 }
 
 .case-album-counter {
   position: absolute;
   right: 8px;
   bottom: 8px;
+  z-index: 2;
   padding: 2px 8px;
   background-color: rgba(0, 0, 0, 0.78);
   border: 1px solid var(--accent-border);
@@ -1966,6 +1975,7 @@ body {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text-main);
+  pointer-events: none;
 }
 
 .case-album-bar {

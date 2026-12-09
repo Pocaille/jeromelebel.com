@@ -277,44 +277,11 @@ export function ShaderPusherView({
                   >
                     ›
                   </button>
-                  <span className="case-album-counter" aria-hidden="true">
+                  <span className="case-album-counter" aria-live="polite">
                     {safeIdx + 1} / {totalShots}
                   </span>
                 </div>
                 <p className="case-album-caption">{currentShot.caption[lang]}</p>
-                <div
-                  className="case-album-strip"
-                  role="group"
-                  aria-label={
-                    lang === 'fr' ? 'Captures ShaderPusher' : 'ShaderPusher screenshots'
-                  }
-                >
-                  {SHADERPUSHER_SCREENSHOTS.map((shot, idx) => (
-                    <button
-                      key={shot.id}
-                      type="button"
-                      className={`case-album-thumb-btn ${
-                        idx === safeIdx ? 'is-active' : ''
-                      }`}
-                      aria-pressed={idx === safeIdx}
-                      aria-label={shot.label[lang]}
-                      onClick={() => setAlbumIdx(idx)}
-                    >
-                      <img
-                        src={shot.thumbSrc ?? shot.src}
-                        alt=""
-                        className="case-album-thumb-img"
-                        style={
-                          shot.thumbPosition
-                            ? { objectPosition: shot.thumbPosition }
-                            : undefined
-                        }
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  ))}
-                </div>
               </div>
             </div>
           </div>

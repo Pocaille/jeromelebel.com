@@ -259,6 +259,8 @@ export function CaseStudyDialog({
                   const safeIdx = Math.min(activeGalleryIdx, totalSlides - 1);
                   const current = slides[safeIdx];
                   const isVideoSlide = current.kind === 'video';
+                  const hasVideoSlide = slides.some((s) => s.kind === 'video');
+                  const showStageOverlay = !(isVideoSlide && modalVideoPlaying);
 
                   const goToSlide = (nextIdx: number) => {
                     if (nextIdx !== safeIdx && modalVideoPlaying) {
@@ -269,7 +271,16 @@ export function CaseStudyDialog({
                   };
 
                   return (
-                    <div className="case-album">
+                    <div
+                      className="case-album"
+                      role="region"
+                      aria-roledescription="carousel"
+                      aria-label={
+                        lang === 'fr'
+                          ? `Galerie — ${project.title.fr}`
+                          : `Gallery — ${project.title.en}`
+                      }
+                    >
                       <div
                         className={`case-album-stage ${isVideoSlide ? 'is-video' : ''}`}
                       >
@@ -293,116 +304,121 @@ export function CaseStudyDialog({
                             decoding="async"
                           />
                         )}
+                        {showStageOverlay && (
+                          <>
+                            <button
+                              type="button"
+                              className="case-album-nav is-prev"
+                              onClick={() =>
+                                goToSlide(
+                                  (safeIdx - 1 + totalSlides) % totalSlides
+                                )
+                              }
+                              aria-label={
+                                lang === 'fr'
+                                  ? 'Média précédent'
+                                  : 'Previous media'
+                              }
+                              title={
+                                lang === 'fr'
+                                  ? 'Média précédent'
+                                  : 'Previous media'
+                              }
+                            >
+                              ‹
+                            </button>
+                            <button
+                              type="button"
+                              className="case-album-nav is-next"
+                              onClick={() =>
+                                goToSlide((safeIdx + 1) % totalSlides)
+                              }
+                              aria-label={
+                                lang === 'fr' ? 'Média suivant' : 'Next media'
+                              }
+                              title={
+                                lang === 'fr' ? 'Média suivant' : 'Next media'
+                              }
+                            >
+                              ›
+                            </button>
+                            <span
+                              className="case-album-counter"
+                              aria-live="polite"
+                            >
+                              {safeIdx + 1} / {totalSlides}
+                            </span>
+                          </>
+                        )}
                       </div>
-                      <div className="case-album-bar">
-                        <p className="case-album-caption">
-                          {current.kind === 'video'
-                            ? current.caption[lang]
-                            : current.alt[lang]}
-                        </p>
-                        <div className="case-album-controls">
-                          <button
-                            type="button"
-                            className="sp-album-ctrl-btn"
-                            onClick={() =>
-                              goToSlide(
-                                (safeIdx - 1 + totalSlides) % totalSlides
-                              )
+                      <p className="case-album-caption">
+                        {current.kind === 'video'
+                          ? current.caption[lang]
+                          : current.alt[lang]}
+                      </p>
+                      {hasVideoSlide && (
+                        <div
+                          className="case-album-strip"
+                          role="group"
+                          aria-label={
+                            lang === 'fr'
+                              ? 'Médias du projet'
+                              : 'Project media'
+                          }
+                        >
+                          {slides.map((slide, idx) => {
+                            const isActive = idx === safeIdx;
+                            if (slide.kind === 'video') {
+                              return (
+                                <button
+                                  key={`vid-${slide.youtubeId}-${idx}`}
+                                  type="button"
+                                  className={`case-album-thumb-btn is-video-thumb ${
+                                    isActive ? 'is-active' : ''
+                                  }`}
+                                  aria-pressed={isActive}
+                                  aria-label={slide.caption[lang]}
+                                  onClick={() => goToSlide(idx)}
+                                >
+                                  <img
+                                    src={slide.poster}
+                                    alt=""
+                                    className="case-album-thumb-img"
+                                    loading="lazy"
+                                    decoding="async"
+                                  />
+                                  <span
+                                    className="case-album-thumb-play"
+                                    aria-hidden="true"
+                                  >
+                                    ▶
+                                  </span>
+                                </button>
+                              );
                             }
-                            aria-label={
-                              lang === 'fr'
-                                ? 'Média précédent'
-                                : 'Previous media'
-                            }
-                            title={
-                              lang === 'fr'
-                                ? 'Média précédent'
-                                : 'Previous media'
-                            }
-                          >
-                            ‹
-                          </button>
-                          <span className="sp-album-counter" aria-live="polite">
-                            {safeIdx + 1} / {totalSlides}
-                          </span>
-                          <button
-                            type="button"
-                            className="sp-album-ctrl-btn"
-                            onClick={() =>
-                              goToSlide((safeIdx + 1) % totalSlides)
-                            }
-                            aria-label={
-                              lang === 'fr' ? 'Média suivant' : 'Next media'
-                            }
-                            title={
-                              lang === 'fr' ? 'Média suivant' : 'Next media'
-                            }
-                          >
-                            ›
-                          </button>
-                        </div>
-                      </div>
-                      <div
-                        className="case-album-strip"
-                        role="group"
-                        aria-label={
-                          lang === 'fr'
-                            ? 'Médias du projet'
-                            : 'Project media'
-                        }
-                      >
-                        {slides.map((slide, idx) => {
-                          const isActive = idx === safeIdx;
-                          if (slide.kind === 'video') {
                             return (
                               <button
-                                key={`vid-${slide.youtubeId}-${idx}`}
+                                key={`img-${slide.src}-${idx}`}
                                 type="button"
-                                className={`case-album-thumb-btn is-video-thumb ${
+                                className={`case-album-thumb-btn ${
                                   isActive ? 'is-active' : ''
                                 }`}
                                 aria-pressed={isActive}
-                                aria-label={slide.caption[lang]}
+                                aria-label={slide.alt[lang]}
                                 onClick={() => goToSlide(idx)}
                               >
                                 <img
-                                  src={slide.poster}
+                                  src={slide.src}
                                   alt=""
                                   className="case-album-thumb-img"
                                   loading="lazy"
                                   decoding="async"
                                 />
-                                <span
-                                  className="case-album-thumb-play"
-                                  aria-hidden="true"
-                                >
-                                  ▶
-                                </span>
                               </button>
                             );
-                          }
-                          return (
-                            <button
-                              key={`img-${slide.src}-${idx}`}
-                              type="button"
-                              className={`case-album-thumb-btn ${
-                                isActive ? 'is-active' : ''
-                              }`}
-                              aria-pressed={isActive}
-                              aria-label={slide.alt[lang]}
-                              onClick={() => goToSlide(idx)}
-                            >
-                              <img
-                                src={slide.src}
-                                alt=""
-                                className="case-album-thumb-img"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </button>
-                          );
-                        })}
-                      </div>
+                          })}
+                        </div>
+                      )}
                     </div>
                   );
                 }
