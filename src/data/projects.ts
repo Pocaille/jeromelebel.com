@@ -216,6 +216,59 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       fr: 'Concert multimédia de l’Orchestre Portable de Jeux Vidéo, un ensemble d’une vingtaine de musiciens.',
       en: 'Multimedia concert by the Orchestre Portable de Jeux Vidéo, an ensemble of about twenty musicians.',
     },
+    thumbnailImg: '/assets/projects/opjv/01-opjv-orchestre-pixel.jpg',
+    cardThumbImg: '/assets/thumbs/opjv-card.jpg',
+    galleryImages: [
+      {
+        src: '/assets/projects/opjv/01-opjv-orchestre-pixel.jpg',
+        alt: {
+          fr: 'L’OPJV sur scène sous la projection vidéo rétro en direct — Photo : Yo Tidav',
+          en: 'OPJV on stage beneath the live retro game projection — Photo: Yo Tidav',
+        },
+      },
+      {
+        src: '/assets/projects/opjv/02-opjv-visuel-ile.jpg',
+        alt: {
+          fr: 'Séquence d’exploration insulaire synchronisée à l’orchestre — Captation vidéo : latrompette',
+          en: 'Island exploration sequence synchronized live with the orchestra — Video capture: latrompette',
+        },
+      },
+      {
+        src: '/assets/projects/opjv/03-opjv-carte-rpg.jpg',
+        alt: {
+          fr: 'Carte du monde RPG 16-bit projetée au-dessus des musiciens — Captation vidéo : latrompette',
+          en: '16-bit RPG world map projected above the musicians — Video capture: latrompette',
+        },
+      },
+      {
+        src: '/assets/projects/opjv/04-opjv-constellation.jpg',
+        alt: {
+          fr: 'Tableau atmosphérique de nuages et particules lumineuses — Captation vidéo : latrompette',
+          en: 'Atmospheric clouds and luminous particles sequence — Video capture: latrompette',
+        },
+      },
+      {
+        src: '/assets/projects/opjv/05-opjv-architecture-lumineuse.jpg',
+        alt: {
+          fr: 'Séquence architecturale et jeux d’éclairages scéniques — Captation vidéo : latrompette',
+          en: 'Architectural projection sequence with stage lighting — Video capture: latrompette',
+        },
+      },
+      {
+        src: '/assets/projects/opjv/06-opjv-orbe-lumineux.jpg',
+        alt: {
+          fr: 'Passage cinématique et faisceau lumineux sur grand écran — Captation vidéo : latrompette',
+          en: 'Cinematic sequence with luminous burst on the main screen — Video capture: latrompette',
+        },
+      },
+      {
+        src: '/assets/projects/opjv/07-opjv-explosion-finale.jpg',
+        alt: {
+          fr: 'Finale visuelle et vue d’ensemble de l’orchestre au Théâtre Plaza — Captation vidéo : latrompette',
+          en: 'Visual climax and angled stage view of the orchestra at Théâtre Plaza — Video capture: latrompette',
+        },
+      },
+    ],
     summary: {
       fr: 'J’ai préparé et mixé les séquences vidéo en direct pour suivre le tempo de l’OPJV.',
       en: 'I prepared the video sequences and mixed them live to follow the orchestra’s tempo.',
@@ -226,14 +279,23 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     tools: ['Resolume Arena', 'After Effects', 'Premiere Pro', 'DXV'],
     credits: {
-      fr: 'Direction du spectacle et montage initial : Olivier Guillemette (Colegram) · Direction technique du festival : Julien Bodart (CrazyCat Productions).',
-      en: 'Show direction & initial edit: Olivier Guillemette (Colegram) · Festival technical direction: Julien Bodart (CrazyCat Productions).',
+      fr: 'Direction du spectacle et montage initial : Olivier Guillemette (Colegram) · Direction technique du festival : Julien Bodart (CrazyCat Productions) · Photo : Yo Tidav · Captation vidéo : latrompette.',
+      en: 'Show direction & initial edit: Olivier Guillemette (Colegram) · Festival technical direction: Julien Bodart (CrazyCat Productions) · Photo: Yo Tidav · Video capture: latrompette.',
     },
     externalUrl: 'https://grosjoueurs.com/activite/lopjv-presente-odyssee-du-jeu-video',
     externalLabel: {
       fr: 'Page officielle Festival GrosJoueurs ↗',
       en: 'Official GrosJoueurs Festival page ↗',
     },
+    extraLinks: [
+      {
+        label: {
+          fr: 'Orchestre de Jeux Vidéo (OJV / OPJV) ↗',
+          en: 'Orchestre de Jeux Vidéo (OJV / OPJV) ↗',
+        },
+        url: 'https://www.orchestre-ojv.ca/',
+      },
+    ],
     schematic: 'concert-live',
   },
   {
@@ -2052,6 +2114,134 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
       {
         label: { fr: 'Apple Podcasts ↗', en: 'Apple Podcasts ↗' },
         url: 'https://podcasts.apple.com/ca/podcast/cism-89-3-rave-de-nuit/id1746127835',
+      },
+    ],
+    schematic: 'music-wave',
+  },
+  {
+    id: 'blade-place-versailles',
+    year: { fr: '2024', en: '2024' },
+    tags: {
+      fr: ['Happening', 'Datagram Radio', 'Héma-Québec', 'Twitch live'],
+      en: ['Happening', 'Datagram Radio', 'Héma-Québec', 'Twitch live'],
+    },
+    title: {
+      fr: 'La toune de Blade non-stop dans le parking de la Place Versailles',
+      en: 'Blade Theme Non-Stop in the Place Versailles Parking Lot',
+    },
+    venueOrContext: {
+      fr: 'Place Versailles, Montréal · 6 juillet 2024 · Datagram Radio (Cyre & Pocaille)',
+      en: 'Place Versailles, Montreal · July 6, 2024 · Datagram Radio (Cyre & Pocaille)',
+    },
+    formatSpec: {
+      fr: 'Happening extérieur en boucle & diffusion Twitch en direct · After-party non officiel de collecte de sang Héma-Québec',
+      en: 'Outdoor looping DJ happening & live Twitch broadcast · Unofficial Héma-Québec blood drive after-party',
+    },
+    // TODO: ajouter youtubeId dès que la vidéo 9:16 est publiée sur YouTube
+    thumbnailImg: '/assets/projects/blade-versailles/01-affiche-blade-place-versailles.jpg',
+    cardThumbImg: '/assets/thumbs/blade-versailles-card.jpg',
+    galleryImages: [
+      {
+        src: '/assets/projects/blade-versailles/01-affiche-blade-place-versailles.jpg',
+        alt: {
+          fr: 'Visuel officiel de l’événement — La toune de Blade non-stop dans le parking de la Place Versailles',
+          en: 'Official event artwork — Blade theme non-stop in the Place Versailles parking lot',
+        },
+      },
+      {
+        src: '/assets/projects/blade-versailles/02-don-de-sang-globule-versailles.jpg',
+        alt: {
+          fr: 'Don de sang au centre Globule de la Place Versailles (Héma-Québec) en prélude au happening',
+          en: 'Blood donation at Héma-Québec Globule Place Versailles ahead of the happening',
+        },
+      },
+      {
+        src: '/assets/projects/blade-versailles/03-parking-place-versailles.jpg',
+        alt: {
+          fr: 'Le stationnement mythique de la Place Versailles avant le coup d’envoi de 16 h 20',
+          en: 'The iconic Place Versailles parking lot ahead of the 4:20 PM kick-off',
+        },
+      },
+      {
+        src: '/assets/projects/blade-versailles/04-dj-decks-confusion-blade.jpg',
+        alt: {
+          fr: 'Contrôleur DJ chargé avec « Confusion — Dub Extended Edit » (The Pump Panel) sur les deux platines',
+          en: 'DJ controller loaded with “Confusion — Dub Extended Edit” (The Pump Panel) on both decks',
+        },
+      },
+      {
+        src: '/assets/projects/blade-versailles/05-rave-parking-speakers-pov.jpg',
+        alt: {
+          fr: 'Participants qui dansent devant les enceintes portatives face à la Place Versailles',
+          en: 'Attendees dancing in front of the portable speakers facing Place Versailles',
+        },
+      },
+      {
+        src: '/assets/projects/blade-versailles/06-parking-place-versailles-live.jpg',
+        alt: {
+          fr: 'Ambiance en direct dans le stationnement avec l’enseigne de la Place Versailles en arrière-plan',
+          en: 'Live atmosphere in the parking lot with the Place Versailles sign in the background',
+        },
+      },
+      {
+        src: '/assets/projects/blade-versailles/07-foule-parking-soleil.jpg',
+        alt: {
+          fr: 'Vue d’ensemble du groupe rassemblé autour du système de son nomade en fin d’après-midi',
+          en: 'Wide view of the crowd gathered around the portable sound rig in the afternoon sun',
+        },
+      },
+      {
+        src: '/assets/projects/blade-versailles/08-twitch-stream-datagram-radio.jpg',
+        alt: {
+          fr: 'Diffusion en direct sur Twitch (Datagram Radio) — nouveaux abonnés et rappels !hemaquebec dans le clavardage',
+          en: 'Live Twitch broadcast on Datagram Radio — new followers and !hemaquebec blood drive reminders in chat',
+        },
+      },
+    ],
+    summary: {
+      fr: 'Happening absurde et caritatif dans le stationnement de la Place Versailles : la pièce de Blade en boucle, diffusé en direct sur Twitch (Datagram Radio) pour promouvoir le don de sang chez Héma-Québec.',
+      en: 'Absurdist outdoor happening in the Place Versailles parking lot: the Blade club theme on loop, streamed live on Twitch (Datagram Radio) to promote blood donation with Héma-Québec.',
+    },
+    detail: {
+      fr: 'Organisé le 6 juillet 2024 avec Datagram Radio et Cyre, ce happening présenté comme l’after-party non officiel du centre de dons Globule de la Place Versailles consistait à faire jouer « Confusion (Pump Panel Reconstruction Mix) » — la célèbre toune de Blade — en boucle sur un système de son nomade, tout en diffusant l’événement en direct sur Twitch. Pensé à la fois pour encourager le don de sang estival auprès d’Héma-Québec et faire découvrir la chaîne Twitch de Datagram Radio, l’événement a généré 2 800 réponses sur Facebook et attiré de nouveaux abonnés autant sur place qu’en ligne.',
+      en: 'Organized on July 6, 2024 alongside Datagram Radio and Cyre, this guerrilla happening billed as the unofficial after-party for Héma-Québec’s Globule Versailles blood donor centre looped “Confusion (Pump Panel Reconstruction Mix)” — the iconic Blade club track — on a portable outdoor sound rig while broadcasting live on Twitch. Designed both to drive summer blood donations for Héma-Québec and grow Datagram Radio’s Twitch community, the event drew 2.8K responses on Facebook and brought a wave of new followers both on site and in the live chat.',
+    },
+    highlightsTitle: {
+      fr: 'Concept, portée & réalisation',
+      en: 'Concept, reach & execution',
+    },
+    highlights: {
+      fr: [
+        'Événement Facebook viral : 2 800 réponses (398 participants, 2 400 intéressés), alimenté par une campagne de memes sur mesure et un mashup Blade × jingle de la Place Versailles',
+        'Promotion du don de sang (Héma-Québec / Globule Versailles) : don préalable sur place, participants venus directement après leur don et commandes !hemaquebec en continu sur le stream',
+        'Diffusion nomade en direct sur Twitch (Datagram Radio) : installation autonome sur batterie (iPad, interface iRig Stream, enceintes portatives) générant une vague de nouveaux abonnés en direct',
+        'Hommage décalé au stationnement mythique de la Place Versailles avant sa démolition annoncée',
+      ],
+      en: [
+        'Viral Facebook event: 2.8K responses (398 going, 2.4K interested), fueled by custom meme promotion and a Blade × Place Versailles jingle mashup',
+        'Blood donation advocacy (Héma-Québec / Globule Versailles): pre-event donation, attendees arriving straight from donating, and continuous !hemaquebec callouts in stream chat',
+        'Portable live Twitch broadcast (Datagram Radio): battery-powered guerrilla rig (iPad, iRig Stream, portable speakers) bringing a surge of new channel followers live on air',
+        'Tongue-in-cheek tribute to the iconic Place Versailles parking lot ahead of its planned demolition',
+      ],
+    },
+    tools: ['Datagram Radio (Twitch)', 'Ableton Live / DJ', 'Setup nomade extérieur', 'Campagne virale & memes'],
+    credits: {
+      fr: 'Co-organisé par Datagram Radio, Cyre et Pocaille.',
+      en: 'Co-organized by Datagram Radio, Cyre, and Pocaille.',
+    },
+    externalUrl: 'https://www.facebook.com/events/789728383138320',
+    externalLabel: {
+      fr: 'Événement Facebook (2,8 k réponses) ↗',
+      en: 'Facebook Event (2.8K responses) ↗',
+    },
+    extraLinks: [
+      {
+        label: { fr: 'Datagram Radio (Twitch) ↗', en: 'Datagram Radio (Twitch) ↗' },
+        url: 'https://www.twitch.tv/datagramradio',
+      },
+      {
+        label: { fr: 'Donner du sang — Héma-Québec ↗', en: 'Donate Blood — Héma-Québec ↗' },
+        url: 'https://www.hema-quebec.qc.ca/',
       },
     ],
     schematic: 'music-wave',
