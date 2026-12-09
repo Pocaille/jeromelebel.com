@@ -226,15 +226,16 @@ export function CaseStudyDialog({
                       caption: { fr: string; en: string };
                     };
 
-                const slides: AlbumSlide[] = [];
+                const imageSlides: AlbumSlide[] = [];
                 if (project.galleryImages && project.galleryImages.length > 0) {
                   for (const img of project.galleryImages) {
-                    slides.push({ kind: 'image', src: img.src, alt: img.alt });
+                    imageSlides.push({ kind: 'image', src: img.src, alt: img.alt });
                   }
                 }
+                const videoSlides: AlbumSlide[] = [];
                 if (project.youtubeVideos && project.youtubeVideos.length > 0) {
                   for (const v of project.youtubeVideos) {
-                    slides.push({
+                    videoSlides.push({
                       kind: 'video',
                       youtubeId: v.id,
                       provider: v.provider,
@@ -243,7 +244,7 @@ export function CaseStudyDialog({
                     });
                   }
                 } else if (project.youtubeId) {
-                  slides.push({
+                  videoSlides.push({
                     kind: 'video',
                     youtubeId: project.youtubeId,
                     poster:
@@ -253,6 +254,9 @@ export function CaseStudyDialog({
                     caption: project.youtubeCaption ?? project.title,
                   });
                 }
+                const slides: AlbumSlide[] = project.videoFirst
+                  ? [...videoSlides, ...imageSlides]
+                  : [...imageSlides, ...videoSlides];
 
                 if (slides.length > 1) {
                   const totalSlides = slides.length;

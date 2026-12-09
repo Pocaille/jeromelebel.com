@@ -31,6 +31,7 @@ export interface ProjectCaseStudy {
   youtubeId?: string;
   youtubePoster?: string;
   youtubeCaption?: { fr: string; en: string };
+  videoFirst?: boolean;
   youtubeVideos?: {
     id: string;
     provider?: 'youtube' | 'vimeo';
@@ -318,14 +319,35 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       fr: 'Mixage visuel temps réel en direct (VJ Melesul3) pour la soirée rave immersive du Vendredi 13 Bash',
       en: 'Real-time live visual mixing (VJ Melesul3) for the Friday the 13th Bash immersive rave',
     },
-    thumbnailImg: '/assets/projects/grosjoueurs/swmg-vendredi-13-bash.jpg',
+    thumbnailImg: '/assets/projects/grosjoueurs/01-swmg-mowie-starburst.jpg',
     cardThumbImg: '/assets/thumbs/swmg-card.jpg',
+    youtubeId: 'uuy5hRtODY8',
+    youtubePoster: '/assets/projects/grosjoueurs/swmg-youtube-poster.jpg',
+    youtubeCaption: {
+      fr: 'Récapitulatif VJ live (Melesul3) — Shadow Wizard Money Gang : Vendredi 13 Bash (Festival GrosJoueurs 2026)',
+      en: 'Live VJ recap (Melesul3) — Shadow Wizard Money Gang: Vendredi 13 Bash (GrosJoueurs Festival 2026)',
+    },
+    videoFirst: true,
     galleryImages: [
       {
-        src: '/assets/projects/grosjoueurs/swmg-vendredi-13-bash.jpg',
+        src: '/assets/projects/grosjoueurs/01-swmg-mowie-starburst.jpg',
         alt: {
-          fr: 'Visuel Shadow Wizard Money Gang — Vendredi 13 Bash (Festival GrosJoueurs 2026)',
-          en: 'Shadow Wizard Money Gang visual — Friday the 13th Bash (GrosJoueurs Festival 2026)',
+          fr: 'Mowie aux platines devant la projection starburst live (VJ Melesul3) — Photo : Yo Tidav',
+          en: 'Mowie at the decks in front of the live starburst projection (VJ Melesul3) — Photo: Yo Tidav',
+        },
+      },
+      {
+        src: '/assets/projects/grosjoueurs/02-swmg-booth-projections.jpg',
+        alt: {
+          fr: 'The Bald Girl au booth devant les projections temps réel à l’Ausgang Plaza — Photo : Yo Tidav',
+          en: 'The Bald Girl at the DJ booth in front of real-time projections at Ausgang Plaza — Photo: Yo Tidav',
+        },
+      },
+      {
+        src: '/assets/projects/grosjoueurs/03-swmg-ausgang-plaza-foule.jpg',
+        alt: {
+          fr: 'Vue de la salle et de l’écran principal à l’Ausgang Plaza pendant le Vendredi 13 Bash — Photo : Yo Tidav',
+          en: 'Room and main projection screen view at Ausgang Plaza during Vendredi 13 Bash — Photo: Yo Tidav',
         },
       },
     ],
@@ -339,8 +361,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     tools: ['Resolume Arena', 'ShaderPusher FFGL', 'After Effects'],
     credits: {
-      fr: 'Festival GrosJoueurs · Présenté par Berzerk Studio · Visuel temporaire : page officielle GrosJoueurs / Shadow Wizard Money Gang.',
-      en: 'GrosJoueurs Festival · Presented by Berzerk Studio · Temporary preview artwork: official GrosJoueurs / Shadow Wizard Money Gang page.',
+      fr: 'Festival GrosJoueurs · Présenté par Berzerk Studio · VJ : Melesul3 · Musique : Pocaille — Children of Boyard · Photos : Yo Tidav · Captation vidéo : latrompette · Handicam : ???.',
+      en: 'GrosJoueurs Festival · Presented by Berzerk Studio · VJ: Melesul3 · Music: Pocaille — Children of Boyard · Photos: Yo Tidav · Video: latrompette · Handicam: ???.',
     },
     externalUrl: 'https://www.grosjoueurs.com/activite/shadow-wizard-money-gang-vendredi-13-bash',
     externalLabel: {
@@ -2137,7 +2159,13 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
       fr: 'Happening extérieur en boucle & diffusion Twitch en direct · After-party non officiel de collecte de sang Héma-Québec',
       en: 'Outdoor looping DJ happening & live Twitch broadcast · Unofficial Héma-Québec blood drive after-party',
     },
-    // TODO: ajouter youtubeId dès que la vidéo 9:16 est publiée sur YouTube
+    youtubeId: '7RMuE8wuKhg',
+    youtubePoster: '/assets/projects/blade-versailles/01-affiche-blade-place-versailles.jpg',
+    youtubeCaption: {
+      fr: 'Récapitulatif vidéo (9:16) — La toune de Blade non-stop dans le parking de la Place Versailles',
+      en: 'Video recap (9:16) — Blade Theme Non-Stop in the Place Versailles Parking Lot',
+    },
+    videoFirst: true,
     thumbnailImg: '/assets/projects/blade-versailles/01-affiche-blade-place-versailles.jpg',
     cardThumbImg: '/assets/thumbs/blade-versailles-card.jpg',
     galleryImages: [
@@ -2199,12 +2227,12 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     summary: {
-      fr: 'Happening absurde et caritatif dans le stationnement de la Place Versailles : la pièce de Blade en boucle, diffusé en direct sur Twitch (Datagram Radio) pour promouvoir le don de sang chez Héma-Québec.',
-      en: 'Absurdist outdoor happening in the Place Versailles parking lot: the Blade club theme on loop, streamed live on Twitch (Datagram Radio) to promote blood donation with Héma-Québec.',
+      fr: 'Happening absurde et caritatif dans le stationnement de la Place Versailles : la toune de Blade en boucle, diffusé en direct sur Twitch (Datagram Radio) pour promouvoir le don de sang chez Héma-Québec et faire découvrir la chaîne.',
+      en: 'Absurdist outdoor happening in the Place Versailles parking lot: the Blade club theme on loop, streamed live on Twitch (Datagram Radio) to promote blood donation with Héma-Québec and grow the channel.',
     },
     detail: {
-      fr: 'Organisé le 6 juillet 2024 avec Datagram Radio et Cyre, ce happening présenté comme l’after-party non officiel du centre de dons Globule de la Place Versailles consistait à faire jouer « Confusion (Pump Panel Reconstruction Mix) » — la célèbre toune de Blade — en boucle sur un système de son nomade, tout en diffusant l’événement en direct sur Twitch. Pensé à la fois pour encourager le don de sang estival auprès d’Héma-Québec et faire découvrir la chaîne Twitch de Datagram Radio, l’événement a généré 2 800 réponses sur Facebook et attiré de nouveaux abonnés autant sur place qu’en ligne.',
-      en: 'Organized on July 6, 2024 alongside Datagram Radio and Cyre, this guerrilla happening billed as the unofficial after-party for Héma-Québec’s Globule Versailles blood donor centre looped “Confusion (Pump Panel Reconstruction Mix)” — the iconic Blade club track — on a portable outdoor sound rig while broadcasting live on Twitch. Designed both to drive summer blood donations for Héma-Québec and grow Datagram Radio’s Twitch community, the event drew 2.8K responses on Facebook and brought a wave of new followers both on site and in the live chat.',
+      fr: 'Le 6 juillet 2024, avec Eric Beaurivage (Cyre) sous la bannière de Datagram Radio, j’ai organisé un happening présenté comme l’after-party non officiel du centre de dons Globule d’Héma-Québec à la Place Versailles. Le concept : faire jouer « Confusion (Pump Panel Reconstruction Mix) » — la célèbre toune de Blade — en boucle sur un système de son nomade autonome, tout en diffusant l’événement en direct sur Twitch. Pensée à la fois pour encourager le don de sang en période estivale et attirer de nouveaux abonnés sur Datagram Radio, l’initiative (propulsée par une campagne virale de memes maison) a généré 2 800 réponses sur Facebook, accueilli des donneurs sur place, fait grimper la chaîne en direct et s’est même prolongée par un crossover improvisé avec la soirée Brain Freeze sur la Plaza St-Hubert.',
+      en: 'On July 6, 2024, alongside Eric Beaurivage (Cyre) under Datagram Radio, I organized a guerrilla happening billed as the unofficial after-party for Héma-Québec’s Globule Versailles blood donor centre. The premise: loop “Confusion (Pump Panel Reconstruction Mix)” — the iconic Blade blood-rave track — on a battery-powered portable rig in the Place Versailles parking lot while broadcasting live on Twitch. Designed both to encourage summer blood donations and attract new followers to Datagram Radio, the stunt (fueled by a custom viral meme campaign) drew 2.8K responses on Facebook, welcomed donors straight from giving blood, drove a wave of live Twitch follows, and ended with an impromptu crossover at the Brain Freeze street event on Plaza St-Hubert.',
     },
     highlightsTitle: {
       fr: 'Concept, portée & réalisation',
@@ -2226,8 +2254,8 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
     },
     tools: ['Datagram Radio (Twitch)', 'Ableton Live / DJ', 'Setup nomade extérieur', 'Campagne virale & memes'],
     credits: {
-      fr: 'Co-organisé par Datagram Radio, Cyre et Pocaille.',
-      en: 'Co-organized by Datagram Radio, Cyre, and Pocaille.',
+      fr: 'Datagram Radio : Jérôme LeBel (Pocaille) et Eric Beaurivage (Cyre) · Avec la collaboration de Jules Gosselin-Beaudet, Julchien Tsundere Desgno et Sidney Côté Nadon.',
+      en: 'Datagram Radio: Jérôme LeBel (Pocaille) and Eric Beaurivage (Cyre) · Special thanks to Jules Gosselin-Beaudet, Julchien Tsundere Desgno, and Sidney Côté Nadon.',
     },
     externalUrl: 'https://www.facebook.com/events/789728383138320',
     externalLabel: {
