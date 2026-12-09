@@ -18,14 +18,14 @@ export interface BestOfTrack {
 export const BEST_OF_TRACKS: BestOfTrack[] = [
   {
     id: "thats-life",
-    title: "That's life in the big city",
+    title: "That’s life in the big city",
     src: "/assets/audio/bestof/01-thats-life-in-the-big-city.m4a",
     bpm: 118.0,
     grid: [[0.05, 118.0, 1], [0.559, 118.0, 2]],
   },
   {
     id: "children-of-boyard",
-    title: "Children Of Boyard",
+    title: "Children of Boyard",
     src: "/assets/audio/bestof/02-children-of-boyard.m4a",
     bpm: 138.0,
     grid: [[0.046, 138.0, 1]],

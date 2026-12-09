@@ -106,6 +106,8 @@ function ProjectThumbnailRow({
               src={imgSrc}
               srcSet={imgSrcSet}
               sizes={imgSrcSet ? imgSizes : undefined}
+              width={480}
+              height={thumbnailAspect === 'square' ? 480 : 270}
               alt=""
               className="row-thumb-img"
               loading="lazy"

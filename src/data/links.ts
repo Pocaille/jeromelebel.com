@@ -172,17 +172,17 @@ export const POCAILLE_HUB: StandaloneHubConfig = {
   shaderId: 'dither-orbit',
   pageTitle: {
     fr: 'DJ Pocaille — Producteur & DJ à Montréal',
-    en: 'DJ Pocaille — Producer & DJ from Montréal',
+    en: 'DJ Pocaille — Producer & DJ from Montreal',
   },
   codeHeader: 'AUDIO // SYNTHS · CONSOLES RÉTRO · DANCEFLOOR',
   title: 'DJ POCAILLE',
   subtitle: {
     fr: 'Producteur électronique & DJ · Montréal, Québec',
-    en: 'Electronic Music Producer & DJ · Montréal, Québec',
+    en: 'Electronic Music Producer & DJ · Montreal, Québec',
   },
   bio: {
     fr: 'DJ Pocaille — Producteur et DJ de Montréal, Québec (synthétiseurs, sonorités de consoles rétro et plancher de danse).',
-    en: 'DJ Pocaille — Producer and DJ from Montréal, Québec (synthesizers, retro console sounds, and dancefloor energy).',
+    en: 'DJ Pocaille — Producer and DJ from Montreal, Québec (synthesizers, retro console sounds, and dancefloor energy).',
   },
   artwork: '/assets/brand/pocaille-lac-des-sauces.jpg',
   artworkAlt: {

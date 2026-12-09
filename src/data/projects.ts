@@ -211,7 +211,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     venueOrContext: {
       fr: 'Théâtre Plaza, Montréal, 14 novembre 2026',
-      en: 'Théâtre Plaza, Montréal, November 14, 2026',
+      en: 'Théâtre Plaza, Montreal, November 14, 2026',
     },
     formatSpec: {
       fr: 'Concert multimédia de l’Orchestre Portable de Jeux Vidéo, un ensemble d’une vingtaine de musiciens.',
@@ -425,7 +425,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     youtubeId: 'XN3DjWszFSg',
     summary: {
-      fr: 'Œuvre audiovisuelle immersive 360° co-créée pour le dôme et le système sonore spatialisé de la Satosphère.',
+      fr: 'Œuvre audiovisuelle immersive 360° cocréée pour le dôme et le système sonore spatialisé de la Satosphère.',
       en: '360° audiovisual piece co-created for the Satosphère dome and its spatialized speaker array.',
     },
     detail: {
@@ -502,7 +502,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Over 12 years of 360-degree fulldome creation and live visual performance in the Satosphère.',
     },
     detail: {
-      fr: 'VJ régulier sous le nom Melesul3 pour la programmation culturelle, festivalière et événementielle de la Satosphère. Préparation de banques domemaster, de visuels sur mesure et de sessions Resolume structurées pour un déploiement rapide et stable sur la machine de la salle. Co-création audiovisuelle Milk (avec Manuel Chantre).',
+      fr: 'VJ régulier sous le nom Melesul3 pour la programmation culturelle, festivalière et événementielle de la Satosphère. Préparation de banques domemaster, de visuels sur mesure et de sessions Resolume structurées pour un déploiement rapide et stable sur la machine de la salle. Cocréation audiovisuelle Milk (avec Manuel Chantre).',
       en: 'Recurring live visualist as VJ Melesul3 across the Satosphère’s cultural, festival, and special event programming. Built structured domemaster media banks, bespoke spherical animations, and Resolume sessions for fast setup and rock-solid playback on the house rig. Co-creation of the audiovisual work Milk (with Manuel Chantre).',
     },
     highlightsTitle: {
@@ -529,7 +529,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     tools: ['Resolume Arena', 'Domemaster 360', 'ShaderPusher FFGL', 'After Effects', 'HAP / DXV'],
     credits: {
-      fr: 'Société des arts technologiques (SAT) · Co-création Milk avec Manuel Chantre · Photos Satosphère : Sébastien Roy.',
+      fr: 'Société des arts technologiques (SAT) · Cocréation Milk avec Manuel Chantre · Photos Satosphère : Sébastien Roy.',
       en: 'Société des arts technologiques (SAT) · Milk co-created with Manuel Chantre · Satosphère photos: Sébastien Roy.',
     },
     externalUrl: 'https://sat.qc.ca/fr/evenements/nuit-blanche-2025',
@@ -969,12 +969,12 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     highlights: {
       fr: [
         'Février 2026 — Scène B (Vieux-Port) : VJing live sur structure multi-conteneurs',
-        'Mars 2021 — Igloofest : MARATHON@SAT : VJ live dans la Satosphère pour la production webdiffusée (Igloofest / Courage / SAT)',
+        'Mars 2021 — MARATHON@SAT (Igloofest) : VJ live dans la Satosphère pour la production webdiffusée (Igloofest / Courage / SAT)',
         'Janvier 2018 — Scène Vidéotron (Vieux-Port) : performance visuelle en direct (avec Data Dada, soirée Petit Biscuit / Ouri)',
       ],
       en: [
         'February 2026 — Stage B (Old Port): live VJing on multi-container stage geometry',
-        'March 2021 — Igloofest: MARATHON@SAT: live VJ inside the Satosphère for the livestreamed broadcast (Igloofest / Courage / SAT)',
+        'March 2021 — MARATHON@SAT (Igloofest): live VJ inside the Satosphère for the livestreamed broadcast (Igloofest / Courage / SAT)',
         'January 2018 — Vidéotron Stage (Old Port): live visual performance (with Data Dada, Petit Biscuit / Ouri night)',
       ],
     },
@@ -1165,7 +1165,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: ['Visualizers', 'Motion', 'YouTube'],
     },
     title: {
-      fr: 'Pocaille — Série de visualisers musicaux (2014–2023)',
+      fr: 'Pocaille — Série de visualiseurs musicaux (2014–2023)',
       en: 'Pocaille — Music Visualizers Archive (2014–2023)',
     },
     venueOrContext: {
@@ -1173,7 +1173,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'YouTube @pocaillemusic · Audiovisual archive of original music releases',
     },
     formatSpec: {
-      fr: 'Série chronologique de visualisers animés, boucles 3D/rétro et accompagnements d’albums complets',
+      fr: 'Série chronologique de visualiseurs animés, boucles 3D/rétro et accompagnements d’albums complets',
       en: 'Chronological series of animated visualizers, retro/3D loops, and full-album visual companions',
     },
     youtubeId: 'amy6LVPKO7w',
@@ -1190,7 +1190,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
         id: 'fjaYpEkh7M4',
         poster: '/assets/projects/pocaille-visualizers/02-le-lac-des-sauces.jpg',
         caption: {
-          fr: 'Le Lac des Sauces (2017) — Série de 9 visualisers d’album',
+          fr: 'Le Lac des Sauces (2017) — Série de 9 visualiseurs d’album',
           en: 'Le Lac des Sauces (2017) — 9-track album visualizer series',
         },
       },
@@ -1206,42 +1206,42 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
         id: 'FMubLIgIvlk',
         poster: '/assets/projects/pocaille-visualizers/04-thats-life-big-city.jpg',
         caption: {
-          fr: "That's life in the big city (2014) — Premiers visualisers Pocaille",
+          fr: 'That’s life in the big city (2014) — Premiers visualiseurs Pocaille',
           en: "That's life in the big city (2014) — Early Pocaille visualizers",
         },
       },
     ],
     thumbnailImg: '/assets/projects/pocaille-visualizers/01-children-of-boyard.jpg',
     summary: {
-      fr: 'Près de dix ans de visualisers animés réalisés pour mes propres pièces électroniques, des premiers essais 2014 jusqu’à Children of Boyard (2023).',
+      fr: 'Près de dix ans de visualiseurs animés réalisés pour mes propres pièces électroniques, des premiers essais 2014 jusqu’à Children of Boyard (2023).',
       en: 'Nearly a decade of animated visualizers created for my own electronic tracks, from early 2014 uploads through Children of Boyard (2023).',
     },
     detail: {
-      fr: 'Laboratoire continu d’expérimentation motion et d’identité visuelle autour de mon projet musical Pocaille : conception, animation et montage de visualisers complets accompagnant mes singles, EPs et albums publiés sur YouTube entre 2014 et 2023.',
+      fr: 'Laboratoire continu d’expérimentation motion et d’identité visuelle autour de mon projet musical Pocaille : conception, animation et montage de visualiseurs complets accompagnant mes singles, EPs et albums publiés sur YouTube entre 2014 et 2023.',
       en: 'Ongoing motion design and visual-identity lab built around my electronic music project Pocaille: directing, animating, and editing visualizers for singles, EPs, and full albums uploaded to YouTube between 2014 and 2023.',
     },
     highlightsTitle: {
-      fr: 'Chronologie des visualisers (2014 → 2023)',
+      fr: 'Chronologie des visualiseurs (2014 → 2023)',
       en: 'Visualizers timeline (2014 → 2023)',
     },
     highlights: {
       fr: [
         '2023 : Children of Boyard',
-        '2017 : Série complète de 9 visualisers pour l’album Le Lac des Sauces (Voyage Interstellaire, Le Lac des Sauces, Melding, Pupula Duplex, L’heure mauve, Remezcla, Bonjour-hi, Gilgamesh, Cortège)',
+        '2017 : Série complète de 9 visualiseurs pour l’album Le Lac des Sauces (Voyage Interstellaire, Le Lac des Sauces, Melding, Pupula Duplex, L’heure mauve, Remezcla, Bonjour-hi, Gilgamesh, Cortège)',
         '2015 : Visuel complet Beyond Time Or Space EP',
-        '2014 : Premiers visualisers (That’s life in the big city, Cordazine, Cosmic Love, Flying Triangles, Tachyon Pulses, Chibougamau, Vellocet)',
+        '2014 : Premiers visualiseurs (That’s life in the big city, Cordrazine, Cosmic Love, Flying Triangles, Tachyon Pulses, Chibougamau, Vellocet)',
       ],
       en: [
         '2023: Children of Boyard',
         '2017: Complete 9-track visualizer series for the album Le Lac des Sauces (Voyage Interstellaire, Le Lac des Sauces, Melding, Pupula Duplex, L’heure mauve, Remezcla, Bonjour-hi, Gilgamesh, Cortège)',
         '2015: Full-length visualizer for Beyond Time Or Space EP',
-        '2014: First visualizer uploads (That’s life in the big city, Cordazine, Cosmic Love, Flying Triangles, Tachyon Pulses, Chibougamau, Vellocet)',
+        '2014: First visualizer uploads (That’s life in the big city, Cordrazine, Cosmic Love, Flying Triangles, Tachyon Pulses, Chibougamau, Vellocet)',
       ],
     },
     tools: ['After Effects', 'Photoshop', 'Blender', 'Resolume Arena'],
     externalUrl: 'https://www.youtube.com/@pocaillemusic/videos',
     externalLabel: {
-      fr: 'Tous les visualisers (@pocaillemusic) ↗',
+      fr: 'Tous les visualiseurs (@pocaillemusic) ↗',
       en: 'All visualizers (@pocaillemusic) ↗',
     },
     extraLinks: [
@@ -1296,12 +1296,12 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Fulldome short film screened in 4 countries and commercial 2K HAP/DXV 360 loop pack.',
     },
     detail: {
-      fr: "Co-création visuelle (avec Joseph Lefèvre) et conception sonore de l'œuvre fulldome Horizon Ludique (SAT Fest 2013), sélectionnée en 2014 au Jena FullDome Festival (Allemagne), au MIFF (Australie), à CURRENTS Santa Fe (États-Unis) et à Fulldome UK au Planétarium de Rio de Janeiro (Brésil). En parallèle, production et encodage du pack commercial 360 Melesul3 I (2K HAP et 2K DXV) distribué par N.E.S.T. Immersion.",
+      fr: 'Cocréation visuelle (avec Joseph Lefèvre) et conception sonore de l’œuvre fulldome Horizon Ludique (SAT Fest 2013), sélectionnée en 2014 au Jena FullDome Festival (Allemagne), au MIFF (Australie), à CURRENTS Santa Fe (États-Unis) et à Fulldome UK au Planétarium de Rio de Janeiro (Brésil). En parallèle, production et encodage du pack commercial 360 Melesul3 I (2K HAP et 2K DXV) distribué par N.E.S.T. Immersion.',
       en: 'Visual co-creation (with Joseph Lefèvre) and sound design for the fulldome short Horizon Ludique (SAT Fest 2013), selected in 2014 at Jena FullDome Festival (Germany), MIFF (Australia), CURRENTS Santa Fe (USA), and Fulldome UK at the Rio de Janeiro Planetarium (Brazil). Also produced and encoded the commercial Melesul3 I 360 VJ pack in 2K HAP and 2K DXV formats for N.E.S.T. Immersion.',
     },
     tools: ['Domemaster 360', 'After Effects', 'Conception sonore', '2K HAP / DXV'],
     credits: {
-      fr: 'Horizon Ludique : co-création visuelle avec Joseph Lefèvre · Distribution pack 360 : N.E.S.T. Immersion.',
+      fr: 'Horizon Ludique : cocréation visuelle avec Joseph Lefèvre · Distribution pack 360 : N.E.S.T. Immersion.',
       en: 'Horizon Ludique: visual co-creation with Joseph Lefèvre · 360 pack distribution: N.E.S.T. Immersion.',
     },
     externalUrl: 'https://nestimmersion.ca/store.php',
@@ -1486,12 +1486,12 @@ export const DESIGN_PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     summary: {
-      fr: "Déclinaison graphique complète de l'édition 2026 (visuel du badge PCB, cordons, jetons, t-shirt, signalétique) et co-direction AV.",
+      fr: 'Déclinaison graphique complète de l’édition 2026 (visuel du badge PCB, cordons, jetons, t-shirt, signalétique) et codirection AV.',
       en: 'Full 2026 physical and digital graphics package (custom PCB badge artwork, lanyards, tokens, t-shirt, signage) and AV co-lead.',
     },
     detail: {
-      fr: "Infographiste résident et Co-VP de l'équipe audiovisuelle de NorthSec. Pour l'édition 2026, conception graphique complète des éléments physiques et numériques : design visuel du badge sur circuit imprimé (volet graphique du PCB uniquement, hors électronique et logiciel), cordons (lanyards), jetons remis aux participants, t-shirt officiel, autocollants, signalétique sur site et visuels web, en plus des habillages animés diffusés en salle.",
-      en: 'Resident graphic designer and Co-VP of the audiovisual crew for NorthSec. For the 2026 edition, designed the complete physical and digital visual package: custom PCB badge artwork (graphic layout only, excluding hardware and firmware engineering), lanyards, participant tokens, official t-shirt, stickers, on-site signage panels, and web assets, alongside live room motion overlays.',
+      fr: 'Infographiste résident et co-VP de l’équipe audiovisuelle de NorthSec. Pour l’édition 2026, conception graphique complète des éléments physiques et numériques : design visuel du badge sur circuit imprimé (volet graphique du PCB uniquement, hors électronique et logiciel), cordons (lanyards), jetons remis aux participants, t-shirt officiel, autocollants, signalétique sur site et visuels web, en plus des habillages animés diffusés en salle.',
+      en: 'Resident graphic designer and co-VP of the audiovisual crew for NorthSec. For the 2026 edition, designed the complete physical and digital visual package: custom PCB badge artwork (graphic layout only, excluding hardware and firmware engineering), lanyards, participant tokens, official t-shirt, stickers, on-site signage panels, and web assets, alongside live room motion overlays.',
     },
     tools: ['Illustrator', 'Photoshop', 'Prépresse & couches PCB', 'After Effects'],
     schematic: 'northsec-pcb',
@@ -1934,13 +1934,13 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
     },
     highlights: {
       fr: [
-        'Festivals & institutions (Montréal & Québec) : Piknic Électronik (DJ set, 2e scène), Société des arts technologiques (SAT — dont la première Nuit blanche dans le dôme en VJ et live), Nuit blanche à Montréal (dont PixelFest 3 à la Vitrine culturelle), Lumifest de Longueuil (DJ+VJ solo 2026), Musée de la Civilisation à Québec (set chiptune live 3 h avec XC3N, 2013)',
+        'Festivals & institutions (Montréal & Québec) : Piknic Électronik (DJ set, 2e scène), Société des arts technologiques (SAT — dont la première Nuit blanche dans le dôme en VJ et live), Nuit blanche à Montréal (dont PixelFest 3 à la Vitrine culturelle), Lumifest de Longueuil (DJ + VJ solo 2026), Musée de la civilisation à Québec (set chiptune live 3 h avec XC3N, 2013)',
         'États-Unis : 8static Festival — Philadelphie (éditions 2015, 2016 à Vox Populi et 2017 à Icebox Project Space aux côtés de Nullsleep, Goto80, Danimal Cannon, Cheap Dinosaurs, Game Genie Sokolov, Makeup and Vanity Set), MAGFest (Jamspaces), Chip Music NYC / I/O (avec XC3N & Graviton Flux)',
         'Culture jeu vidéo, geek & conférences : NorthSec (Marché Bonsecours), Otakuthon, Comiccon de Montréal, LAN ÉTS, Festival GrosJoueurs, La Guilde du jeu vidéo du Québec / MEGAMIGS (Centre Phi), REcon',
         'Salles, clubs & résidences à Montréal : Foufounes Électriques, Katacombes, SAT, Le Belmont, Newspeak, Foonzo (résidence DJ), Arcade MTL (soirée d’ouverture), Ausgang Plaza, Le Livart, Medley Simple Malt, Le Passeport',
       ],
       en: [
-        'Festivals & cultural venues (Montreal & Quebec): Piknic Électronik (DJ set, 2nd stage), Société des arts technologiques (SAT — including the first Nuit blanche inside the dome as both VJ and live act), Nuit blanche Montréal (including PixelFest 3 at Vitrine culturelle), Longueuil Lumifest (solo DJ+VJ 2026), Musée de la Civilisation in Québec City (3h live chiptune set with XC3N, 2013)',
+        'Festivals & cultural venues (Montreal & Quebec): Piknic Électronik (DJ set, 2nd stage), Société des arts technologiques (SAT — including the first Nuit blanche inside the dome as both VJ and live act), Nuit blanche Montréal (including PixelFest 3 at Vitrine culturelle), Longueuil Lumifest (solo DJ + VJ 2026), Musée de la civilisation in Québec City (3h live chiptune set with XC3N, 2013)',
         'United States: 8static Festival — Philadelphia (2015, 2016 at Vox Populi, and 2017 at Icebox Project Space alongside Nullsleep, Goto80, Danimal Cannon, Cheap Dinosaurs, Game Genie Sokolov, Makeup and Vanity Set), MAGFest (Jamspaces), Chip Music NYC / I/O (with XC3N & Graviton Flux)',
         'Gaming, geek culture & conferences: NorthSec (Bonsecours Market), Otakuthon, Montreal Comiccon, LAN ÉTS, GrosJoueurs Festival, La Guilde du jeu vidéo du Québec / MEGAMIGS (Phi Centre), REcon',
         'Montreal venues, clubs & residencies: Foufounes Électriques, Katacombes, SAT, Le Belmont, Newspeak, Foonzo (DJ residency), Arcade MTL (opening night), Ausgang Plaza, Le Livart, Medley Simple Malt, Le Passeport',
@@ -2350,8 +2350,8 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
     thumbnailImg: '/assets/brand/derapage-2025.jpg',
     cardThumbImg: '/assets/thumbs/derapage-2025-card.jpg',
     summary: {
-      fr: 'Lauréat du Prix du meilleur son (Éléphant Blanc, 2013 / Dérapage SONORE Vol. 1, 2024) et réalisation + trame sonore pour Dérapage 25 (2025).',
-      en: 'Best Sound Award winner (Éléphant Blanc, 2013 / Dérapage SONORE Vol. 1, 2024) plus visual direction and original soundtrack for Dérapage 25 (2025).',
+      fr: 'Prix du meilleur son pour Éléphant Blanc (2013), pièce rééditée sur Dérapage SONORE Vol. 1 (2024), et réalisation + trame sonore pour Dérapage 25 (2025).',
+      en: 'Best Sound Award for Éléphant Blanc (2013), reissued on Dérapage SONORE Vol. 1 (2024), plus visual direction and original soundtrack for Dérapage 25 (2025).',
     },
     detail: {
       fr: 'Réalisation et composition sonore pour plusieurs éditions de Dérapage : lauréat du Prix du meilleur son à Dérapage 13 (2013) pour Éléphant Blanc (remixé et remasterisé en 2024 pour la toute première compilation officielle Dérapage SONORE Vol. 1 sur Adventurous Music à Leipzig), ainsi que réalisation visuelle et composition originale de la trame sonore du court métrage Un étroit passage mène au travers, sélectionné à Dérapage 25 (2025, Sommets du cinéma d’animation).',
@@ -2453,12 +2453,12 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
     thumbnailImg: '/assets/brand/beanduck-heroic-portrait.jpg',
     cardThumbImg: '/assets/thumbs/beanduck-card.jpg',
     summary: {
-      fr: 'Coordination musicale et pièces originales de Pocaille dans LARPs: The Series (Geek & Sundry), thème d’intro de la websérie cosplay Heroic Portrait et licences pour Best Plan Ever!.',
-      en: 'Music coordination and original Pocaille placements in LARPs: The Series (Geek & Sundry), intro theme for cosplay series Heroic Portrait, and licensing for Best Plan Ever!.',
+      fr: 'Coordination musicale et pièces originales de Pocaille dans LARPs: The Series (Geek & Sundry), thème d’intro de la websérie cosplay Heroic Portrait et licences pour Best Plan Ever!',
+      en: 'Music coordination and original Pocaille placements in LARPs: The Series (Geek & Sundry), intro theme for cosplay series Heroic Portrait, and licensing for Best Plan Ever!',
     },
     detail: {
-      fr: 'Collaboration sur plusieurs productions numériques du studio montréalais Beanduck Productions : coordination musicale et gestion des autorisations pour les artistes invités de la saison 2 de LARPs: The Series (diffusée sur Geek & Sundry) incluant des pièces originales de Pocaille intégrées directement dans la série, composition du thème d’introduction et de l’habillage musical de la websérie cosplay Heroic Portrait, et licences musicales pour Best Plan Ever!.',
-      en: 'Multi-project audio collaboration with Montreal production house Beanduck Productions: music coordination and licensing clearance for guest electronic artists on Season 2 of LARPs: The Series (broadcast on Geek & Sundry) with original Pocaille tracks featured directly in the show, composition of the intro theme and music for the cosplay web series Heroic Portrait, and track licensing for Best Plan Ever!.',
+      fr: 'Collaboration sur plusieurs productions numériques du studio montréalais Beanduck Productions : coordination musicale et gestion des autorisations pour les artistes invités de la saison 2 de LARPs: The Series (diffusée sur Geek & Sundry) incluant des pièces originales de Pocaille intégrées directement dans la série, composition du thème d’introduction et de l’habillage musical de la websérie cosplay Heroic Portrait, et licences musicales pour Best Plan Ever!',
+      en: 'Multi-project audio collaboration with Montreal production house Beanduck Productions: music coordination and licensing clearance for guest electronic artists on Season 2 of LARPs: The Series (broadcast on Geek & Sundry) with original Pocaille tracks featured directly in the show, composition of the intro theme and music for the cosplay web series Heroic Portrait, and track licensing for Best Plan Ever!',
     },
     highlightsTitle: {
       fr: 'Webséries & contributions musicales',

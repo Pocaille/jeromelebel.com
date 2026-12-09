@@ -49,6 +49,22 @@ function buildBreadcrumb(items) {
   };
 }
 
+function inferUploadDate(text, fallbackYearText) {
+  const combined = `${text || ''} ${fallbackYearText || ''}`;
+  const years = [...combined.matchAll(/\b(20\d{2})\b/g)].map((m) => Number(m[1]));
+  const year = years.length > 0 ? Math.max(...years) : 2026;
+  return `${year}-01-01T00:00:00-05:00`;
+}
+
+function trimMetaDescription(text, maxLen = 158) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const base = (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-–—\s]+$/, '');
+  return `${base}…`;
+}
+
 function buildVideoObjectsForProject(p, canonical, defaultImage) {
   const videos = [];
   if (p.youtubeVideos && p.youtubeVideos.length > 0) {
@@ -60,6 +76,7 @@ function buildVideoObjectsForProject(p, canonical, defaultImage) {
         name: v.caption.fr,
         description: p.summary.fr,
         thumbnailUrl: [thumb],
+        uploadDate: inferUploadDate(v.caption.fr, p.year?.fr),
         embedUrl: isVimeo
           ? `https://player.vimeo.com/video/${v.id}`
           : `https://www.youtube-nocookie.com/embed/${v.id}`,
@@ -75,11 +92,16 @@ function buildVideoObjectsForProject(p, canonical, defaultImage) {
       p.youtubePoster && p.youtubePoster.startsWith('/')
         ? `${SITE_ORIGIN}${p.youtubePoster}`
         : defaultImage;
+    const uploadDate =
+      p.id === 'grosjoueurs-swmg-bash'
+        ? '2026-11-13T00:00:00-05:00'
+        : inferUploadDate(p.youtubeCaption?.fr, p.year?.fr);
     videos.push({
       '@type': 'VideoObject',
       name: (p.youtubeCaption && p.youtubeCaption.fr) || p.title.fr,
       description: p.summary.fr,
       thumbnailUrl: [thumb],
+      uploadDate,
       embedUrl: `https://www.youtube-nocookie.com/embed/${p.youtubeId}`,
       contentUrl: `https://www.youtube.com/watch?v=${p.youtubeId}`,
       url: canonical,
@@ -239,14 +261,16 @@ function buildBaseGraph(contact, siteContent) {
 
 function renderHtml(template, meta) {
   const title = escapeHtml(meta.title);
-  const desc = escapeHtml(meta.description);
-  const canonical = escapeHtml(meta.canonical);
+  const desc = escapeHtml(trimMetaDescription(meta.description));
+  const canonical = meta.canonical ? escapeHtml(meta.canonical) : '';
   const rawOgImage = meta.ogImage || DEFAULT_OG_IMAGE;
   const ogImage = escapeHtml(rawOgImage);
   const ogImageType = rawOgImage.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
   const isDefaultOg = rawOgImage === DEFAULT_OG_IMAGE;
-  const altFr = escapeHtml(meta.canonical);
-  const altEn = escapeHtml(`${meta.canonical}${meta.canonical.includes('?') ? '&' : '?'}lang=en`);
+  const altFr = canonical;
+  const altEn = meta.canonical
+    ? escapeHtml(`${meta.canonical}${meta.canonical.includes('?') ? '&' : '?'}lang=en`)
+    : '';
 
   let html = template;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`);
@@ -254,10 +278,18 @@ function renderHtml(template, meta) {
     /<meta\s+name="description"[^>]*>/,
     `<meta name="description" content="${desc}" />`
   );
-  html = html.replace(
-    /<link\s+rel="canonical"[^>]*>/,
-    `<link rel="canonical" href="${canonical}" />\n    <link rel="alternate" hreflang="fr" href="${altFr}" />\n    <link rel="alternate" hreflang="en" href="${altEn}" />\n    <link rel="alternate" hreflang="x-default" href="${altFr}" />`
-  );
+  if (meta.noindex) {
+    html = html.replace(
+      /<meta\s+name="robots"[^>]*>/,
+      `<meta name="robots" content="noindex, nofollow" />`
+    );
+    html = html.replace(/\s*<link\s+rel="canonical"[^>]*>\n?/, '\n');
+  } else {
+    html = html.replace(
+      /<link\s+rel="canonical"[^>]*>/,
+      `<link rel="canonical" href="${canonical}" />\n    <link rel="alternate" hreflang="fr" href="${altFr}" />\n    <link rel="alternate" hreflang="en" href="${altEn}" />\n    <link rel="alternate" hreflang="x-default" href="${altFr}" />`
+    );
+  }
   html = html.replace(
     /<meta\s+property="og:title"[^>]*>/,
     `<meta property="og:title" content="${title}" />`
@@ -622,6 +654,7 @@ async function main() {
     name: SITE_CONTENT.home.demoVideo.title.fr,
     description: SITE_CONTENT.home.summaryLine.fr,
     thumbnailUrl: [DEMO_VIDEO_THUMBNAIL],
+    uploadDate: '2026-01-01T00:00:00-05:00',
     embedUrl: `https://www.youtube-nocookie.com/embed/${SITE_CONTENT.home.demoVideo.youtubeId}`,
     contentUrl: `https://www.youtube.com/watch?v=${SITE_CONTENT.home.demoVideo.youtubeId}`,
     url: `${SITE_ORIGIN}/`,
@@ -738,7 +771,8 @@ async function main() {
     {
       routePath: '/shaderpusher',
       title: NAV_TABS.find((t) => t.id === 'shaderpusher').pageTitle.fr,
-      description: SITE_CONTENT.shaderpusher.intro.fr,
+      description:
+        'ShaderPusher : outil créatif de Jérôme LeBel pour générer des shaders GLSL audio-réactifs, plugins FFGL Resolume Arena et rendus 360°.',
       ogImage: `${SITE_ORIGIN}/assets/projects/shaderpusher/05-resolume-ffgl.jpg`,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -767,7 +801,8 @@ async function main() {
     {
       routePath: '/profil',
       title: NAV_TABS.find((t) => t.id === 'profil').pageTitle.fr,
-      description: SITE_CONTENT.profil.bio.fr,
+      description:
+        'Profil et contact de Jérôme LeBel (Melesul3 / DJ Pocaille) à Montréal : vidéo scénique, dôme 360° (SAT), design graphique, audio et outils GLSL.',
       ogImage: DEFAULT_OG_IMAGE,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -792,7 +827,8 @@ async function main() {
     {
       routePath: '/ravedenuit',
       title: RAVE_DE_NUIT_HUB.pageTitle.fr,
-      description: RAVE_DE_NUIT_HUB.bio.fr,
+      description:
+        'Rave de Nuit sur CISM 89,3 FM : émission hebdomadaire de musique électronique animée par DJ Pocaille (Jérôme LeBel) à Montréal.',
       ogImage: `${SITE_ORIGIN}${RAVE_DE_NUIT_HUB.artwork}`,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -917,6 +953,17 @@ async function main() {
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, html, 'utf8');
   }
+
+  // Dedicated 404.html served by Apache ErrorDocument 404 (noindex, no canonical)
+  const notFoundHtml = renderHtml(baseHtml, {
+    title: `${SITE_CONTENT.modalLabels.pageNotFoundTitle.fr} — Jérôme LeBel`,
+    description: SITE_CONTENT.modalLabels.pageNotFoundText.fr,
+    canonical: '',
+    ogImage: DEFAULT_OG_IMAGE,
+    noindex: true,
+    prerenderHtml: `<h1>${escapeHtml(SITE_CONTENT.modalLabels.pageNotFoundTitle.fr)}</h1><p>${escapeHtml(SITE_CONTENT.modalLabels.pageNotFoundText.fr)}</p><p><a href="/">← Retour à l’accueil</a></p>`,
+  });
+  fs.writeFileSync(path.join(DIST, '404.html'), notFoundHtml, 'utf8');
 
   const sitemapXml = buildSitemapXml(routes, lastmod);
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml, 'utf8');

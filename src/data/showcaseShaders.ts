@@ -161,7 +161,7 @@ export const SHOWCASE_SHADERS: ShowcaseShaderDef[] = [
     name: 'Seapunk Leap',
     source: seapunkLeapSrc.replace(/^\s+/, ''),
     description: {
-      fr: "Dauphins chromés bondissant d'une mer turquoise sous un arc-en-ciel et des nuages volumétriques.",
+      fr: 'Dauphins chromés bondissant d’une mer turquoise sous un arc-en-ciel et des nuages volumétriques rose-violet.',
       en: 'Chrome dolphins leaping from a turquoise sea under a rainbow and pink-violet volumetric clouds.',
     },
     inlineScale: 0.75,
@@ -187,7 +187,7 @@ export const SHOWCASE_SHADERS: ShowcaseShaderDef[] = [
     name: 'Corner Bounce',
     source: cornerBounceSrc.replace(/^\s+/, ''),
     description: {
-      fr: 'Cube rebondissant dans une pièce sombre en fil de fer où chaque impact illumine les arêtes des murs.',
+      fr: 'Cube jaune rebondissant dans une pièce sombre en fil de fer où chaque impact illumine les arêtes des murs.',
       en: 'Bouncing yellow cube inside a dark wireframe room where each impact illuminates the wall edges.',
     },
     inlineScale: 0.9,

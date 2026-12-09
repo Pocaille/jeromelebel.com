@@ -347,6 +347,12 @@ export function App() {
 
     document.title = pageTitle;
     setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      unknownPath ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+    );
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', pageTitle);
     setMetaTag(
       'meta[property="og:description"]',
@@ -361,7 +367,11 @@ export function App() {
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
     setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
-    setCanonicalLink(canonicalUrl);
+    if (unknownPath) {
+      document.querySelector('link[rel="canonical"]')?.remove();
+    } else {
+      setCanonicalLink(canonicalUrl);
+    }
   }, [route, projectId, unknownPath, lang]);
 
   useEffect(() => {
