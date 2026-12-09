@@ -1387,61 +1387,6 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     schematic: 'stage-festival',
   },
   {
-    id: 'festival-kinetik',
-    year: { fr: '2008–2012', en: '2008–2012' },
-    category: 'vj',
-    tags: {
-      fr: ['VJ résident', '5 éditions', 'Électro-industriel'],
-      en: ['Resident VJ', '5 editions', 'Electro-industrial'],
-    },
-    title: {
-      fr: 'Festival Kinetik (1.0 à 5.0) — VJ résident',
-      en: 'Kinetik Festival (1.0 to 5.0) — Resident VJ',
-    },
-    venueOrContext: {
-      fr: 'Usine C & Club Soda, Montréal · Plus grand festival électro-industriel en Amérique du Nord',
-      en: 'Usine C & Club Soda, Montreal · North America’s largest electro-industrial festival',
-    },
-    formatSpec: {
-      fr: 'Mixage vidéo live sur scène, rétroaction vidéo analogique/numérique, coordination de régie VJ et duos scéniques',
-      en: 'Live stage video mixing, live camera feedback, VJ booth lead coordination, and live tandem visual sets',
-    },
-    summary: {
-      fr: 'VJ résident sur cinq éditions consécutives (2008–2012), visuels live pour têtes d’affiche internationales et soutien scénique aux côtés d’ALICEFFEKT.',
-      en: 'Resident VJ across five consecutive editions (2008–2012), live visuals for international headliners, and live stage support alongside ALICEFFEKT.',
-    },
-    detail: {
-      fr: 'Membre pilier de l’équipe VJ résidente du Festival Kinetik à Montréal de la toute première édition (2008) jusqu’à Kinetik 5.0 (2012), à l’Usine C puis au Club Soda. Création de séquences sur mesure, mixage en direct sur plusieurs soirées consécutives, responsabilité de la régie visuelle en soirée d’ouverture et collaboration scénique étroite en soutien à ALICEFFEKT (opérations en duo sur scène et relève de régie sur les performances principales).',
-      en: 'Core member of Montreal’s Kinetik Festival resident VJ crew from its inaugural 2008 edition through Kinetik 5.0 (2012), across Usine C and Club Soda. Created bespoke show visuals, mixed live across multi-day marathons, led opening-night VJ booth operations, and collaborated closely on stage supporting ALICEFFEKT in live tandem performances and headliner sets.',
-    },
-    highlightsTitle: {
-      fr: 'Éditions & artistes accompagnés en direct',
-      en: 'Editions & live acts accompanied',
-    },
-    highlights: {
-      fr: [
-        'Kinetik 5.0 (2012) : visuels live pour Combichrist et Panzer AG en duo scénique avec ALICEFFEKT',
-        'Kinetik 4.0 (2011, Club Soda) : membre de l’équipe VJ résidente sur la programmation électro-industrielle / EBM',
-        'Kinetik 3.0 (2010) : cinq journées de performance VJ en direct en régie principale',
-        'Kinetik 2.0 (2009, Usine C) : responsable de la régie VJ lors de la soirée d’ouverture (Phase 1) ; visuels live pour Aesthetic Perfection (duo Pocaille vs ALICEFFEKT), Interlace, Life Cried, Cervello Elettronico et Winterkälte',
-        'Kinetik 1.0 (2008) : performance VJ et rétroaction vidéo live, notamment pour Mono No Aware',
-      ],
-      en: [
-        'Kinetik 5.0 (2012): live visuals for Combichrist and Panzer AG in tandem with ALICEFFEKT',
-        'Kinetik 4.0 (2011, Club Soda): resident VJ crew member across the electro-industrial / EBM lineup',
-        'Kinetik 3.0 (2010): five consecutive days of live main-stage VJ performance',
-        'Kinetik 2.0 (2009, Usine C): opening-night VJ booth lead (Phase 1); live visuals for Aesthetic Perfection (Pocaille vs ALICEFFEKT), Interlace, Life Cried, Cervello Elettronico, and Winterkälte',
-        'Kinetik 1.0 (2008): live VJ mixing and camera feedback visuals, including Mono No Aware',
-      ],
-    },
-    tools: ['Resolume', 'Mixage vidéo live', 'Rétroaction caméra', 'After Effects'],
-    credits: {
-      fr: 'Programmation VJ : Marie-Eve Tremblay (VJ MissT) · Collaborations scéniques : ALICEFFEKT, VJ Sakara, Athanore, +v.',
-      en: 'VJ curation: Marie-Eve Tremblay (VJ MissT) · Stage collaborators: ALICEFFEKT, VJ Sakara, Athanore, +v.',
-    },
-    schematic: 'stage-festival',
-  },
-  {
     id: 'cd-pharma-2007',
     year: { fr: '2007', en: '2007' },
     category: 'corpo',
