@@ -2165,16 +2165,18 @@ body {
 .view-shaderpusher.has-screenshots {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  height: 100%;
+  flex: 1 0 auto;
+  min-height: 100%;
   width: 100%;
+  max-width: 100%;
+  gap: 32px;
+  padding-bottom: 24px;
 }
 
 .sp-showcase-layout {
   width: 100%;
-  flex: 1;
-  min-height: 0;
+  flex: 0 0 auto;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2204,6 +2206,286 @@ body {
 
 .sp-header .section-title {
   margin: 0;
+}
+
+.sp-header-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-border);
+  background-color: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.sp-scroll-cue-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.sp-scroll-cue-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-border);
+  background-color: rgba(4, 6, 16, 0.58);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.sp-scroll-cue-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #111115;
+}
+
+.ai-tools-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--accent-border);
+  scroll-margin-top: 16px;
+}
+
+.ai-tools-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ai-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tool-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px;
+  background-color: rgba(4, 6, 16, 0.64);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+}
+
+.tool-project-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.tool-project-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tool-project-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tool-project-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.tool-project-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.tool-github-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tool-github-btn:hover {
+  background-color: var(--accent);
+  color: #111115;
+  text-shadow: none;
+}
+
+.tool-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-project-copy {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.tool-project-copy.is-hook {
+  color: var(--text-main);
+}
+
+.tool-project-album {
+  min-height: 280px;
+}
+
+.tool-album-stage {
+  min-height: 240px;
+}
+
+.tool-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tool-highlight-card {
+  padding: 12px 14px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius);
+}
+
+.tool-highlight-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--accent);
+}
+
+.tool-highlight-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.tool-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tool-meta-heading {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.tool-meta-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.52;
+  color: var(--text-muted);
+}
+
+.tool-meta-text.is-mono {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+}
+
+.tool-next-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-border);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.tool-next-step-copy {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.tool-next-step-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tool-next-step-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--text-main);
+}
+
+.tool-next-step-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-border);
+  background-color: rgba(4, 6, 16, 0.72);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.tool-next-step-cta:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #111115;
+  text-shadow: none;
 }
 
 .sp-intro-copy {
@@ -2879,6 +3161,17 @@ body {
   color: var(--text-muted);
 }
 
+.profil-copyright {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  opacity: 0.82;
+}
+
 /* ==========================================================================
    9. Standalone Off-Menu Hubs (/ravedenuit & /pocaille)
    ========================================================================== */
@@ -3162,10 +3455,25 @@ body {
   .profil-top-grid,
   .profil-two-col,
   .sp-top-split,
+  .tool-project-top,
+  .tool-highlights-grid,
+  .tool-meta-grid,
   .case-specs-grid,
   .hub-platforms-grid,
   .other-projects-links {
     grid-template-columns: 1fr;
+  }
+
+  .sp-showcase-layout {
+    min-height: 0;
+  }
+
+  .tool-project-card {
+    padding: 16px;
+  }
+
+  .tool-project-album {
+    min-height: 0;
   }
 
   .music-player-select-wrap {

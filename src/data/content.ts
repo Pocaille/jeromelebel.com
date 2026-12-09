@@ -7,7 +7,7 @@ export type MainViewId =
   | 'motion'
   | 'design'
   | 'musique'
-  | 'shaderpusher'
+  | 'outils'
   | 'profil';
 export type StandaloneRouteId = 'ravedenuit' | 'pocaille';
 export type RouteId = MainViewId | StandaloneRouteId;
@@ -61,14 +61,14 @@ export const NAV_TABS: NavTabItem[] = [
     },
   },
   {
-    id: 'shaderpusher',
-    path: '/shaderpusher',
+    id: 'outils',
+    path: '/outils',
     defaultShader: 'salt-flats-dither',
-    label: { fr: 'ShaderPusher', en: 'ShaderPusher' },
-    mobileLabel: { fr: 'ShaderPusher', en: 'ShaderPusher' },
+    label: { fr: 'Outils & IA', en: 'Tools & AI' },
+    mobileLabel: { fr: 'Outils IA', en: 'AI Tools' },
     pageTitle: {
-      fr: 'ShaderPusher — Outils temps réel | Jérôme LeBel',
-      en: 'ShaderPusher — Real-Time Tools | Jérôme LeBel',
+      fr: 'Outils & IA — ShaderPusher & MELESUL3.TV | Jérôme LeBel',
+      en: 'Tools & AI — ShaderPusher & MELESUL3.TV | Jérôme LeBel',
     },
   },
   {
@@ -204,6 +204,22 @@ export const SITE_CONTENT = {
     fxToggleOff: {
       fr: 'Fixe',
       en: 'Static',
+    },
+    githubComingSoon: {
+      fr: 'GitHub — bientôt disponible',
+      en: 'GitHub — coming soon',
+    },
+    scrollCue: {
+      fr: 'Autres outils & projets IA ↓',
+      en: 'More tools & AI projects ↓',
+    },
+    moreProjectsHeading: {
+      fr: 'Autres outils & projets IA',
+      en: 'Other Tools & AI Projects',
+    },
+    moreProjectsIntro: {
+      fr: "Expérimentations maison, récupération de vieux hardware et outils créatifs assistés par l'IA.",
+      en: 'Custom experiments, hardware upcycling, and AI-assisted creative tools.',
     },
   },
 
@@ -356,6 +372,10 @@ export const SITE_CONTENT = {
         fr: 'Production musicale électronique & DJ sets',
         en: 'Electronic music production & DJ sets',
       },
+    },
+    copyright: {
+      fr: '© 2026 Jérôme LeBel — Tous droits réservés.',
+      en: '© 2026 Jérôme LeBel — All rights reserved.',
     },
   },
 };

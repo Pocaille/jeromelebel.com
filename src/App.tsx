@@ -75,8 +75,8 @@ function parseRouteFromPath(pathname: string, hashRaw = ''): ParsedLocation {
     if (head === 'musique' || head === 'music') {
       return { route: 'musique', projectId: null, unknownPath: null };
     }
-    if (head === 'shaderpusher') {
-      return { route: 'shaderpusher', projectId: null, unknownPath: null };
+    if (head === 'outils' || head === 'tools' || head === 'shaderpusher') {
+      return { route: 'outils', projectId: null, unknownPath: null };
     }
     if (head === 'profil' || head === 'contact') {
       return { route: 'profil', projectId: null, unknownPath: null };
@@ -127,7 +127,7 @@ function getDefaultShaderForRoute(route: RouteId): ShaderId {
       return 'dither-moon';
     case 'musique':
       return 'dither-orbit';
-    case 'shaderpusher':
+    case 'outils':
       return 'salt-flats-dither';
     case 'profil':
       return 'dune-dither';
@@ -153,8 +153,8 @@ function getPathForRoute(route: RouteId, projectId?: string | null): string {
     case 'musique':
       base = '/musique';
       break;
-    case 'shaderpusher':
-      base = '/shaderpusher';
+    case 'outils':
+      base = '/outils';
       break;
     case 'profil':
       base = '/profil';
@@ -328,7 +328,7 @@ export function App() {
       if (tab) {
         pageTitle = tab.pageTitle[lang];
       }
-      if (route === 'shaderpusher') {
+      if (route === 'outils') {
         description = SITE_CONTENT.shaderpusher.intro[lang];
         ogImage = `${SITE_ORIGIN}/assets/projects/shaderpusher/05-resolume-ffgl.jpg`;
       } else if (route === 'profil') {
@@ -587,7 +587,7 @@ export function App() {
                         isCurrent={isCurrent}
                         className="nav-tab-btn"
                         onPreload={
-                          tab.id === 'shaderpusher'
+                          tab.id === 'outils'
                             ? () => void loadShaderPusherView()
                             : undefined
                         }
@@ -655,7 +655,7 @@ export function App() {
                     isCurrent={isCurrent}
                     className="mobile-tab-btn"
                     onPreload={
-                      tab.id === 'shaderpusher'
+                      tab.id === 'outils'
                         ? () => void loadShaderPusherView()
                         : undefined
                     }
@@ -673,7 +673,7 @@ export function App() {
             !unknownPath &&
             (route === 'motion' || route === 'design' || route === 'musique')
               ? 'is-list-viewport'
-              : !unknownPath && route === 'shaderpusher'
+              : !unknownPath && route === 'outils'
                 ? 'is-shaderpusher-viewport'
                 : ''
           }`}
@@ -783,12 +783,14 @@ export function App() {
                 />
               )}
 
-              {route === 'shaderpusher' && (
+              {route === 'outils' && (
                 <Suspense fallback={null}>
                   <ShaderPusherView
                     lang={lang}
                     getAudioMetrics={bestOfAudio.getBeatMetrics}
                     audioPlaying={bestOfAudio.isPlaying}
+                    buildHref={buildHref}
+                    onOpenProfil={() => navigateToRoute('profil')}
                   />
                 </Suspense>
               )}

@@ -17,6 +17,9 @@ RewriteRule ^ https://jeromelebel.com%{REQUEST_URI} [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://jeromelebel.com/ [R=301,L]
 
+# Rediriger l'ancienne route /shaderpusher vers /outils/
+RewriteRule ^shaderpusher/?$ https://jeromelebel.com/outils/ [R=301,L,NC]
+
 # Servir les fichiers et dossiers existants normalement
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

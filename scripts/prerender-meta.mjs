@@ -232,6 +232,7 @@ function buildBaseGraph(contact, siteContent) {
     },
     sameAs: [
       contact.linkedinUrl,
+      contact.githubUrl,
       contact.xnQuebecUrl,
       contact.instagramMelesul3Url,
       contact.instagramPocailleUrl,
@@ -360,7 +361,7 @@ function buildSitemapXml(routes, lastmod) {
       const priority =
         r.routePath === '/'
           ? '1.0'
-          : ['/motion', '/design', '/musique', '/shaderpusher', '/profil'].includes(r.routePath)
+          : ['/motion', '/design', '/musique', '/outils', '/profil'].includes(r.routePath)
             ? '0.9'
             : ['/ravedenuit', '/pocaille'].includes(r.routePath)
               ? '0.8'
@@ -429,6 +430,7 @@ function buildLlmsTxt({
 - **Courriel / Email:** ${CONTACT_INFO.email}
 - **Téléphone / Phone:** ${CONTACT_INFO.phoneDisplay}
 - **LinkedIn:** ${CONTACT_INFO.linkedinUrl}
+- **GitHub:** ${CONTACT_INFO.githubUrl}
 - **Xn Québec:** ${CONTACT_INFO.xnQuebecUrl}
 - **Membre ACRÉA:** ${CONTACT_INFO.acreaUrl}
 - **Membre SAT (Société des arts technologiques):** ${CONTACT_INFO.satMemberUrl}
@@ -443,14 +445,16 @@ function buildLlmsTxt({
 - [Motion & Scène](${canonicalUrlFor('/motion')}): ${SITE_CONTENT.motion.subtitle.fr}
 - [Design graphique](${canonicalUrlFor('/design')}): ${SITE_CONTENT.design.subtitle.fr}
 - [Musique & Audio](${canonicalUrlFor('/musique')}): ${SITE_CONTENT.musique.subtitle.fr}
-- [ShaderPusher](${canonicalUrlFor('/shaderpusher')}): Outil maison de création de shaders GLSL temps réel et plugins FFGL natifs pour Resolume Arena.
+- [Outils & IA (ShaderPusher & MELESUL3.TV)](${canonicalUrlFor('/outils')}): Outil maison ShaderPusher (GLSL / FFGL Resolume Arena) et MELESUL3.TV (boîte TV Android recyclée en lecteur autonome de shaders, vidéos et photos).
 - [Profil & Contact](${canonicalUrlFor('/profil')}): Parcours, outils, compétences techniques AV et coordonnées.
 - [Rave de Nuit (CISM 89,3 FM)](${canonicalUrlFor('/ravedenuit')}): ${RAVE_DE_NUIT_HUB.bio.fr}
 - [DJ Pocaille (Hub musical)](${canonicalUrlFor('/pocaille')}): ${POCAILLE_HUB.bio.fr}
 
-## ShaderPusher (Outil temps réel GLSL / FFGL)
+## Outils & IA — ShaderPusher & MELESUL3.TV
 
 ${SITE_CONTENT.shaderpusher.intro.fr}
+
+**MELESUL3.TV (https://github.com/Pocaille/melesul3-tv)** : Boîte TV Android recyclée (HK1 Max) transformée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression, gérable par code QR depuis un téléphone.
 
 ## Parcours / Career Background
 
@@ -561,6 +565,7 @@ function buildLlmsFullTxt({
 
 - Website: ${SITE_ORIGIN}/
 - LinkedIn: ${CONTACT_INFO.linkedinUrl}
+- GitHub: ${CONTACT_INFO.githubUrl}
 - Xn Québec: ${CONTACT_INFO.xnQuebecUrl}
 - ACRÉA Member: ${CONTACT_INFO.acreaUrl}
 - SAT Member (Société des arts technologiques): ${CONTACT_INFO.satMemberUrl}
@@ -573,11 +578,12 @@ function buildLlmsFullTxt({
 - Mixcloud (DJ sets): https://www.mixcloud.com/pocaille/
 - Rave de Nuit (CISM 89.3 FM): https://cism893.ca/emissions/rave-de-nuit/
 
-## ShaderPusher (Custom Real-Time GLSL & FFGL Tool)
+## Tools & AI — ShaderPusher & MELESUL3.TV
 
-- **URL:** ${canonicalUrlFor('/shaderpusher')}
-- **FR:** ${SITE_CONTENT.shaderpusher.intro.fr}
-- **EN:** ${SITE_CONTENT.shaderpusher.intro.en}
+- **URL:** ${canonicalUrlFor('/outils')}
+- **ShaderPusher (FR):** ${SITE_CONTENT.shaderpusher.intro.fr}
+- **ShaderPusher (EN):** ${SITE_CONTENT.shaderpusher.intro.en}
+- **MELESUL3.TV (GitHub):** https://github.com/Pocaille/melesul3-tv — Upcycled Android TV box (HK1 Max, Kotlin / OpenGL ES 2.0) turned into a plug-and-play kiosk shader, video & photo player with QR-code phone web upload and automatic resume.
 
 ## Career Timeline
 
@@ -689,7 +695,7 @@ async function main() {
           },
         ],
       },
-      prerenderHtml: `<h1>Jérôme LeBel (Melesul3 / DJ Pocaille)</h1><p>${escapeHtml(SITE_CONTENT.home.summaryLine.fr)}</p><p>${escapeHtml(SITE_CONTENT.profil.bio.fr)}</p><nav aria-label="Navigation principale"><ul><li><a href="/motion/">Motion &amp; Scène</a></li><li><a href="/design/">Design graphique</a></li><li><a href="/musique/">Musique &amp; Audio</a></li><li><a href="/shaderpusher/">ShaderPusher (Shaders GLSL &amp; FFGL)</a></li><li><a href="/profil/">Profil &amp; Contact</a></li><li><a href="/ravedenuit/">Rave de Nuit — CISM 89,3 FM</a></li><li><a href="/pocaille/">DJ Pocaille</a></li></ul></nav><p>Courriel : <a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a> · Téléphone : <a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a></p>`,
+      prerenderHtml: `<h1>Jérôme LeBel (Melesul3 / DJ Pocaille)</h1><p>${escapeHtml(SITE_CONTENT.home.summaryLine.fr)}</p><p>${escapeHtml(SITE_CONTENT.profil.bio.fr)}</p><nav aria-label="Navigation principale"><ul><li><a href="/motion/">Motion &amp; Scène</a></li><li><a href="/design/">Design graphique</a></li><li><a href="/musique/">Musique &amp; Audio</a></li><li><a href="/outils/">Outils &amp; IA (ShaderPusher &amp; MELESUL3.TV)</a></li><li><a href="/profil/">Profil &amp; Contact</a></li><li><a href="/ravedenuit/">Rave de Nuit — CISM 89,3 FM</a></li><li><a href="/pocaille/">DJ Pocaille</a></li></ul></nav><p>Courriel : <a href="mailto:${escapeHtml(CONTACT_INFO.email)}">${escapeHtml(CONTACT_INFO.email)}</a> · Téléphone : <a href="${escapeHtml(CONTACT_INFO.phoneHref)}">${escapeHtml(CONTACT_INFO.phoneDisplay)}</a></p>`,
     },
     {
       routePath: '/motion',
@@ -773,10 +779,10 @@ async function main() {
       prerenderHtml: `<h1>${escapeHtml(SITE_CONTENT.musique.heading.fr)}</h1><p>${escapeHtml(SITE_CONTENT.musique.subtitle.fr)}</p><ul>${MUSIC_PROJECTS.map((p) => `<li><a href="/musique/${escapeHtml(p.id)}/">${escapeHtml(p.title.fr)}</a> (${escapeHtml(p.year.fr)}) — ${escapeHtml(p.summary.fr)}</li>`).join('')}</ul>`,
     },
     {
-      routePath: '/shaderpusher',
-      title: NAV_TABS.find((t) => t.id === 'shaderpusher').pageTitle.fr,
+      routePath: '/outils',
+      title: NAV_TABS.find((t) => t.id === 'outils').pageTitle.fr,
       description:
-        'ShaderPusher : outil créatif de Jérôme LeBel pour générer des shaders GLSL audio-réactifs, plugins FFGL Resolume Arena et rendus 360°.',
+        'Outils & IA de Jérôme LeBel : ShaderPusher (shaders GLSL audio-réactifs & plugins FFGL Resolume Arena) et MELESUL3.TV (boîte Android recyclée).',
       ogImage: `${SITE_ORIGIN}/assets/projects/shaderpusher/05-resolume-ffgl.jpg`,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -785,22 +791,34 @@ async function main() {
           person,
           buildBreadcrumb([
             { name: 'Accueil', url: `${SITE_ORIGIN}/` },
-            { name: 'ShaderPusher', url: canonicalUrlFor('/shaderpusher') },
+            { name: 'Outils & IA', url: canonicalUrlFor('/outils') },
           ]),
           {
             '@type': 'SoftwareApplication',
             name: 'ShaderPusher',
             applicationCategory: 'MultimediaApplication',
             operatingSystem: 'macOS, Windows, WebGL2',
-            url: canonicalUrlFor('/shaderpusher'),
+            url: canonicalUrlFor('/outils'),
             image: `${SITE_ORIGIN}/assets/projects/shaderpusher/05-resolume-ffgl.jpg`,
             description: SITE_CONTENT.shaderpusher.intro.fr,
             author: { '@id': `${SITE_ORIGIN}/#person` },
             keywords: 'GLSL, FFGL, Resolume Arena, VJ, procedural shaders, 360 fulldome, WebGL2',
           },
+          {
+            '@type': 'SoftwareSourceCode',
+            name: 'MELESUL3.TV',
+            codeRepository: 'https://github.com/Pocaille/melesul3-tv',
+            programmingLanguage: ['Kotlin', 'GLSL'],
+            runtimePlatform: 'Android 9 (OpenGL ES 2.0)',
+            url: `${canonicalUrlFor('/outils')}#melesul3-tv`,
+            image: `${SITE_ORIGIN}/assets/projects/melesul3-tv/01-melesul3-tv-box.jpg`,
+            description:
+              'Boîte TV Android recyclée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression.',
+            author: { '@id': `${SITE_ORIGIN}/#person` },
+          },
         ],
       },
-      prerenderHtml: `<h1>ShaderPusher</h1><p>${escapeHtml(SITE_CONTENT.shaderpusher.intro.fr)}</p><p>${escapeHtml(SITE_CONTENT.shaderpusher.intro.en)}</p><p><a href="/">← Retour à l'accueil</a> · <a href="/motion/">Motion &amp; Scène</a></p>`,
+      prerenderHtml: `<h1>Outils &amp; IA — ShaderPusher &amp; MELESUL3.TV</h1><h2>ShaderPusher</h2><p>${escapeHtml(SITE_CONTENT.shaderpusher.intro.fr)}</p><h2>MELESUL3.TV</h2><p>Boîte TV Android recyclée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression (<a href="https://github.com/Pocaille/melesul3-tv">GitHub</a>).</p><p><a href="/">← Retour à l'accueil</a> · <a href="/motion/">Motion &amp; Scène</a></p>`,
     },
     {
       routePath: '/profil',

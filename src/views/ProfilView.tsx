@@ -188,6 +188,14 @@ export function ProfilView({ lang, onNavigateHub, buildHref }: ProfilViewProps) 
               LinkedIn ↗
             </a>
             <a
+              href={CONTACT_INFO.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-social-link"
+            >
+              GitHub ↗
+            </a>
+            <a
               href={CONTACT_INFO.instagramMelesul3Url}
               target="_blank"
               rel="noopener noreferrer"
@@ -389,6 +397,15 @@ export function ProfilView({ lang, onNavigateHub, buildHref }: ProfilViewProps) 
           </section>
         </div>
       </div>
+
+      <footer className="profil-copyright">
+        <LockedText
+          fr={p.copyright.fr}
+          en={p.copyright.en}
+          lang={lang}
+          align="start"
+        />
+      </footer>
     </div>
   );
 }

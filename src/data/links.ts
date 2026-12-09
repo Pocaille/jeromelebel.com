@@ -6,6 +6,8 @@ export const CONTACT_INFO = {
   phoneHref: 'tel:+15147160291',
   linkedinUrl: 'https://www.linkedin.com/in/jerome-lebel',
   linkedinDisplay: 'jerome-lebel',
+  githubUrl: 'https://github.com/Pocaille',
+  githubDisplay: 'github.com/Pocaille',
   xnQuebecUrl: 'https://www.xnquebec.co/membres/jerome-lebel/',
   acreaUrl: 'https://www.acrea.ca/',
   satMemberUrl:
