@@ -43,7 +43,9 @@ export function ShowcaseShaderPlayer({
   bgOverrideId = null,
   onToggleBgOverride,
 }: ShowcaseShaderPlayerProps) {
-  const [selectedId, setSelectedId] = useState<ShowcaseShaderId>('aurora-veil');
+  const [selectedId, setSelectedId] = useState<ShowcaseShaderId>(
+    () => bgOverrideId ?? 'aurora-veil'
+  );
   // Auto-start when music (or dev ?audiosim=1) is already playing; otherwise stay paused until interacted with
   const [paused, setPaused] = useState<boolean>(
     () => !audioPlaying && !isAudioSimEnabled()
@@ -52,6 +54,12 @@ export function ShowcaseShaderPlayer({
   const [shaderIncompatible, setShaderIncompatible] = useState(false);
 
   const isBgMode = bgOverrideId !== null;
+
+  useEffect(() => {
+    if (bgOverrideId) {
+      setSelectedId(bgOverrideId);
+    }
+  }, [bgOverrideId]);
 
   useEffect(() => {
     if (audioPlaying) {
@@ -403,24 +411,17 @@ export function ShowcaseShaderPlayer({
   const handleSelectLook = (id: ShowcaseShaderId) => {
     setSelectedId(id);
     setPaused(false);
-    if (isBgMode && onToggleBgOverride) {
+    if (!shaderIncompatible && onToggleBgOverride) {
       onToggleBgOverride(id);
     }
     window.requestAnimationFrame(() => syncLoopRef.current?.());
   };
 
-  const handleToggleBackground = () => {
+  const handleActivateWindow = () => {
     if (shaderIncompatible) return;
-    if (onToggleBgOverride) {
-      if (isBgMode) {
-        onToggleBgOverride(null);
-        setPaused(false);
-      } else {
-        setPaused(false);
-        onToggleBgOverride(selectedId);
-      }
-    } else if (paused) {
-      setPaused(false);
+    setPaused(false);
+    if (!isBgMode && onToggleBgOverride) {
+      onToggleBgOverride(selectedId);
     }
   };
 
@@ -453,46 +454,20 @@ export function ShowcaseShaderPlayer({
 
       <div
         ref={wrapRef}
-        className={`showcase-canvas-wrap ${paused ? 'is-paused' : ''} ${
+        className={`showcase-canvas-wrap ${paused && !isBgMode ? 'is-paused' : ''} ${
           isBgMode ? 'is-bg-mode' : ''
         }`}
         style={{ backgroundColor: isBgMode ? 'transparent' : activeShader.bgColor }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
+        onClick={handleActivateWindow}
       >
         <canvas
           ref={canvasRef}
           className="showcase-canvas"
           style={{ opacity: isBgMode ? 0 : 1 }}
-          aria-hidden="true"
+          aria-label={`ShaderPusher WebGL2 — ${activeShader.name}`}
         />
-        {!shaderIncompatible && (
-          <button
-            type="button"
-            className="showcase-canvas-trigger"
-            aria-pressed={isBgMode}
-            onClick={handleToggleBackground}
-            aria-label={
-              isBgMode
-                ? lang === 'fr'
-                  ? `Quitter le mode arrière-plan pour ${activeShader.name}`
-                  : `Exit background mode for ${activeShader.name}`
-                : lang === 'fr'
-                  ? `Afficher ${activeShader.name} en arrière-plan de la page`
-                  : `Project ${activeShader.name} as the page background`
-            }
-          >
-            <span className="showcase-bg-hint">
-              {isBgMode
-                ? lang === 'fr'
-                  ? 'Fond actif · Cliquer pour rétablir'
-                  : 'Background active · Click to reset'
-                : lang === 'fr'
-                  ? 'Cliquer pour afficher en fond'
-                  : 'Click to project as background'}
-            </span>
-          </button>
-        )}
         {shaderIncompatible && (
           <div className="showcase-incompatible-overlay" role="status">
             <p className="showcase-incompatible-title">

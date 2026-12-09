@@ -265,21 +265,20 @@ export function App() {
   const { route, projectId, unknownPath } = loc;
   const isStandaloneHub = route === 'ravedenuit' || route === 'pocaille';
   const activeShader = SHADERS[activeShaderId];
-  const showcaseOverrideShader: OverrideShaderDef | null =
-    route === 'outils' && showcaseBgId
-      ? (() => {
-          const found = SHOWCASE_SHADERS.find((s) => s.id === showcaseBgId);
-          return found
-            ? {
-                id: found.id,
-                source: found.source,
-                scale: found.inlineScale,
-                loopSeconds: found.loopSeconds,
-                timeMode: found.timeMode,
-              }
-            : null;
-        })()
-      : null;
+  const showcaseOverrideShader: OverrideShaderDef | null = showcaseBgId
+    ? (() => {
+        const found = SHOWCASE_SHADERS.find((s) => s.id === showcaseBgId);
+        return found
+          ? {
+              id: found.id,
+              source: found.source,
+              scale: found.inlineScale,
+              loopSeconds: found.loopSeconds,
+              timeMode: found.timeMode,
+            }
+          : null;
+      })()
+    : null;
   const chrome = SITE_CONTENT.chrome;
   const centerDesktopTabs = NAV_TABS.filter((t) => t.id !== 'profil');
   const profilTab = NAV_TABS.find((t) => t.id === 'profil')!;
@@ -406,7 +405,6 @@ export function App() {
       }
       setLoc(next);
       setActiveShaderId(getDefaultShaderForRoute(next.route));
-      if (next.route !== 'outils') setShowcaseBgId(null);
       setIsVideoPlaying(false);
     };
     window.addEventListener('popstate', handlePopState);
@@ -436,7 +434,6 @@ export function App() {
       const changingSection = nextRoute !== route || unknownPath !== null;
       setLoc({ route: nextRoute, projectId: nextProjectId, unknownPath: null });
       setActiveShaderId(getDefaultShaderForRoute(nextRoute));
-      if (nextRoute !== 'outils') setShowcaseBgId(null);
       setIsVideoPlaying(false);
       if (changingSection) {
         if (mainRef.current) {
@@ -559,7 +556,7 @@ export function App() {
 
       <div
         className={`console-shell ${isStandaloneHub ? 'is-hub-shell' : ''} ${
-          showcaseOverrideShader ? 'is-shader-bg-active' : ''
+          route === 'outils' && showcaseOverrideShader ? 'is-shader-bg-active' : ''
         }`}
       >
         <header className="console-topbar">
