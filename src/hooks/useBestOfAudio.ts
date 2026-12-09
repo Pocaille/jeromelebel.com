@@ -3,6 +3,7 @@ import {
   BEST_OF_TRACKS,
   type BeatGridPoint,
   type BestOfTrack,
+  type TrackCueKind,
 } from '../data/bestOfTracks';
 
 export interface AudioBeatMetrics {
@@ -20,6 +21,11 @@ export interface AudioBeatMetrics {
   barPhase: number;  // 0..1 exact phase within current 4-beat bar
   phrase: number;    // 0..1 exact phase within 8-bar phrase (32 beats)
   bpm: number;       // active BPM from Rekordbox beatgrid
+  beatInBar: 1 | 2 | 3 | 4; // 1..4 count inside bar (honors future fourCountAnchors)
+  barIndex: number;         // monotonic 4-beat bar index
+  activeCue: TrackCueKind | null; // latest crossed TrackCuePoint kind
+  cueImpulse: number;       // 1->0 exponential decay on cue hit (~1.2s)
+  cueMoveHint: string | null; // optional moveHint from active TrackCuePoint
 }
 
 export interface AudioSimOverrides {
@@ -82,58 +88,82 @@ function expFollow(current: number, target: number, dt: number, tau: number): nu
 function sampleBeatGrid(
   grid: readonly BeatGridPoint[],
   tSec: number,
-  fallbackBpm: number
+  fallbackBpm: number,
+  fourCountAnchors?: readonly number[]
 ): {
   bpm: number;
   beatPhase: number;
   barPhase: number;
   phrase: number;
+  beatInBar: 1 | 2 | 3 | 4;
+  barIndex: number;
   isDownbeat: boolean;
 } {
+  let bpm = fallbackBpm > 0 ? fallbackBpm : 120;
+  let beatPhase = 0;
+  let barBeat = 0;
+  let barIndex = 0;
+  let phrase = 0;
+
   if (!grid.length) {
-    const bpm = fallbackBpm > 0 ? fallbackBpm : 120;
     const beats = Math.max(0, tSec) * (bpm / 60);
     const beatNum = Math.floor(beats);
-    const beatPhase = beats - beatNum;
-    const barBeat = beatNum % 4;
+    beatPhase = beats - beatNum;
+    barBeat = beatNum % 4;
+    barIndex = Math.floor(beatNum / 4);
     const phraseBeat = beatNum % 32;
-    return {
-      bpm,
-      beatPhase,
-      barPhase: (barBeat + beatPhase) / 4,
-      phrase: (phraseBeat + beatPhase) / 32,
-      isDownbeat: barBeat === 0,
-    };
-  }
-
-  let lo = 0;
-  let hi = grid.length - 1;
-  let idx = 0;
-  if (tSec >= grid[0][0]) {
-    while (lo <= hi) {
-      const mid = (lo + hi) >> 1;
-      if (grid[mid][0] <= tSec) {
-        idx = mid;
-        lo = mid + 1;
-      } else {
-        hi = mid - 1;
+    phrase = (phraseBeat + beatPhase) / 32;
+  } else {
+    let lo = 0;
+    let hi = grid.length - 1;
+    let idx = 0;
+    if (tSec >= grid[0][0]) {
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (grid[mid][0] <= tSec) {
+          idx = mid;
+          lo = mid + 1;
+        } else {
+          hi = mid - 1;
+        }
       }
     }
+
+    const [inizio, bpmRaw, battito] = grid[idx];
+    bpm = bpmRaw > 0 ? bpmRaw : fallbackBpm || 120;
+    const beatsFromMarker = (tSec - inizio) * (bpm / 60);
+    const beatNum = Math.floor(beatsFromMarker);
+    beatPhase = ((beatsFromMarker - beatNum) + 1) % 1;
+    const totalBeat = battito - 1 + beatNum;
+    barBeat = ((totalBeat % 4) + 4) % 4;
+    barIndex = Math.max(0, Math.floor(totalBeat / 4));
+    const phraseBeat = ((totalBeat % 32) + 32) % 32;
+    phrase = (phraseBeat + beatPhase) / 32;
   }
 
-  const [inizio, bpmRaw, battito] = grid[idx];
-  const bpm = bpmRaw > 0 ? bpmRaw : fallbackBpm || 120;
-  const beatsFromMarker = (tSec - inizio) * (bpm / 60);
-  const beatNum = Math.floor(beatsFromMarker);
-  const beatPhase = ((beatsFromMarker - beatNum) + 1) % 1;
-  const totalBeat = battito - 1 + beatNum;
-  const barBeat = ((totalBeat % 4) + 4) % 4;
-  const phraseBeat = ((totalBeat % 32) + 32) % 32;
+  // Optional 4-count override anchors (user-curated downbeat timestamps)
+  if (fourCountAnchors && fourCountAnchors.length > 0 && tSec >= fourCountAnchors[0]) {
+    let anchorIdx = 0;
+    for (let i = 0; i < fourCountAnchors.length; i++) {
+      if (fourCountAnchors[i] <= tSec) anchorIdx = i;
+      else break;
+    }
+    const beatsSinceAnchor = Math.max(0, (tSec - fourCountAnchors[anchorIdx]) * (bpm / 60));
+    const bNum = Math.floor(beatsSinceAnchor);
+    beatPhase = beatsSinceAnchor - bNum;
+    barBeat = bNum % 4;
+    barIndex = anchorIdx * 8 + Math.floor(bNum / 4);
+    phrase = ((bNum % 32) + beatPhase) / 32;
+  }
+
+  const beatInBar = (barBeat + 1) as 1 | 2 | 3 | 4;
   return {
     bpm,
     beatPhase,
     barPhase: (barBeat + beatPhase) / 4,
-    phrase: (phraseBeat + beatPhase) / 32,
+    phrase,
+    beatInBar,
+    barIndex,
     isDownbeat: barBeat === 0,
   };
 }
@@ -218,6 +248,10 @@ export function useBestOfAudio(): BestOfAudioController {
     highSmooth: 0,
     beatEnvelope: 0,
     downbeatEnvelope: 0,
+    lastCueIdx: -1,
+    cueImpulse: 0,
+    activeCue: null as TrackCueKind | null,
+    cueMoveHint: null as string | null,
     wasPlaying: false,
     out: {
       playing: false,
@@ -234,6 +268,11 @@ export function useBestOfAudio(): BestOfAudioController {
       barPhase: 0,
       phrase: 0,
       bpm: 120,
+      beatInBar: 1,
+      barIndex: 0,
+      activeCue: null,
+      cueImpulse: 0,
+      cueMoveHint: null,
     } as AudioBeatMetrics,
   });
 
@@ -274,6 +313,9 @@ export function useBestOfAudio(): BestOfAudioController {
         metricsRef.current.inBreak = false;
         metricsRef.current.lowEnergySec = 0;
         metricsRef.current.prevManualBreak = false;
+        metricsRef.current.lastCueIdx = -1;
+        metricsRef.current.activeCue = null;
+        metricsRef.current.cueMoveHint = null;
         const nextIdx = (trackIndexRef.current + 1) % BEST_OF_TRACKS.length;
         trackIndexRef.current = nextIdx;
         setTrackIndex(nextIdx);
@@ -353,6 +395,9 @@ export function useBestOfAudio(): BestOfAudioController {
         metricsRef.current.inBreak = false;
         metricsRef.current.lowEnergySec = 0;
         metricsRef.current.prevManualBreak = false;
+        metricsRef.current.lastCueIdx = -1;
+        metricsRef.current.activeCue = null;
+        metricsRef.current.cueMoveHint = null;
         setCurrentTime(0);
         setDuration(0);
         audio.src = nextTrack.src;
@@ -486,6 +531,11 @@ export function useBestOfAudio(): BestOfAudioController {
       m.out.barPhase = sim.barPhase !== null ? clamp01(sim.barPhase) : barPhase;
       m.out.phrase = sim.phrase !== null ? clamp01(sim.phrase) : phrase;
       m.out.bpm = bpm;
+      m.out.beatInBar = ((barBeat + 1) as 1 | 2 | 3 | 4);
+      m.out.barIndex = Math.floor(totalBeats / 4);
+      m.out.activeCue = inBreakSection ? 'break' : isDropWindow ? 'drop' : 'groove';
+      m.out.cueImpulse = m.dropEnv;
+      m.out.cueMoveHint = null;
       return m.out;
     }
 
@@ -546,6 +596,11 @@ export function useBestOfAudio(): BestOfAudioController {
         m.out.barPhase = 0;
         m.out.phrase = 0;
         m.out.bpm = track.bpm;
+        m.out.beatInBar = 1;
+        m.out.barIndex = 0;
+        m.out.activeCue = null;
+        m.out.cueImpulse = 0;
+        m.out.cueMoveHint = null;
         return m.out;
       }
 
@@ -560,6 +615,11 @@ export function useBestOfAudio(): BestOfAudioController {
       m.out.beat = m.beatEnvelope;
       m.out.downbeat = m.downbeatEnvelope;
       m.out.bpm = track.bpm;
+      m.out.beatInBar = 1;
+      m.out.barIndex = 0;
+      m.out.activeCue = null;
+      m.out.cueImpulse = 0;
+      m.out.cueMoveHint = null;
       return m.out;
     }
 
@@ -609,8 +669,38 @@ export function useBestOfAudio(): BestOfAudioController {
           : 0;
     const syncTime = Math.max(0, (audio.currentTime || 0) - latency);
 
-    const gridSample = sampleBeatGrid(track.grid, syncTime, track.bpm);
+    const gridSample = sampleBeatGrid(
+      track.grid,
+      syncTime,
+      track.bpm,
+      track.fourCountAnchors
+    );
     const energyRaw = clamp01(bassRaw * 0.72 + midRaw * 0.28);
+
+    // Optional cue tracking for future user-authored TrackCuePoints
+    if (track.cues && track.cues.length > 0) {
+      let cueIdx = -1;
+      for (let i = 0; i < track.cues.length; i++) {
+        if (track.cues[i].timeSec <= syncTime) cueIdx = i;
+        else break;
+      }
+      if (cueIdx > m.lastCueIdx && cueIdx >= 0) {
+        const cue = track.cues[cueIdx];
+        m.activeCue = cue.kind;
+        m.cueMoveHint = cue.moveHint ?? null;
+        m.cueImpulse = 1.0;
+      } else if (cueIdx < m.lastCueIdx) {
+        // User sought backward
+        m.activeCue = cueIdx >= 0 ? track.cues[cueIdx].kind : null;
+        m.cueMoveHint = cueIdx >= 0 ? (track.cues[cueIdx].moveHint ?? null) : null;
+      }
+      m.lastCueIdx = cueIdx;
+    } else {
+      m.activeCue = m.inBreak ? 'break' : m.dropEnv > 0.35 ? 'drop' : 'groove';
+      m.cueMoveHint = null;
+    }
+    m.cueImpulse *= Math.exp(-dt / 0.45);
+    if (m.cueImpulse < 0.002) m.cueImpulse = 0;
 
     // Groove (~2s smoothed energy), fast (~0.25s) & slow (~10s) break envelopes
     m.grooveSmooth = expFollow(m.grooveSmooth, energyRaw, dt, 2.0);
@@ -710,6 +800,11 @@ export function useBestOfAudio(): BestOfAudioController {
     m.out.barPhase = gridSample.barPhase;
     m.out.phrase = gridSample.phrase;
     m.out.bpm = gridSample.bpm;
+    m.out.beatInBar = gridSample.beatInBar;
+    m.out.barIndex = gridSample.barIndex;
+    m.out.activeCue = m.activeCue;
+    m.out.cueImpulse = m.cueImpulse;
+    m.out.cueMoveHint = m.cueMoveHint;
     return m.out;
   }, []);
 

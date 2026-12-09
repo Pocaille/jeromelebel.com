@@ -7,11 +7,17 @@ interface ProfilViewProps {
   lang: Lang;
   onNavigateHub: (hub: StandaloneRouteId) => void;
   buildHref: (path: string) => string;
+  buddyEnabled?: boolean;
 }
 
 type CopyState = 'idle' | 'copied' | 'manual';
 
-export function ProfilView({ lang, onNavigateHub, buildHref }: ProfilViewProps) {
+export function ProfilView({
+  lang,
+  onNavigateHub,
+  buildHref,
+  buddyEnabled = false,
+}: ProfilViewProps) {
   const [copyState, setCopyState] = useState<CopyState>('idle');
   const emailLinkRef = useRef<HTMLAnchorElement | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -406,6 +412,10 @@ export function ProfilView({ lang, onNavigateHub, buildHref }: ProfilViewProps) 
           align="start"
         />
       </footer>
+
+      {buddyEnabled && (
+        <div className="profil-buddy-stage" data-buddy-home aria-hidden="true" />
+      )}
     </div>
   );
 }

@@ -27,6 +27,7 @@ import {
   MusicMiniPlayer,
   TopBarAudioMini,
 } from './components/MusicMiniPlayer';
+import { BuddyToggleX } from './components/BuddyToggleX';
 import { useBestOfAudio } from './hooks/useBestOfAudio';
 import { HomeView } from './views/HomeView';
 import { ProjectsListView } from './views/ProjectsListView';
@@ -36,6 +37,9 @@ import { StandaloneHubView } from './views/StandaloneHubView';
 const loadShaderPusherView = () =>
   import('./views/ShaderPusherView').then((m) => ({ default: m.ShaderPusherView }));
 const ShaderPusherView = lazy(loadShaderPusherView);
+
+const loadJeromeBuddyOverlay = () => import('./components/JeromeBuddyOverlay');
+const JeromeBuddyOverlay = lazy(loadJeromeBuddyOverlay);
 
 const LANG_STORAGE_KEY = 'jl_portfolio_lang';
 const FX_STORAGE_KEY = 'jl_portfolio_fx';
@@ -259,6 +263,7 @@ export function App() {
   const [showcaseBgId, setShowcaseBgId] = useState<ShowcaseShaderId | null>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [hubReturnRoute, setHubReturnRoute] = useState<MainViewId>('home');
+  const [buddyEnabled, setBuddyEnabled] = useState(false);
   const mainRef = useRef<HTMLElement | null>(null);
   const bestOfAudio = useBestOfAudio();
 
@@ -825,6 +830,7 @@ export function App() {
                   lang={lang}
                   onNavigateHub={(h) => navigateToRoute(h)}
                   buildHref={buildHref}
+                  buddyEnabled={buddyEnabled}
                 />
               )}
 
@@ -847,6 +853,29 @@ export function App() {
           )}
         </main>
       </div>
+      {!isStandaloneHub && (
+        <BuddyToggleX
+          active={buddyEnabled}
+          isMusicPlaying={bestOfAudio.isPlaying}
+          getAudioMetrics={bestOfAudio.getBeatMetrics}
+          lang={lang}
+          onToggle={() => setBuddyEnabled((prev) => !prev)}
+        />
+      )}
+      {!isStandaloneHub && buddyEnabled && (
+        <Suspense fallback={null}>
+          <JeromeBuddyOverlay
+            route={route as MainViewId}
+            lang={lang}
+            activeShader={activeShader}
+            audio={bestOfAudio}
+            isSleepingRequested={false}
+            onSleepChange={(sleeping) => {
+              if (sleeping) setBuddyEnabled(false);
+            }}
+          />
+        </Suspense>
+      )}
       {import.meta.env.DEV && <AudioSimPanel />}
     </div>
   );

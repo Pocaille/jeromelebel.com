@@ -36,6 +36,11 @@ export const ZERO_AUDIO_METRICS: AudioBeatMetrics = {
   barPhase: 0,
   phrase: 0,
   bpm: 120,
+  beatInBar: 1,
+  barIndex: 0,
+  activeCue: null,
+  cueImpulse: 0,
+  cueMoveHint: null,
 };
 
 function clamp01(v: number): number {

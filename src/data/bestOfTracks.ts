@@ -1,6 +1,25 @@
 /** [inizioSec, bpm, battito (1..4)] synced to the encoded .m4a audio */
 export type BeatGridPoint = readonly [number, number, number];
 
+export type TrackCueKind =
+  | 'intro'
+  | 'groove'
+  | 'break'
+  | 'buildup'
+  | 'drop'
+  | 'climax'
+  | 'outro'
+  | 'signature'
+  | 'prop';
+
+export interface TrackCuePoint {
+  timeSec: number;
+  kind: TrackCueKind;
+  barBeat?: 1 | 2 | 3 | 4;
+  moveHint?: string;
+  label?: string;
+}
+
 export interface BestOfTrack {
   id: string;
   title: string;
@@ -9,6 +28,10 @@ export interface BestOfTrack {
   grid: readonly BeatGridPoint[];
   /** Optional manual breakdown windows [startSec, endSec] that override auto break detection */
   breaks?: readonly (readonly [number, number])[];
+  /** Optional 4-count bar downbeat anchors (seconds) for tightening bar phase later */
+  fourCountAnchors?: readonly number[];
+  /** Optional editorial / Rekordbox cue markers (seconds) for driving future visual/3D moves */
+  cues?: readonly TrackCuePoint[];
 }
 
 /**
