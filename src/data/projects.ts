@@ -321,7 +321,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     thumbnailImg: '/assets/projects/grosjoueurs/01-swmg-mowie-starburst.jpg',
     cardThumbImg: '/assets/thumbs/swmg-card.jpg',
-    youtubeId: 'uuy5hRtODY8',
+    youtubeId: 'xM6IKM-kzZY',
     youtubePoster: '/assets/projects/grosjoueurs/swmg-youtube-poster.jpg',
     youtubeCaption: {
       fr: 'Récapitulatif VJ live (Melesul3) — Shadow Wizard Money Gang : Vendredi 13 Bash (Festival GrosJoueurs 2026)',
