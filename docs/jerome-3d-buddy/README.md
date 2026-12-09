@@ -92,6 +92,15 @@ npm run dev
    - Réactions physiques quand on le pousse ou le lâche près d'une carte (rattrapage d'une main au rebord avant de tomber !).
 4. **Activation par défaut** :
    - Une fois que la qualité des mouvements et de la physique est jugée « top notch », passer `buddyEnabled` à `true` par défaut dans `src/App.tsx` (tout en gardant le petit `X` discret pour le désactiver).
+5. **Idée bonus — Tamagotchi collectif (partagé par tous les visiteurs)** :
+   - **Concept** : Au lieu d'un compte avec login/mot de passe par personne (lourd et soumis à la Loi 25), un **seul Jérôme 3D collectif** est partagé par tous les visiteurs du site. Tout le monde s'occupe du même perso!
+   - **États partagés (calculés à la volée)** : un seul mini JSON sauvegardé (`groove`, `energie`, `humeur`, `derniere_musique_ts`, `derniere_interaction_ts`, `total_danses`, `accessoire_actuel`).
+     - Si personne ne lui a fait jouer de musique depuis plusieurs heures → il dort ou somnole sur sa chaise pliante.
+     - Le premier visiteur qui appuie sur Play (ou lui fait signe / lui change de shader) le réveille et remonte sa jauge pour tout le monde!
+     - Si plusieurs visiteurs le font danser dans la même journée → humeur survoltée, mouvements bonus ou props débloqués collectivement.
+     - S'il se fait trop lancer à la souris → petit état grognon/étourdi temporaire.
+   - **Architecture ultra-légère & gratuite** : un seul **Cloudflare Worker + Cloudflare KV** (ou Durable Object) sur le compte Cloudflare déjà utilisé pour `jeromelebel.com` — 2 endpoints (`GET /api/buddy-state`, `POST /api/buddy-action` avec anti-spam/rate-limit par IP), **zéro login, zéro donnée personnelle, 0 $**.
+   - **Variante hybride locale** : en plus de l'état collectif, un petit `localStorage` optionnel peut retenir si ce visiteur précis lui a déjà fait jouer une track aujourd'hui (ex. petit salut de reconnaissance).
 
 ---
 
