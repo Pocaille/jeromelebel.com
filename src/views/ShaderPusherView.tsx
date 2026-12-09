@@ -277,11 +277,15 @@ export function ShaderPusherView({
                   >
                     ›
                   </button>
-                  <span className="case-album-counter" aria-live="polite">
-                    {safeIdx + 1} / {totalShots}
-                  </span>
+                  <div className="case-album-overlay-bottom">
+                    <p className="case-album-caption">
+                      {currentShot.caption[lang]}
+                    </p>
+                    <span className="case-album-counter" aria-live="polite">
+                      {safeIdx + 1} / {totalShots}
+                    </span>
+                  </div>
                 </div>
-                <p className="case-album-caption">{currentShot.caption[lang]}</p>
               </div>
             </div>
           </div>

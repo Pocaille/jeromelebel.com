@@ -342,20 +342,22 @@ export function CaseStudyDialog({
                             >
                               ›
                             </button>
-                            <span
-                              className="case-album-counter"
-                              aria-live="polite"
-                            >
-                              {safeIdx + 1} / {totalSlides}
-                            </span>
+                            <div className="case-album-overlay-bottom">
+                              <p className="case-album-caption">
+                                {current.kind === 'video'
+                                  ? current.caption[lang]
+                                  : current.alt[lang]}
+                              </p>
+                              <span
+                                className="case-album-counter"
+                                aria-live="polite"
+                              >
+                                {safeIdx + 1} / {totalSlides}
+                              </span>
+                            </div>
                           </>
                         )}
                       </div>
-                      <p className="case-album-caption">
-                        {current.kind === 'video'
-                          ? current.caption[lang]
-                          : current.alt[lang]}
-                      </p>
                       {hasVideoSlide && (
                         <div
                           className="case-album-strip"
