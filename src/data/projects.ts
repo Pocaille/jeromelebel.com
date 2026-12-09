@@ -2104,13 +2104,7 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
       fr: 'Happening extérieur en boucle & diffusion Twitch en direct · After-party non officiel de collecte de sang Héma-Québec',
       en: 'Outdoor looping DJ happening & live Twitch broadcast · Unofficial Héma-Québec blood drive after-party',
     },
-    youtubeId: '7RMuE8wuKhg',
-    youtubePoster: '/assets/projects/blade-versailles/01-affiche-blade-place-versailles.jpg',
-    youtubeCaption: {
-      fr: 'Récapitulatif vidéo (9:16) — La toune de Blade non-stop dans le parking de la Place Versailles',
-      en: 'Video recap (9:16) — Blade Theme Non-Stop in the Place Versailles Parking Lot',
-    },
-    videoFirst: true,
+    // YouTube Short (7RMuE8wuKhg) temporarily hidden pending copyright dispute resolution
     thumbnailImg: '/assets/projects/blade-versailles/01-affiche-blade-place-versailles.jpg',
     cardThumbImg: '/assets/thumbs/blade-versailles-card.jpg',
     galleryImages: [
