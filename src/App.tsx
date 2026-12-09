@@ -15,7 +15,8 @@ import {
 } from './data/projects';
 import { POCAILLE_HUB, RAVE_DE_NUIT_HUB } from './data/links';
 import { SHADERS, type ShaderId } from './data/shaders';
-import { ShaderCanvas } from './components/ShaderCanvas';
+import { SHOWCASE_SHADERS, type ShowcaseShaderId } from './data/showcaseShaders';
+import { ShaderCanvas, type OverrideShaderDef } from './components/ShaderCanvas';
 import { AudioSimPanel } from './components/AudioSimPanel';
 import {
   BrandNavButton,
@@ -86,6 +87,9 @@ function parseRouteFromPath(pathname: string, hashRaw = ''): ParsedLocation {
 
   if (segments.length === 2 && subId) {
     if (head === 'motion' || head === 'projets' || head === 'projects' || head === 'scene') {
+      if (subId === 'praesidium-inis') {
+        return { route: 'outils', projectId: null, unknownPath: null };
+      }
       const normalizedId = subId === 'demo-vj-2025' ? 'satosphere' : subId;
       return { route: 'motion', projectId: normalizedId, unknownPath: null };
     }
@@ -252,6 +256,7 @@ export function App() {
   const [activeShaderId, setActiveShaderId] = useState<ShaderId>(() =>
     getDefaultShaderForRoute(parseRouteFromLocation().route)
   );
+  const [showcaseBgId, setShowcaseBgId] = useState<ShowcaseShaderId | null>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [hubReturnRoute, setHubReturnRoute] = useState<MainViewId>('home');
   const mainRef = useRef<HTMLElement | null>(null);
@@ -260,6 +265,21 @@ export function App() {
   const { route, projectId, unknownPath } = loc;
   const isStandaloneHub = route === 'ravedenuit' || route === 'pocaille';
   const activeShader = SHADERS[activeShaderId];
+  const showcaseOverrideShader: OverrideShaderDef | null =
+    route === 'outils' && showcaseBgId
+      ? (() => {
+          const found = SHOWCASE_SHADERS.find((s) => s.id === showcaseBgId);
+          return found
+            ? {
+                id: found.id,
+                source: found.source,
+                scale: found.inlineScale,
+                loopSeconds: found.loopSeconds,
+                timeMode: found.timeMode,
+              }
+            : null;
+        })()
+      : null;
   const chrome = SITE_CONTENT.chrome;
   const centerDesktopTabs = NAV_TABS.filter((t) => t.id !== 'profil');
   const profilTab = NAV_TABS.find((t) => t.id === 'profil')!;
@@ -386,6 +406,7 @@ export function App() {
       }
       setLoc(next);
       setActiveShaderId(getDefaultShaderForRoute(next.route));
+      if (next.route !== 'outils') setShowcaseBgId(null);
       setIsVideoPlaying(false);
     };
     window.addEventListener('popstate', handlePopState);
@@ -415,6 +436,7 @@ export function App() {
       const changingSection = nextRoute !== route || unknownPath !== null;
       setLoc({ route: nextRoute, projectId: nextProjectId, unknownPath: null });
       setActiveShaderId(getDefaultShaderForRoute(nextRoute));
+      if (nextRoute !== 'outils') setShowcaseBgId(null);
       setIsVideoPlaying(false);
       if (changingSection) {
         if (mainRef.current) {
@@ -529,12 +551,17 @@ export function App() {
 
       <ShaderCanvas
         shaderId={activeShaderId}
+        overrideShader={showcaseOverrideShader}
         fxEnabled={fxEnabled}
         isVideoPlaying={isVideoPlaying}
         getAudioMetrics={bestOfAudio.getBeatMetrics}
       />
 
-      <div className={`console-shell ${isStandaloneHub ? 'is-hub-shell' : ''}`}>
+      <div
+        className={`console-shell ${isStandaloneHub ? 'is-hub-shell' : ''} ${
+          showcaseOverrideShader ? 'is-shader-bg-active' : ''
+        }`}
+      >
         <header className="console-topbar">
           <div
             className={`topbar-primary-row ${
@@ -789,8 +816,9 @@ export function App() {
                     lang={lang}
                     getAudioMetrics={bestOfAudio.getBeatMetrics}
                     audioPlaying={bestOfAudio.isPlaying}
-                    buildHref={buildHref}
-                    onOpenProfil={() => navigateToRoute('profil')}
+                    bgOverrideId={showcaseBgId}
+                    onToggleBgOverride={setShowcaseBgId}
+                    onVideoPlayChange={setIsVideoPlaying}
                   />
                 </Suspense>
               )}

@@ -825,44 +825,6 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     schematic: 'stage-festival',
   },
   {
-    id: 'praesidium-inis',
-    year: { fr: '2025', en: '2025' },
-    category: 'explorations',
-    tags: {
-      fr: ['L’inis', 'Expérimentation', 'Sans IA en prod'],
-      en: ['L’inis', 'Experiment', 'No GenAI in prod'],
-    },
-    title: {
-      fr: 'PRÆSIDIUM — Exercice exploratoire (L’inis)',
-      en: 'PRÆSIDIUM — Exploratory Exercise (L’inis)',
-    },
-    venueOrContext: {
-      fr: 'L’inis, Montréal · Formation « S’approprier les outils de l’IA en audiovisuel » (mai 2025)',
-      en: 'L’inis, Montreal · Workshop “Mastering AI Tools in Audiovisual Creation” (May 2025)',
-    },
-    formatSpec: {
-      fr: 'Court métrage d’étude réalisé dans un cadre de formation critique sur les outils génératifs',
-      en: 'Study short film produced inside a hands-on workshop evaluating generative pipelines',
-    },
-    youtubeId: '6yBoRerOwhg',
-    thumbnailImg: '/assets/brand/inis-ia-2025.jpg',
-    cardThumbImg: '/assets/thumbs/inis-ia-2025-card.jpg',
-    summary: {
-      fr: 'Court métrage réalisé à L’inis avec les outils de 2025 (et un nombre limité de tokens) pour tester concrètement l’IA vidéo générative — une démarche qui a confirmé mon choix de ne pas l’utiliser dans mes productions.',
-      en: 'Short film made at L’inis with 2025 tools (on a limited token budget) to put generative AI video to the test — an experiment that confirmed my choice not to use generative AI in my work.',
-    },
-    detail: {
-      fr: 'Je n’utilise pas d’image ni de vidéo générée par IA dans mes projets : sur le plan esthétique, le rendu ne me convainc tout simplement pas et manque de véritable contrôle artistique. J’ai tout de même suivi cette formation à L’inis en mai 2025 — réalisée avec les outils disponibles en 2025 et un nombre limité de tokens — pour me challenger, explorer ces outils de l’intérieur et juger sur pièces plutôt que par préjugé. PRÆSIDIUM est le court métrage issu de cet exercice — et l’expérience n’a fait que confirmer mon parti pris : je préfère largement concevoir des visuels originaux, dirigés à la main ou en shaders temps réel (comme avec ShaderPusher).',
-      en: 'I don’t use generative AI imagery or video in my projects: aesthetically, the output doesn’t appeal to me and lacks real artistic control. I still took this workshop at L’inis in May 2025 — produced with the tools available in 2025 and a limited token budget — to challenge myself, test the pipeline firsthand, and form a grounded opinion from the inside. PRÆSIDIUM is the short film produced during that exercise — and coming out of it, my stance hasn’t changed: I much prefer crafting original, art-directed visuals by hand and in real-time shaders (as with ShaderPusher).',
-    },
-    tools: ['L’inis (atelier exploratoire)', 'Montage & postproduction', 'Habillage sonore'],
-    credits: {
-      fr: 'Formation professionnelle continue de L’inis avec Audric Gagnon (mai 2025).',
-      en: 'L’inis continuing education workshop led by Audric Gagnon (May 2025).',
-    },
-    schematic: 'stage-festival',
-  },
-  {
     id: 'amp-festival',
     year: { fr: '2025–2026', en: '2025–2026' },
     category: 'vj',
@@ -1135,6 +1097,24 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
         },
       },
     ],
+    youtubeVideos: [
+      {
+        id: 'fH_vPDQFbKM',
+        poster: 'https://i.ytimg.com/vi/fH_vPDQFbKM/hqdefault.jpg',
+        caption: {
+          fr: 'Das Mörtal — Hotline Miami II (Visualiser officiel par Melesul3)',
+          en: 'Das Mörtal — Hotline Miami II (Official Visualizer by Melesul3)',
+        },
+      },
+      {
+        id: 'GjwO4b9vihI',
+        poster: 'https://i.ytimg.com/vi/GjwO4b9vihI/hqdefault.jpg',
+        caption: {
+          fr: 'Das Mörtal — The Killing (Visualiser officiel par Melesul3)',
+          en: 'Das Mörtal — The Killing (Official Visualizer by Melesul3)',
+        },
+      },
+    ],
     summary: {
       fr: 'J’ai créé des séquences de scène et des visualiseurs pour Das Mörtal. En tournée, j’ai aussi participé à la logistique et à la gestion du matériel.',
       en: 'I created stage visuals and music visualizers for Das Mörtal. On tour, I also supported logistics and equipment handling.',
@@ -1144,16 +1124,6 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Long-term visual collaborator for Montreal electronic artist Das Mörtal: custom live show sequences, live VJing, and official music visualizers (including Hotline Miami II and The Killing). On tour across the US, Canada, and Europe (including The Curse Tour and dates with Dance With The Dead), I also supported logistics, gear handling, and merch.',
     },
     tools: ['Resolume Arena', 'After Effects', 'Premiere Pro'],
-    extraLinks: [
-      {
-        label: { fr: 'Visualizer — Hotline Miami II ↗', en: 'Visualizer — Hotline Miami II ↗' },
-        url: 'https://www.youtube.com/watch?v=fH_vPDQFbKM',
-      },
-      {
-        label: { fr: 'Visualizer — The Killing ↗', en: 'Visualizer — The Killing ↗' },
-        url: 'https://www.youtube.com/watch?v=GjwO4b9vihI',
-      },
-    ],
     schematic: 'stage-festival',
   },
   {
@@ -1239,25 +1209,6 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       ],
     },
     tools: ['After Effects', 'Photoshop', 'Blender', 'Resolume Arena'],
-    externalUrl: 'https://www.youtube.com/@pocaillemusic/videos',
-    externalLabel: {
-      fr: 'Tous les visualiseurs (@pocaillemusic) ↗',
-      en: 'All visualizers (@pocaillemusic) ↗',
-    },
-    extraLinks: [
-      {
-        label: { fr: 'Le Lac des Sauces (2017) ↗', en: 'Le Lac des Sauces (2017) ↗' },
-        url: 'https://www.youtube.com/watch?v=fjaYpEkh7M4',
-      },
-      {
-        label: { fr: 'Beyond Time Or Space EP (2015) ↗', en: 'Beyond Time Or Space EP (2015) ↗' },
-        url: 'https://www.youtube.com/watch?v=kNWc7YayAno',
-      },
-      {
-        label: { fr: 'That’s life in the big city (2014) ↗', en: 'That’s life in the big city (2014) ↗' },
-        url: 'https://www.youtube.com/watch?v=FMubLIgIvlk',
-      },
-    ],
     schematic: 'stage-festival',
   },
   {
@@ -1286,8 +1237,22 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       {
         src: '/assets/brand/nest-melesul3-prev.png',
         alt: {
-          fr: 'Aperçu domemaster 360° du pack commercial Melesul3 I sur N.E.S.T. Immersion',
-          en: '360° domemaster preview of the Melesul3 I commercial VJ pack on N.E.S.T. Immersion',
+          fr: 'Aperçu domemaster 360° — Q3 (pack commercial Melesul3 I sur N.E.S.T. Immersion)',
+          en: '360° domemaster preview — Q3 (Melesul3 I commercial VJ pack on N.E.S.T. Immersion)',
+        },
+      },
+      {
+        src: '/assets/projects/horizon-ludique/Q1_Prev.png',
+        alt: {
+          fr: 'Aperçu domemaster 360° — Q1 (pack commercial Melesul3 I sur N.E.S.T. Immersion)',
+          en: '360° domemaster preview — Q1 (Melesul3 I commercial VJ pack on N.E.S.T. Immersion)',
+        },
+      },
+      {
+        src: '/assets/projects/horizon-ludique/EnterCube_Prev.png',
+        alt: {
+          fr: 'Aperçu domemaster 360° — EnterCube (pack commercial Melesul3 I sur N.E.S.T. Immersion)',
+          en: '360° domemaster preview — EnterCube (Melesul3 I commercial VJ pack on N.E.S.T. Immersion)',
         },
       },
     ],
@@ -1332,6 +1297,24 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Resident three-VJ visual division, 64hz.Mothership live sessions, Bushido Studio presskit & festival tour',
     },
     youtubeId: 'HgyGPs7t_QU',
+    youtubeVideos: [
+      {
+        id: 'HgyGPs7t_QU',
+        poster: '/assets/brand/collectif-64hz.jpg',
+        caption: {
+          fr: '64hz.Mothership 010 — Pleckobwoy & Tone Selekt (Visuals by Melesul3)',
+          en: '64hz.Mothership 010 — Pleckobwoy & Tone Selekt (Visuals by Melesul3)',
+        },
+      },
+      {
+        id: 'JelcWtiiqo0',
+        poster: 'https://i.ytimg.com/vi/JelcWtiiqo0/hqdefault.jpg',
+        caption: {
+          fr: '64hz.Mothership 013 — DeRic Frey (Visuals by Melesul3)',
+          en: '64hz.Mothership 013 — DeRic Frey (Visuals by Melesul3)',
+        },
+      },
+    ],
     thumbnailImg: '/assets/brand/collectif-64hz.jpg',
     cardThumbImg: '/assets/thumbs/collectif-64hz-card.jpg',
     summary: {
@@ -1371,14 +1354,6 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Full 64hz.Mothership Playlist (8 sets) ↗',
     },
     extraLinks: [
-      {
-        label: { fr: 'Mothership 013 — DeRic Frey ↗', en: 'Mothership 013 — DeRic Frey ↗' },
-        url: 'https://www.youtube.com/watch?v=JelcWtiiqo0',
-      },
-      {
-        label: { fr: 'Mothership 010 — Pleckobwoy ↗', en: 'Mothership 010 — Pleckobwoy ↗' },
-        url: 'https://www.youtube.com/watch?v=HgyGPs7t_QU',
-      },
       {
         label: { fr: 'Campagne Bushido Studio ↗', en: 'Bushido Studio Campaign ↗' },
         url: 'https://bushidostudio.com/en/portfolio/64hz-10yrs-promotional-campaign/',

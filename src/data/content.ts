@@ -67,8 +67,8 @@ export const NAV_TABS: NavTabItem[] = [
     label: { fr: 'Outils & IA', en: 'Tools & AI' },
     mobileLabel: { fr: 'Outils IA', en: 'AI Tools' },
     pageTitle: {
-      fr: 'Outils & IA — ShaderPusher & MELESUL3.TV | Jérôme LeBel',
-      en: 'Tools & AI — ShaderPusher & MELESUL3.TV | Jérôme LeBel',
+      fr: 'Outils & IA — ShaderPusher & projets | Jérôme LeBel',
+      en: 'Tools & AI — ShaderPusher & Projects | Jérôme LeBel',
     },
   },
   {
@@ -161,6 +161,7 @@ export const SITE_CONTENT = {
     close: { fr: 'Fermer', en: 'Close' },
     prev: { fr: 'Projet précédent', en: 'Previous project' },
     next: { fr: 'Projet suivant', en: 'Next project' },
+    overviewRole: { fr: 'Présentation & réalisation', en: 'Overview & role' },
     contextFormat: { fr: 'Format & dispositif', en: 'Format & setup' },
     contribution: { fr: 'Rôle & réalisation', en: 'Role & contribution' },
     highlights: { fr: 'Éditions, performances & faits saillants', en: 'Editions, performances & highlights' },

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { SITE_CONTENT, type Lang } from '../data/content';
 import type { ProjectCaseStudy } from '../data/projects';
 import { StageSchematic } from './StageSchematic';
@@ -31,21 +31,6 @@ export function CaseStudyDialog({
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
 
   const labels = SITE_CONTENT.modalLabels;
-
-  // Combine tools + tags cleanly without exact or substring duplicates
-  const combinedPills = useMemo(() => {
-    if (!project) return [];
-    const keptLower: string[] = [];
-    const out: string[] = [];
-    for (const raw of [...project.tools, ...project.tags[lang]]) {
-      const key = raw.trim().toLowerCase();
-      if (!key) continue;
-      if (keptLower.some((k) => k === key || k.includes(key))) continue;
-      keptLower.push(key);
-      out.push(raw);
-    }
-    return out;
-  }, [project, lang]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -263,8 +248,7 @@ export function CaseStudyDialog({
                   const safeIdx = Math.min(activeGalleryIdx, totalSlides - 1);
                   const current = slides[safeIdx];
                   const isVideoSlide = current.kind === 'video';
-                  const hasVideoSlide = slides.some((s) => s.kind === 'video');
-                  const showStageOverlay = !(isVideoSlide && modalVideoPlaying);
+                  const showBottomOverlay = !(isVideoSlide && modalVideoPlaying);
 
                   const goToSlide = (nextIdx: number) => {
                     if (nextIdx !== safeIdx && modalVideoPlaying) {
@@ -308,123 +292,58 @@ export function CaseStudyDialog({
                             decoding="async"
                           />
                         )}
-                        {showStageOverlay && (
-                          <>
-                            <button
-                              type="button"
-                              className="case-album-nav is-prev"
-                              onClick={() =>
-                                goToSlide(
-                                  (safeIdx - 1 + totalSlides) % totalSlides
-                                )
-                              }
-                              aria-label={
-                                lang === 'fr'
-                                  ? 'Média précédent'
-                                  : 'Previous media'
-                              }
-                              title={
-                                lang === 'fr'
-                                  ? 'Média précédent'
-                                  : 'Previous media'
-                              }
-                            >
-                              ‹
-                            </button>
-                            <button
-                              type="button"
-                              className="case-album-nav is-next"
-                              onClick={() =>
-                                goToSlide((safeIdx + 1) % totalSlides)
-                              }
-                              aria-label={
-                                lang === 'fr' ? 'Média suivant' : 'Next media'
-                              }
-                              title={
-                                lang === 'fr' ? 'Média suivant' : 'Next media'
-                              }
-                            >
-                              ›
-                            </button>
-                            <div className="case-album-overlay-bottom">
-                              <p className="case-album-caption">
-                                {current.kind === 'video'
-                                  ? current.caption[lang]
-                                  : current.alt[lang]}
-                              </p>
-                              <span
-                                className="case-album-counter"
-                                aria-live="polite"
-                              >
-                                {safeIdx + 1} / {totalSlides}
-                              </span>
-                            </div>
-                          </>
-                        )}
-                      </div>
-                      {hasVideoSlide && (
-                        <div
-                          className="case-album-strip"
-                          role="group"
+                        <button
+                          type="button"
+                          className="case-album-nav is-prev"
+                          onClick={() =>
+                            goToSlide(
+                              (safeIdx - 1 + totalSlides) % totalSlides
+                            )
+                          }
                           aria-label={
                             lang === 'fr'
-                              ? 'Médias du projet'
-                              : 'Project media'
+                              ? 'Média précédent'
+                              : 'Previous media'
+                          }
+                          title={
+                            lang === 'fr'
+                              ? 'Média précédent'
+                              : 'Previous media'
                           }
                         >
-                          {slides.map((slide, idx) => {
-                            const isActive = idx === safeIdx;
-                            if (slide.kind === 'video') {
-                              return (
-                                <button
-                                  key={`vid-${slide.youtubeId}-${idx}`}
-                                  type="button"
-                                  className={`case-album-thumb-btn is-video-thumb ${
-                                    isActive ? 'is-active' : ''
-                                  }`}
-                                  aria-pressed={isActive}
-                                  aria-label={slide.caption[lang]}
-                                  onClick={() => goToSlide(idx)}
-                                >
-                                  <img
-                                    src={slide.poster}
-                                    alt=""
-                                    className="case-album-thumb-img"
-                                    loading="lazy"
-                                    decoding="async"
-                                  />
-                                  <span
-                                    className="case-album-thumb-play"
-                                    aria-hidden="true"
-                                  >
-                                    ▶
-                                  </span>
-                                </button>
-                              );
-                            }
-                            return (
-                              <button
-                                key={`img-${slide.src}-${idx}`}
-                                type="button"
-                                className={`case-album-thumb-btn ${
-                                  isActive ? 'is-active' : ''
-                                }`}
-                                aria-pressed={isActive}
-                                aria-label={slide.alt[lang]}
-                                onClick={() => goToSlide(idx)}
-                              >
-                                <img
-                                  src={slide.src}
-                                  alt=""
-                                  className="case-album-thumb-img"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
+                          ‹
+                        </button>
+                        <button
+                          type="button"
+                          className="case-album-nav is-next"
+                          onClick={() =>
+                            goToSlide((safeIdx + 1) % totalSlides)
+                          }
+                          aria-label={
+                            lang === 'fr' ? 'Média suivant' : 'Next media'
+                          }
+                          title={
+                            lang === 'fr' ? 'Média suivant' : 'Next media'
+                          }
+                        >
+                          ›
+                        </button>
+                        {showBottomOverlay && (
+                          <div className="case-album-overlay-bottom">
+                            <p className="case-album-caption">
+                              {current.kind === 'video'
+                                ? current.caption[lang]
+                                : current.alt[lang]}
+                            </p>
+                            <span
+                              className="case-album-counter"
+                              aria-live="polite"
+                            >
+                              {safeIdx + 1} / {totalSlides}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   );
                 }
@@ -487,12 +406,12 @@ export function CaseStudyDialog({
             </div>
 
             <div className="case-spec-block">
-              <h2 className="spec-label">{labels.contextFormat[lang]}</h2>
-              <p className="spec-text">{project.formatSpec[lang]}</p>
-            </div>
-
-            <div className="case-spec-block">
-              <h2 className="spec-label">{labels.contribution[lang]}</h2>
+              <h2 className="spec-label">{labels.overviewRole[lang]}</h2>
+              {project.formatSpec[lang] && (
+                <p className="spec-text case-format-lead">
+                  {project.formatSpec[lang]}
+                </p>
+              )}
               <p className="case-detail-copy">{project.detail[lang]}</p>
             </div>
 
@@ -580,21 +499,6 @@ export function CaseStudyDialog({
               </div>
             )}
 
-            {combinedPills.length > 0 && (
-              <div className="case-footer-tags">
-                <ul
-                  className="inline-pill-list"
-                  role="list"
-                  aria-label={labels.tools[lang]}
-                >
-                  {combinedPills.map((pill) => (
-                    <li key={pill} className="tool-pill">
-                      {pill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
       )}

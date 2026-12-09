@@ -445,16 +445,18 @@ function buildLlmsTxt({
 - [Motion & Scène](${canonicalUrlFor('/motion')}): ${SITE_CONTENT.motion.subtitle.fr}
 - [Design graphique](${canonicalUrlFor('/design')}): ${SITE_CONTENT.design.subtitle.fr}
 - [Musique & Audio](${canonicalUrlFor('/musique')}): ${SITE_CONTENT.musique.subtitle.fr}
-- [Outils & IA (ShaderPusher & MELESUL3.TV)](${canonicalUrlFor('/outils')}): Outil maison ShaderPusher (GLSL / FFGL Resolume Arena) et MELESUL3.TV (boîte TV Android recyclée en lecteur autonome de shaders, vidéos et photos).
+- [Outils & IA (ShaderPusher, lecteur Android TV & projets IA)](${canonicalUrlFor('/outils')}): Outil maison ShaderPusher (GLSL / FFGL Resolume Arena), vieille boîte TV Android recyclée en lecteur autonome, portfolio WebGL2 jeromelebel.com et exercice exploratoire PRÆSIDIUM (L’inis).
 - [Profil & Contact](${canonicalUrlFor('/profil')}): Parcours, outils, compétences techniques AV et coordonnées.
 - [Rave de Nuit (CISM 89,3 FM)](${canonicalUrlFor('/ravedenuit')}): ${RAVE_DE_NUIT_HUB.bio.fr}
 - [DJ Pocaille (Hub musical)](${canonicalUrlFor('/pocaille')}): ${POCAILLE_HUB.bio.fr}
 
-## Outils & IA — ShaderPusher & MELESUL3.TV
+## Outils & IA — ShaderPusher & projets IA
 
 ${SITE_CONTENT.shaderpusher.intro.fr}
 
-**MELESUL3.TV (https://github.com/Pocaille/melesul3-tv)** : Boîte TV Android recyclée (HK1 Max) transformée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression, gérable par code QR depuis un téléphone.
+- **Boîte TV Android recyclée (https://github.com/Pocaille/melesul3-tv)** : Vieille boîte TV Android (HK1 Max) transformée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression, gérable par code QR depuis un téléphone.
+- **jeromelebel.com** : Portfolio WebGL2 audio-réactif conçu en pair-programming assisté par IA (Vite, React, TypeScript, shaders GLSL maison, pré-rendu SEO + llms.txt).
+- **PRÆSIDIUM — Exercice exploratoire (L’inis, 2025)** : Court métrage d’étude réalisé en formation à L’inis pour tester concrètement l’IA vidéo générative — une expérience qui a confirmé mon choix de privilégier les visuels originaux et les shaders temps réel.
 
 ## Parcours / Career Background
 
@@ -578,12 +580,14 @@ function buildLlmsFullTxt({
 - Mixcloud (DJ sets): https://www.mixcloud.com/pocaille/
 - Rave de Nuit (CISM 89.3 FM): https://cism893.ca/emissions/rave-de-nuit/
 
-## Tools & AI — ShaderPusher & MELESUL3.TV
+## Tools & AI — ShaderPusher & AI Projects
 
 - **URL:** ${canonicalUrlFor('/outils')}
 - **ShaderPusher (FR):** ${SITE_CONTENT.shaderpusher.intro.fr}
 - **ShaderPusher (EN):** ${SITE_CONTENT.shaderpusher.intro.en}
-- **MELESUL3.TV (GitHub):** https://github.com/Pocaille/melesul3-tv — Upcycled Android TV box (HK1 Max, Kotlin / OpenGL ES 2.0) turned into a plug-and-play kiosk shader, video & photo player with QR-code phone web upload and automatic resume.
+- **Upcycled Android TV Box Player (GitHub):** https://github.com/Pocaille/melesul3-tv — Upcycled Android TV box (HK1 Max, Kotlin / OpenGL ES 2.0) turned into a plug-and-play kiosk shader, video & photo player with QR-code phone web upload and automatic resume.
+- **jeromelebel.com:** Audio-reactive WebGL2 portfolio built through AI-assisted pair programming (Vite 6, React 19, TypeScript, custom GLSL shaders, static SEO prerendering & llms.txt).
+- **PRÆSIDIUM — Exploratory Exercise (L’inis, 2025):** Short film produced at L’inis with 2025 generative video tools on a limited token budget to evaluate them firsthand — confirming a preference for hand-crafted and real-time shader visuals (https://www.youtube.com/watch?v=6yBoRerOwhg).
 
 ## Career Timeline
 
@@ -782,7 +786,7 @@ async function main() {
       routePath: '/outils',
       title: NAV_TABS.find((t) => t.id === 'outils').pageTitle.fr,
       description:
-        'Outils & IA de Jérôme LeBel : ShaderPusher (shaders GLSL audio-réactifs & plugins FFGL Resolume Arena) et MELESUL3.TV (boîte Android recyclée).',
+        'Outils & IA de Jérôme LeBel : ShaderPusher (shaders GLSL & plugins FFGL), boîte TV Android recyclée, portfolio WebGL2 et PRÆSIDIUM (L’inis).',
       ogImage: `${SITE_ORIGIN}/assets/projects/shaderpusher/05-resolume-ffgl.jpg`,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -806,19 +810,19 @@ async function main() {
           },
           {
             '@type': 'SoftwareSourceCode',
-            name: 'MELESUL3.TV',
+            name: 'Lecteur autonome Android TV (melesul3-tv)',
             codeRepository: 'https://github.com/Pocaille/melesul3-tv',
             programmingLanguage: ['Kotlin', 'GLSL'],
             runtimePlatform: 'Android 9 (OpenGL ES 2.0)',
             url: `${canonicalUrlFor('/outils')}#melesul3-tv`,
             image: `${SITE_ORIGIN}/assets/projects/melesul3-tv/01-melesul3-tv-box.jpg`,
             description:
-              'Boîte TV Android recyclée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression.',
+              'Une vieille boîte TV Android recyclée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression.',
             author: { '@id': `${SITE_ORIGIN}/#person` },
           },
         ],
       },
-      prerenderHtml: `<h1>Outils &amp; IA — ShaderPusher &amp; MELESUL3.TV</h1><h2>ShaderPusher</h2><p>${escapeHtml(SITE_CONTENT.shaderpusher.intro.fr)}</p><h2>MELESUL3.TV</h2><p>Boîte TV Android recyclée en lecteur autonome plug-and-play de shaders GLSL temps réel, vidéos, photos et textes en surimpression (<a href="https://github.com/Pocaille/melesul3-tv">GitHub</a>).</p><p><a href="/">← Retour à l'accueil</a> · <a href="/motion/">Motion &amp; Scène</a></p>`,
+      prerenderHtml: `<h1>Outils &amp; IA — ShaderPusher &amp; projets</h1><h2>ShaderPusher</h2><p>${escapeHtml(SITE_CONTENT.shaderpusher.intro.fr)}</p><h2>Une vieille boîte TV Android recyclée en lecteur autonome de shaders, vidéos et photos</h2><p>Boîte TV Android HK1 Max recyclée en lecteur kiosque plug-and-play (<a href="https://github.com/Pocaille/melesul3-tv">GitHub</a>).</p><h2>jeromelebel.com</h2><p>Portfolio WebGL2 audio-réactif conçu en pair-programming assisté par IA (Vite, React, TypeScript).</p><h2>PRÆSIDIUM — Exercice exploratoire (L’inis)</h2><p>Court métrage d’étude réalisé en formation à L’inis (2025) pour tester concrètement l’IA vidéo générative.</p><p><a href="/">← Retour à l'accueil</a> · <a href="/motion/">Motion &amp; Scène</a></p>`,
     },
     {
       routePath: '/profil',

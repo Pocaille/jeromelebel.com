@@ -6,11 +6,21 @@ import {
   cacheShaderUniforms,
   computeSafeIntensity,
   computeShaderTimeSpeed,
+  type ShaderTimeMode,
   type ShaderUniformLocations,
 } from '../lib/audioUniforms';
 
+export interface OverrideShaderDef {
+  id: string;
+  source: string;
+  scale: number;
+  loopSeconds: number;
+  timeMode: ShaderTimeMode;
+}
+
 interface ShaderCanvasProps {
   shaderId: ShaderId;
+  overrideShader?: OverrideShaderDef | null;
   fxEnabled: boolean;
   isVideoPlaying: boolean;
   peekFullIntensity?: boolean;
@@ -32,6 +42,7 @@ void main() {
 
 export function ShaderCanvas({
   shaderId,
+  overrideShader = null,
   fxEnabled,
   isVideoPlaying,
   peekFullIntensity = false,
@@ -43,6 +54,7 @@ export function ShaderCanvas({
   getAudioMetricsRef.current = getAudioMetrics;
   const stateRef = useRef({
     shaderId,
+    overrideShader,
     fxEnabled,
     isVideoPlaying,
     peekFullIntensity,
@@ -59,6 +71,7 @@ export function ShaderCanvas({
 
   // Keep reactive props synced into mutable loop state without recreating WebGL context
   stateRef.current.shaderId = shaderId;
+  stateRef.current.overrideShader = overrideShader;
   stateRef.current.fxEnabled = fxEnabled;
   stateRef.current.isVideoPlaying = isVideoPlaying;
   stateRef.current.peekFullIntensity = peekFullIntensity;
@@ -88,7 +101,7 @@ export function ShaderCanvas({
     let vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
 
-    const programCache = new Map<ShaderId, CompiledProgram | null>();
+    const programCache = new Map<string, CompiledProgram | null>();
 
     const compileShader = (type: number, source: string): WebGLShader | null => {
       const sh = gl.createShader(type);
@@ -103,27 +116,29 @@ export function ShaderCanvas({
       return sh;
     };
 
-    const getOrBuildProgram = (id: ShaderId): CompiledProgram | null => {
-      if (programCache.has(id)) {
-        return programCache.get(id) ?? null;
+    const getOrBuildProgramBySource = (
+      cacheKey: string,
+      source: string
+    ): CompiledProgram | null => {
+      if (programCache.has(cacheKey)) {
+        return programCache.get(cacheKey) ?? null;
       }
-      const def = SHADERS[id];
       const vs = compileShader(gl.VERTEX_SHADER, VERTEX_SHADER_SOURCE);
       if (!vs) {
-        programCache.set(id, null);
+        programCache.set(cacheKey, null);
         return null;
       }
-      const fs = compileShader(gl.FRAGMENT_SHADER, def.source);
+      const fs = compileShader(gl.FRAGMENT_SHADER, source);
       if (!fs) {
         gl.deleteShader(vs);
-        programCache.set(id, null);
+        programCache.set(cacheKey, null);
         return null;
       }
       const prog = gl.createProgram();
       if (!prog) {
         gl.deleteShader(vs);
         gl.deleteShader(fs);
-        programCache.set(id, null);
+        programCache.set(cacheKey, null);
         return null;
       }
       gl.attachShader(prog, vs);
@@ -135,7 +150,7 @@ export function ShaderCanvas({
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
         console.warn('[ShaderPusher WebGL2] Link error:', gl.getProgramInfoLog(prog));
         gl.deleteProgram(prog);
-        programCache.set(id, null);
+        programCache.set(cacheKey, null);
         return null;
       }
 
@@ -143,8 +158,34 @@ export function ShaderCanvas({
         program: prog,
         uniforms: cacheShaderUniforms(gl, prog),
       };
-      programCache.set(id, compiled);
+      programCache.set(cacheKey, compiled);
       return compiled;
+    };
+
+    const getOrBuildProgram = (id: ShaderId): CompiledProgram | null =>
+      getOrBuildProgramBySource(id, SHADERS[id].source);
+
+    const getActiveRenderConfig = () => {
+      const s = stateRef.current;
+      if (s.overrideShader) {
+        return {
+          cacheKey: `override:${s.overrideShader.id}`,
+          source: s.overrideShader.source,
+          scale: s.overrideShader.scale,
+          timeMode: s.overrideShader.timeMode,
+          loopWrap: (s.overrideShader.loopSeconds || 48) * 100,
+          baseIntensity: 1.0,
+        };
+      }
+      const def = SHADERS[s.shaderId];
+      return {
+        cacheKey: def.id,
+        source: def.source,
+        scale: def.recommendedScale,
+        timeMode: def.timeMode,
+        loopWrap: SHADER_LOOP_WRAP,
+        baseIntensity: s.peekFullIntensity ? 0.96 : def.recommendedIntensity,
+      };
     };
 
     let bufferWidth = 0;
@@ -170,11 +211,11 @@ export function ShaderCanvas({
       audio?: AudioBeatMetrics
     ) => {
       if (contextLost || gl.isContextLost()) return;
-      const activeDef = SHADERS[stateRef.current.shaderId];
-      const compiled = getOrBuildProgram(activeDef.id);
+      const cfg = getActiveRenderConfig();
+      const compiled = getOrBuildProgramBySource(cfg.cacheKey, cfg.source);
       if (!compiled) return;
 
-      ensureCanvasSize(activeDef.recommendedScale);
+      ensureCanvasSize(cfg.scale);
       gl.useProgram(compiled.program);
       applyShaderUniforms(
         gl,
@@ -207,18 +248,17 @@ export function ShaderCanvas({
       lastTimestamp = now;
 
       const audio = getAudioMetricsRef.current?.();
-      const activeDef = SHADERS[s.shaderId];
+      const cfg = getActiveRenderConfig();
 
       // Per-look time progression: 'constant' (1.0) or 'gentle' (+-12% max via u_groove)
-      const timeSpeed = computeShaderTimeSpeed(activeDef.timeMode, audio);
-      s.timeAcc = (s.timeAcc + dt * timeSpeed) % SHADER_LOOP_WRAP;
+      const timeSpeed = computeShaderTimeSpeed(cfg.timeMode, audio);
+      s.timeAcc = (s.timeAcc + dt * timeSpeed) % cfg.loopWrap;
 
       // Pointer parallax stays strictly pointer-driven (no bar-locked sway)
       s.mouseCurrent[0] += (s.mouseTarget[0] - s.mouseCurrent[0]) * 0.08;
       s.mouseCurrent[1] += (s.mouseTarget[1] - s.mouseCurrent[1]) * 0.08;
 
-      const baseIntensity = s.peekFullIntensity ? 0.96 : activeDef.recommendedIntensity;
-      const targetIntensity = computeSafeIntensity(baseIntensity, audio);
+      const targetIntensity = computeSafeIntensity(cfg.baseIntensity, audio);
       s.intensityCurrent += (targetIntensity - s.intensityCurrent) * 0.14;
 
       drawSingleFrame(s.timeAcc, s.intensityCurrent, audio);
@@ -227,8 +267,8 @@ export function ShaderCanvas({
 
     const syncExecutionState = () => {
       const s = stateRef.current;
-      const activeDef = SHADERS[s.shaderId];
-      const targetIntensity = s.peekFullIntensity ? 0.96 : activeDef.recommendedIntensity;
+      const cfg = getActiveRenderConfig();
+      const targetIntensity = cfg.baseIntensity;
 
       if (!s.fxEnabled) {
         if (rafId !== null) {
@@ -268,12 +308,12 @@ export function ShaderCanvas({
 
     const handleResize = () => {
       if (!stateRef.current.fxEnabled) return;
-      const activeDef = SHADERS[stateRef.current.shaderId];
-      ensureCanvasSize(activeDef.recommendedScale);
+      const cfg = getActiveRenderConfig();
+      ensureCanvasSize(cfg.scale);
       if (!shouldAnimateContinuously() && !stateRef.current.tabHidden) {
         drawSingleFrame(
           stateRef.current.reducedMotion ? 8.0 : stateRef.current.timeAcc,
-          stateRef.current.peekFullIntensity ? 0.96 : activeDef.recommendedIntensity
+          cfg.baseIntensity
         );
       }
     };
@@ -357,15 +397,15 @@ export function ShaderCanvas({
     };
   }, [onWebGLSupportChange]);
 
-  // Re-evaluate whenever shaderId, fxEnabled, isVideoPlaying, or peekFullIntensity changes
+  // Re-evaluate whenever shaderId, overrideShader, fxEnabled, isVideoPlaying, or peekFullIntensity changes
   useEffect(() => {
     syncRunnerRef.current?.();
-  }, [shaderId, fxEnabled, isVideoPlaying, peekFullIntensity]);
+  }, [shaderId, overrideShader, fxEnabled, isVideoPlaying, peekFullIntensity]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="shader-canvas"
+      className={`shader-canvas ${overrideShader ? 'is-showcase-override' : ''}`}
       style={{ opacity: fxEnabled ? 1 : 0 }}
       aria-hidden="true"
     />
