@@ -48,6 +48,7 @@ export interface ProjectCaseStudy {
   thumbnailImg?: string;
   cardThumbImg?: string;
   galleryImages?: { src: string; alt: { fr: string; en: string } }[];
+  hideCaptions?: boolean;
   schematic: SchematicType;
 }
 
@@ -217,16 +218,10 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       fr: 'Concert multimédia de l’Orchestre Portable de Jeux Vidéo, un ensemble d’une vingtaine de musiciens.',
       en: 'Multimedia concert by the Orchestre Portable de Jeux Vidéo, an ensemble of about twenty musicians.',
     },
-    thumbnailImg: '/assets/projects/opjv/01-opjv-orchestre-pixel.jpg',
+    thumbnailImg: '/assets/projects/opjv/02-opjv-visuel-ile.jpg',
     cardThumbImg: '/assets/thumbs/opjv-card.jpg',
+    hideCaptions: true,
     galleryImages: [
-      {
-        src: '/assets/projects/opjv/01-opjv-orchestre-pixel.jpg',
-        alt: {
-          fr: 'L’OPJV sur scène sous la projection vidéo rétro en direct — Photo : Yo Tidav',
-          en: 'OPJV on stage beneath the live retro game projection — Photo: Yo Tidav',
-        },
-      },
       {
         src: '/assets/projects/opjv/02-opjv-visuel-ile.jpg',
         alt: {
@@ -275,8 +270,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'I prepared the video sequences and mixed them live to follow the orchestra’s tempo.',
     },
     detail: {
-      fr: 'J’ai préparé les séquences vidéo dans Resolume Arena avec une marge pour chaque pièce. En salle, je les ai mixées manuellement pour suivre les variations de tempo de l’orchestre.',
-      en: 'I prepared the video sequences in Resolume Arena with extra material for each piece. During the concert, I mixed them manually to follow changes in the orchestra’s tempo.',
+      fr: 'Concert multimédia de l’Orchestre Portable de Jeux Vidéo, un ensemble d’une vingtaine de musiciens. J’ai préparé les séquences vidéo dans Resolume Arena avec une marge pour chaque pièce, puis je les ai mixées manuellement en salle pour suivre les variations de tempo de l’orchestre.',
+      en: 'Multimedia concert by the Orchestre Portable de Jeux Vidéo, an ensemble of about twenty musicians. I prepared the video sequences in Resolume Arena with extra material for each piece and mixed them manually during the concert to follow changes in the orchestra’s tempo.',
     },
     tools: ['Resolume Arena', 'After Effects', 'Premiere Pro', 'DXV'],
     credits: {
@@ -327,37 +322,13 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       fr: 'Récapitulatif VJ live (Melesul3) — Shadow Wizard Money Gang : Vendredi 13 Bash (Festival GrosJoueurs 2026)',
       en: 'Live VJ recap (Melesul3) — Shadow Wizard Money Gang: Vendredi 13 Bash (GrosJoueurs Festival 2026)',
     },
-    videoFirst: true,
-    galleryImages: [
-      {
-        src: '/assets/projects/grosjoueurs/01-swmg-mowie-starburst.jpg',
-        alt: {
-          fr: 'Mowie aux platines devant la projection starburst live (VJ Melesul3) — Photo : Yo Tidav',
-          en: 'Mowie at the decks in front of the live starburst projection (VJ Melesul3) — Photo: Yo Tidav',
-        },
-      },
-      {
-        src: '/assets/projects/grosjoueurs/02-swmg-booth-projections.jpg',
-        alt: {
-          fr: 'The Bald Girl au booth devant les projections temps réel à l’Ausgang Plaza — Photo : Yo Tidav',
-          en: 'The Bald Girl at the DJ booth in front of real-time projections at Ausgang Plaza — Photo: Yo Tidav',
-        },
-      },
-      {
-        src: '/assets/projects/grosjoueurs/03-swmg-ausgang-plaza-foule.jpg',
-        alt: {
-          fr: 'Vue de la salle et de l’écran principal à l’Ausgang Plaza pendant le Vendredi 13 Bash — Photo : Yo Tidav',
-          en: 'Room and main projection screen view at Ausgang Plaza during Vendredi 13 Bash — Photo: Yo Tidav',
-        },
-      },
-    ],
     summary: {
       fr: 'VJing live (Melesul3) pour la soirée rave Shadow Wizard Money Gang — Vendredi 13 Bash au Festival GrosJoueurs.',
       en: 'Live VJ visuals (Melesul3) for the Shadow Wizard Money Gang — Friday the 13th Bash rave at GrosJoueurs Festival.',
     },
     detail: {
-      fr: 'Performance visuelle en direct sous le nom Melesul3 lors du « Vendredi 13 Bash » présenté par Berzerk Studio dans le cadre du Festival GrosJoueurs à l’Ausgang Plaza, accompagnant le collectif Shadow Wizard Money Gang ainsi que Mowie, The Bald Girl et lb66 (avec également un set DJ sous le nom Pocaille).',
-      en: 'Live visual performance as VJ Melesul3 during the “Vendredi 13 Bash” presented by Berzerk Studio at GrosJoueurs Festival (Ausgang Plaza), accompanying Shadow Wizard Money Gang alongside Mowie, The Bald Girl, and lb66 (plus a DJ set as Pocaille).',
+      fr: 'Mixage visuel temps réel en direct sous le nom Melesul3 pour la soirée rave immersive « Vendredi 13 Bash » présentée par Berzerk Studio dans le cadre du Festival GrosJoueurs à l’Ausgang Plaza, accompagnant le collectif Shadow Wizard Money Gang ainsi que Mowie, The Bald Girl et lb66 (avec également un set DJ sous le nom Pocaille).',
+      en: 'Real-time live visual mixing as VJ Melesul3 for the “Vendredi 13 Bash” immersive rave presented by Berzerk Studio at GrosJoueurs Festival (Ausgang Plaza), accompanying Shadow Wizard Money Gang alongside Mowie, The Bald Girl, and lb66 (plus a DJ set as Pocaille).',
     },
     tools: ['Resolume Arena', 'ShaderPusher FFGL', 'After Effects'],
     credits: {
@@ -376,20 +347,20 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     year: { fr: '2026', en: '2026' },
     category: 'explorations',
     tags: {
-      fr: ['Façade 3136 × 672', 'Mapping', 'Trame sonore originale'],
-      en: ['3136 × 672 Facade', 'Mapping', 'Original soundtrack'],
+      fr: ['Façade panoramique', 'Mapping', 'Trame sonore originale'],
+      en: ['Panoramic facade', 'Mapping', 'Original soundtrack'],
     },
     title: {
       fr: 'Le sel de la vie — MINUTE_MAPP, MAPP_MTL 2026',
       en: 'Le sel de la vie — MINUTE_MAPP, MAPP_MTL 2026',
     },
     venueOrContext: {
-      fr: 'Festival international de mapping de Montréal (MAPP_MTL) · Projection extérieure',
-      en: 'Montreal International Mapping Festival (MAPP_MTL) · Outdoor architectural facade',
+      fr: 'Festival international de mapping de Montréal (MAPP_MTL) · 1er octobre 2026',
+      en: 'Montreal International Mapping Festival (MAPP_MTL) · October 1, 2026',
     },
     formatSpec: {
-      fr: 'Gabarit architectural panoramique sur mesure (3136 × 672 px) & composition de la trame sonore originale',
-      en: 'Custom panoramic architectural site template (3136 × 672 px) & original soundtrack composition',
+      fr: 'Gabarit architectural panoramique sur mesure & composition de la trame sonore originale',
+      en: 'Custom panoramic architectural site template & original soundtrack composition',
     },
     youtubeId: '3WJJDTFtBqY',
     summary: {
@@ -397,10 +368,15 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: "Panoramic outdoor architectural facade piece and original soundtrack created for MAPP_MTL's 10th edition.",
     },
     detail: {
-      fr: "Projection architecturale grand format présentée en extérieur à Montréal. Sous le nom Melesul3, j'ai conçu et animé l'œuvre visuelle complète sur le gabarit panoramique du site (3136 × 672 px) en faisant réagir le mouvement et les particules aux découpes du bâtiment, en plus de composer la trame sonore originale accompagnant la projection.",
-      en: "Large-scale outdoor facade projection presented in Montreal. Performing as Melesul3, I designed and animated the full panoramic piece on the site template (3136 × 672 px), shaping movement and particles around the building's architectural cutouts, and composed the original soundtrack accompanying the projection.",
+      fr: "Projection architecturale grand format présentée en extérieur à Montréal lors de la soirée MINUTE_MAPP. Sous le nom Melesul3, j'ai conçu et animé l'œuvre visuelle complète sur le gabarit panoramique sur mesure du site en faisant réagir le mouvement et les particules aux découpes du bâtiment, en plus de composer la trame sonore originale accompagnant la projection.",
+      en: "Large-scale outdoor facade projection presented in Montreal for MINUTE_MAPP Night. Performing as Melesul3, I designed and animated the full panoramic piece on the site's custom architectural template, shaping movement and particles around the building's cutouts, and composed the original soundtrack accompanying the projection.",
     },
-    tools: ['After Effects', 'ShaderPusher', 'Photoshop', 'Ableton Live', 'Gabarit 3136×672'],
+    tools: ['After Effects', 'ShaderPusher', 'Photoshop', 'Ableton Live'],
+    externalUrl: 'https://www.mappmtl.com/',
+    externalLabel: {
+      fr: 'Site officiel MAPP_MTL ↗',
+      en: 'Official MAPP_MTL website ↗',
+    },
     schematic: 'facade-cutouts',
   },
   {
@@ -429,8 +405,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: '360° audiovisual piece co-created for the Satosphère dome and its spatialized speaker array.',
     },
     detail: {
-      fr: 'J’ai contribué à la conception visuelle 360° de cette œuvre collective, présentée dans la Satosphère en avril 2026.',
-      en: 'I contributed to the 360° visual design of this collaborative work, presented in the Satosphère in April 2026.',
+      fr: 'Projection sphérique domemaster 360° et composition électroacoustique spatialisée multi-haut-parleurs. J’ai contribué à la conception visuelle 360° de cette œuvre collective, présentée dans la Satosphère en avril 2026.',
+      en: '360° spherical domemaster projection paired with multi-speaker spatialized electroacoustic composition. I contributed to the 360° visual design of this collaborative work, presented in the Satosphère in April 2026.',
     },
     tools: ['Domemaster 360', 'ShaderPusher', 'After Effects', 'Resolume Arena'],
     credits: {
@@ -448,12 +424,12 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: ['360 Dome', 'MUTEK', 'Domemaster'],
     },
     title: {
-      fr: 'Satosphère (SAT) — Performances visuelles 360°',
-      en: 'Satosphère (SAT) — 360° Live Visual Performances',
+      fr: 'Satosphère à la Société des arts technologiques',
+      en: 'Satosphère at the Société des arts technologiques',
     },
     venueOrContext: {
-      fr: 'Satosphère (SAT), Montréal · Dôme immersif 360° (18 m × 11 m, 8 projecteurs)',
-      en: 'Satosphère (SAT), Montreal · 360° immersive dome (18 m × 11 m, 8 projectors)',
+      fr: '',
+      en: '',
     },
     formatSpec: {
       fr: 'Domemaster sphérique 360° · Banques médias structurées & plugins FFGL temps réel',
@@ -496,14 +472,126 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
           en: 'Satosphère crowd beneath live Melesul3 dome visuals — Photo: Sébastien Roy',
         },
       },
+      {
+        src: '/assets/projects/satosphere/05-satosphere-live.jpg',
+        alt: {
+          fr: 'Performance visuelle 360° de Melesul3 dans la Satosphère — Photo : Sébastien Roy',
+          en: 'Melesul3 360° live dome visuals inside the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/06-satosphere-live.jpg',
+        alt: {
+          fr: 'Projections immersives de Melesul3 dans la Satosphère — Photo : Sébastien Roy',
+          en: 'Immersive projections by Melesul3 inside the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/07-satosphere-live.jpg',
+        alt: {
+          fr: 'Performance visuelle live dans le dôme de la SAT — Photo : Sébastien Roy',
+          en: 'Live visual performance inside the SAT dome — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/08-satosphere-live.jpg',
+        alt: {
+          fr: 'Projections 360° de Melesul3 à la Satosphère — Photo : Sébastien Roy',
+          en: '360° projections by Melesul3 at the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/09-satosphere-live.jpg',
+        alt: {
+          fr: 'Visuels sphériques temps réel à la Satosphère — Photo : Sébastien Roy',
+          en: 'Real-time spherical visuals at the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/10-satosphere-live.jpg',
+        alt: {
+          fr: 'Performance VJ Melesul3 dans le dôme de la SAT — Photo : Sébastien Roy',
+          en: 'VJ Melesul3 performance inside the SAT dome — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/11-satosphere-live.jpg',
+        alt: {
+          fr: 'Ambiance immersive 360° dans la Satosphère — Photo : Sébastien Roy',
+          en: '360° immersive atmosphere inside the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/12-satosphere-live.jpg',
+        alt: {
+          fr: 'Projections fulldome de Melesul3 à la SAT — Photo : Sébastien Roy',
+          en: 'Fulldome projections by Melesul3 at the SAT — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/13-satosphere-live.jpg',
+        alt: {
+          fr: 'Soirée audiovisuelle dans la Satosphère — Photo : Sébastien Roy',
+          en: 'Audiovisual night inside the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/14-satosphere-live.jpg',
+        alt: {
+          fr: 'Visuels géométriques 360° de Melesul3 à la SAT — Photo : Sébastien Roy',
+          en: '360° geometric visuals by Melesul3 at the SAT — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/15-satosphere-live.jpg',
+        alt: {
+          fr: 'Performance visuelle en direct dans la Satosphère — Photo : Sébastien Roy',
+          en: 'Live visual performance inside the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/16-satosphere-live.jpg',
+        alt: {
+          fr: 'Dôme immersif 360° sous les projections de Melesul3 — Photo : Sébastien Roy',
+          en: '360° immersive dome under Melesul3 projections — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/17-satosphere-live.jpg',
+        alt: {
+          fr: 'Projections temps réel dans la Satosphère — Photo : Sébastien Roy',
+          en: 'Real-time projections inside the Satosphère — Photo: Sébastien Roy',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/18-satosphere-live.jpg',
+        alt: {
+          fr: 'Performance visuelle de Melesul3 dans la Satosphère',
+          en: 'Live visual performance by Melesul3 in the Satosphère',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/19-satosphere-live.jpg',
+        alt: {
+          fr: 'Projections fulldome 360° de Melesul3 à la SAT',
+          en: '360° fulldome projections by Melesul3 at the SAT',
+        },
+      },
+      {
+        src: '/assets/projects/satosphere/20-satosphere-live.jpg',
+        alt: {
+          fr: 'Visuels en direct de Melesul3 dans la Satosphère',
+          en: 'Live visuals by Melesul3 inside the Satosphère',
+        },
+      },
     ],
     summary: {
       fr: 'Plus de 12 ans de création sphérique et de performance visuelle en direct dans le dôme 360 de la SAT.',
       en: 'Over 12 years of 360-degree fulldome creation and live visual performance in the Satosphère.',
     },
     detail: {
-      fr: 'VJ régulier sous le nom Melesul3 pour la programmation culturelle, festivalière et événementielle de la Satosphère. Préparation de banques domemaster, de visuels sur mesure et de sessions Resolume structurées pour un déploiement rapide et stable sur la machine de la salle. Cocréation audiovisuelle Milk (avec Manuel Chantre).',
-      en: 'Recurring live visualist as VJ Melesul3 across the Satosphère’s cultural, festival, and special event programming. Built structured domemaster media banks, bespoke spherical animations, and Resolume sessions for fast setup and rock-solid playback on the house rig. Co-creation of the audiovisual work Milk (with Manuel Chantre).',
+      fr: 'VJ régulier sous le nom Melesul3 pour la programmation culturelle, festivalière et événementielle de la Satosphère (dôme immersif 360° de 18 m × 11 m à 8 projecteurs). Préparation de banques domemaster sphériques, de visuels sur mesure, de plugins FFGL temps réel et de sessions Resolume structurées pour un déploiement rapide et stable sur la machine de la salle. Cocréation audiovisuelle Milk (avec Manuel Chantre).',
+      en: 'Recurring live visualist as VJ Melesul3 across the Satosphère’s cultural, festival, and special event programming (18 m × 11 m 8-projector 360° immersive dome). Built structured spherical domemaster media banks, bespoke animations, real-time FFGL plugins, and Resolume sessions for fast setup and rock-solid playback on the house rig. Co-creation of the audiovisual work Milk (with Manuel Chantre).',
     },
     highlightsTitle: {
       fr: 'Événements, collaborations & soirées marquantes à la SAT',
@@ -511,27 +599,23 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     highlights: {
       fr: [
-        'Séries récurrentes & festivals : Dômesicle, Afrotonik, MUTEK Montréal (2017 avec Harvey Sutherland ; 2020 séries Expérience & Nocturne avec CMD et Musique Nouvelle)',
-        'Fierté Montréal × Satosphère (août 2023 & août 2026) : VJing 360° en direct pour Pleasure Dome (2023, 2026) et Queen & Queer (2023, avec Fred Trétout)',
-        'Kanaval KANPE — VIP Dôme (février 2016) : animations sphériques 360° sur mesure (intégration des logos KANAVAL / KANPE et palmiers animés en direct) pour le bénéfice de la fondation KANPE',
-        'Osheaga Pre-Party (juillet 2019) : performance visuelle live (Melesul3) pour l’avant-soirée officielle Osheaga à la SAT',
-        'Première Séville Films & 25e anniversaire de la SAT (juin 2022) : VJing live dans la Satosphère',
-        'Soirées spéciales & artistes invités (2014–2026) : Fred Everything (2024), Nuits blanches SAT (2014, 2015, 2016, 2019 et 2025 présentée par Ubisoft), Halloween SAT (2022, 2025), Nouvel An (2014–2025) et soirées privées (dont LVLMLD 2026)',
+        '2014–2026 — Soirées spéciales & artistes invités : Fred Everything (2024), Nuits blanches SAT (2014, 2015, 2016, 2019 et 2025 présentée par Ubisoft), Halloween SAT (2022, 2025), Nouvel An (2014–2025) et soirées privées (dont LVLMLD 2026)',
+        '2023 & 2026 — Fierté Montréal × Satosphère (août) : VJing 360° en direct pour Pleasure Dome (2023, 2026) et Queen & Queer (2023, avec Fred Trétout)',
+        '2022 — Première Séville Films & 25e anniversaire de la SAT (juin) : VJing live dans la Satosphère',
+        '2019 — Osheaga Pre-Party (juillet) : performance visuelle live (Melesul3) pour l’avant-soirée officielle Osheaga à la SAT',
+        '2017 & 2020 — MUTEK Montréal & séries récurrentes : Dômesicle, Afrotonik, MUTEK (2017 avec Harvey Sutherland ; 2020 séries Expérience & Nocturne avec CMD et Musique Nouvelle)',
+        '2016 — Kanaval KANPE — VIP Dôme (février) : animations sphériques 360° sur mesure (intégration des logos KANAVAL / KANPE et palmiers animés en direct) pour le bénéfice de la fondation KANPE',
       ],
       en: [
-        'Recurring series & festivals: Dômesicle, Afrotonik, MUTEK Montreal (2017 with Harvey Sutherland; 2020 Experience & Nocturne series with CMD and Musique Nouvelle)',
-        'Fierté Montréal × Satosphère (Aug 2023 & Aug 2026): live 360° VJing for Pleasure Dome (2023, 2026) and Queen & Queer (2023, with Fred Trétout)',
-        'Kanaval KANPE — VIP Dome (Feb 2016): custom 360° spherical animations (KANAVAL / KANPE logos and live-mixed animated palms) for the KANPE Foundation benefit',
-        'Osheaga Pre-Party (July 2019): live visual performance (Melesul3) for the official Osheaga pre-party at the SAT',
-        'Séville Films Premiere & SAT 25th Anniversary (June 2022): live fulldome VJ sets in the Satosphère',
-        'Special nights & guest artists (2014–2026): Fred Everything (2024), Nuit blanche at the SAT (2014, 2015, 2016, 2019, and 2025 presented by Ubisoft), SAT Halloween (2022, 2025), New Year’s Eve (2014–2025), and private showcases (including LVLMLD 2026)',
+        '2014–2026 — Special nights & guest artists: Fred Everything (2024), Nuit blanche at the SAT (2014, 2015, 2016, 2019, and 2025 presented by Ubisoft), SAT Halloween (2022, 2025), New Year’s Eve (2014–2025), and private showcases (including LVLMLD 2026)',
+        '2023 & 2026 — Fierté Montréal × Satosphère (August): live 360° VJing for Pleasure Dome (2023, 2026) and Queen & Queer (2023, with Fred Trétout)',
+        '2022 — Séville Films Premiere & SAT 25th Anniversary (June): live fulldome VJ sets in the Satosphère',
+        '2019 — Osheaga Pre-Party (July): live visual performance (Melesul3) for the official Osheaga pre-party at the SAT',
+        '2017 & 2020 — MUTEK Montreal & recurring series: Dômesicle, Afrotonik, MUTEK (2017 with Harvey Sutherland; 2020 Experience & Nocturne series with CMD and Musique Nouvelle)',
+        '2016 — Kanaval KANPE — VIP Dome (February): custom 360° spherical animations (KANAVAL / KANPE logos and live-mixed animated palms) for the KANPE Foundation benefit',
       ],
     },
     tools: ['Resolume Arena', 'Domemaster 360', 'ShaderPusher FFGL', 'After Effects', 'HAP / DXV'],
-    credits: {
-      fr: 'Société des arts technologiques (SAT) · Cocréation Milk avec Manuel Chantre · Photos Satosphère : Sébastien Roy.',
-      en: 'Société des arts technologiques (SAT) · Milk co-created with Manuel Chantre · Satosphère photos: Sébastien Roy.',
-    },
     externalUrl: 'https://sat.qc.ca/fr/evenements/nuit-blanche-2025',
     externalLabel: {
       fr: 'Programmation SAT (Nuit blanche) ↗',
@@ -548,8 +632,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: ['MUTEK', '360 Dome', 'Live & stream'],
     },
     title: {
-      fr: 'Festival MUTEK Montréal — Satosphère 360',
-      en: 'MUTEK Montreal Festival — Satosphère 360',
+      fr: 'Festival MUTEK Montréal — Satosphère',
+      en: 'MUTEK Montreal Festival — Satosphère',
     },
     venueOrContext: {
       fr: 'Satosphère (SAT), Montréal · Édition 2017 et 21e édition hybride (septembre 2020)',
@@ -646,6 +730,7 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     thumbnailImg: '/assets/projects/rebel/01-piste4-disco.jpg',
     cardThumbImg: '/assets/thumbs/rebel-card.jpg',
+    hideCaptions: true,
     galleryImages: [
       {
         src: '/assets/projects/rebel/01-piste4-disco.jpg',
@@ -774,12 +859,12 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: ['Dérapage 25', 'Direction & sound', 'Short film'],
     },
     title: {
-      fr: 'Un étroit passage mène au travers — Dérapage 25',
-      en: 'Un étroit passage mène au travers — Dérapage 25',
+      fr: 'Un étroit passage mène au travers — Dérapage 25 & 13',
+      en: 'Un étroit passage mène au travers — Dérapage 25 & 13',
     },
     venueOrContext: {
-      fr: 'Dérapage 25 · Sommets du cinéma d’animation / Cinémathèque québécoise, Montréal',
-      en: 'Dérapage 25 · Sommets du cinéma d’animation / Cinémathèque québécoise, Montreal',
+      fr: 'Sommets du cinéma d’animation / Cinémathèque québécoise, Montréal',
+      en: 'Sommets du cinéma d’animation / Cinémathèque québécoise, Montreal',
     },
     formatSpec: {
       fr: 'Court métrage expérimental non narratif (2 min 16 s) — réalisation visuelle et composition de la trame sonore',
@@ -856,29 +941,29 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       {
         src: '/assets/projects/amp/01-amp-2026-bernard-bastien.jpg',
         alt: {
-          fr: 'AMP Festival 2026 — Projections en direct sur scène · Photo : Bernard Bastien',
-          en: 'AMP Festival 2026 — Live stage projections · Photo: Bernard Bastien',
-        },
-      },
-      {
-        src: '/assets/projects/amp/02-amp-2026-bernard-bastien.jpg',
-        alt: {
-          fr: 'AMP Festival 2026 — Lignes lumineuses mappées sur la scène · Photo : Bernard Bastien',
-          en: 'AMP Festival 2026 — Mapped light lines on stage · Photo: Bernard Bastien',
+          fr: 'AMP Festival 2026 — Denuit · Photo : Bernard Bastien',
+          en: 'AMP Festival 2026 — Denuit · Photo: Bernard Bastien',
         },
       },
       {
         src: '/assets/projects/amp/03-amp-2026-bernard-bastien.jpg',
         alt: {
-          fr: 'AMP Festival 2026 — Projections graphiques en salle · Photo : Bernard Bastien',
-          en: 'AMP Festival 2026 — Live graphic stage projections · Photo: Bernard Bastien',
+          fr: 'AMP Festival 2026 — Automelodi · Photo : Bernard Bastien',
+          en: 'AMP Festival 2026 — Automelodi · Photo: Bernard Bastien',
+        },
+      },
+      {
+        src: '/assets/projects/amp/02-amp-2026-bernard-bastien.jpg',
+        alt: {
+          fr: 'AMP Festival 2026 — Denuit · Photo : Bernard Bastien',
+          en: 'AMP Festival 2026 — Denuit · Photo: Bernard Bastien',
         },
       },
       {
         src: '/assets/projects/amp/04-amp-2026-bernard-bastien.jpg',
         alt: {
-          fr: 'AMP Festival 2026 — Régie vidéo et projections en direct · Photo : Bernard Bastien',
-          en: 'AMP Festival 2026 — Live video FOH and stage projections · Photo: Bernard Bastien',
+          fr: 'AMP Festival 2026 — Echoberyl · Photo : Bernard Bastien',
+          en: 'AMP Festival 2026 — Echoberyl · Photo: Bernard Bastien',
         },
       },
     ],
@@ -910,8 +995,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Igloofest Montreal — Vidéotron Stage, MARATHON@SAT & Stage B',
     },
     venueOrContext: {
-      fr: 'Vieux-Port de Montréal & Satosphère · Éditions 2018, 2021 et 2026',
-      en: 'Old Port of Montreal & Satosphère · 2018, 2021, and 2026 Editions',
+      fr: 'Éditions 2018, 2021 et 2026',
+      en: '2018, 2021, and 2026 Editions',
     },
     formatSpec: {
       fr: 'Dispositif scénique multi-conteneurs, production webdiffusée en dôme 360° & mapping Resolume Advanced Output',
@@ -952,20 +1037,48 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: ['Festival', 'Live VJ'],
     },
     title: {
-      fr: 'Triskel Festival & Timeless — Scène Neverland',
-      en: 'Triskel Festival & Timeless — Neverland Stage',
+      fr: 'Timeless — Scène Neverland',
+      en: 'Timeless — Neverland Stage',
     },
     venueOrContext: {
-      fr: 'Scène extérieure Neverland · Mandats Glitch Vision',
+      fr: 'Scène extérieure Neverland · Mandat Glitch Vision',
       en: 'Outdoor Neverland stage · Hired by Glitch Vision',
     },
     formatSpec: {
       fr: 'Diffusion scénique de festival en plein air · Mixage visuel temps réel',
       en: 'Open-air festival stage projection · Real-time live visual mixing',
     },
-    thumbnailImg: '/assets/projects/timeless/timeless-2026-melesul3.jpg',
+    thumbnailImg: '/assets/projects/timeless/01-timeless-neverland-stage.jpg',
     cardThumbImg: '/assets/thumbs/timeless-card.jpg',
     galleryImages: [
+      {
+        src: '/assets/projects/timeless/01-timeless-neverland-stage.jpg',
+        alt: {
+          fr: 'Timeless 2026 — Scène Neverland et projections mappées en direct (VJ Melesul3)',
+          en: 'Timeless 2026 — Neverland stage and live mapped projections (VJ Melesul3)',
+        },
+      },
+      {
+        src: '/assets/projects/timeless/02-timeless-neverland-mapping.jpg',
+        alt: {
+          fr: 'Timeless 2026 — Mapping temps réel sur la structure géométrique de la scène Neverland',
+          en: 'Timeless 2026 — Real-time mapping on the Neverland stage geometric structure',
+        },
+      },
+      {
+        src: '/assets/projects/timeless/03-timeless-neverland-live.jpg',
+        alt: {
+          fr: 'Timeless 2026 — Séquence visuelle live sous le chapiteau Neverland',
+          en: 'Timeless 2026 — Live visual sequence under the Neverland canopy',
+        },
+      },
+      {
+        src: '/assets/projects/timeless/04-timeless-neverland-crowd.jpg',
+        alt: {
+          fr: 'Timeless 2026 — Ambiance nocturne et projections en direct devant la foule',
+          en: 'Timeless 2026 — Nighttime atmosphere and live projections for the crowd',
+        },
+      },
       {
         src: '/assets/projects/timeless/timeless-2026-melesul3.jpg',
         alt: {
@@ -975,17 +1088,22 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     summary: {
-      fr: 'Performances visuelles en direct sur la scène Neverland (engagé par Glitch Vision).',
-      en: 'Live visual performances on the Neverland stage (hired by Glitch Vision).',
+      fr: 'Performance visuelle en direct sur la scène Neverland au festival Timeless (engagé par Glitch Vision).',
+      en: 'Live visual performance on the Neverland stage at Timeless Festival (hired by Glitch Vision).',
     },
     detail: {
-      fr: 'Prestations de VJing en direct lors des festivals Triskel et Timeless sur la scène Neverland (2026), en collaboration avec l’équipe de Glitch Vision.',
-      en: 'Live VJ performances at Triskel Festival and Timeless on the Neverland stage (2026), working alongside the Glitch Vision team.',
+      fr: 'Prestation de VJing et mixage visuel temps réel sur la scène extérieure Neverland lors du festival Timeless (2026), en collaboration avec l’équipe de Glitch Vision.',
+      en: 'Live VJ performance and real-time visual mixing on the outdoor Neverland stage at Timeless Festival (2026), working alongside the Glitch Vision team.',
     },
     tools: ['Resolume Arena', 'ShaderPusher FFGL'],
     credits: {
-      fr: 'Direction visuelle de scène : Glitch Vision · Visuel promo Timeless : Festoche Bamboche.',
-      en: 'Stage visual production: Glitch Vision · Timeless promo artwork: Festoche Bamboche.',
+      fr: 'Direction visuelle de scène : Glitch Vision · Organisation & visuel promo : Festoche Bamboche.',
+      en: 'Stage visual production: Glitch Vision · Organization & promo artwork: Festoche Bamboche.',
+    },
+    externalUrl: 'https://www.festochebamboche.com/',
+    externalLabel: {
+      fr: 'Festoche Bamboche ↗',
+      en: 'Festoche Bamboche ↗',
     },
     schematic: 'stage-festival',
   },
@@ -1057,6 +1175,11 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Two appearances at the Lumifest digital arts festival in Old Longueuil: first invited as live VJ under the SAT programming in September 2018, then returning for the 10th anniversary edition in 2026 with a solo audiovisual set uniting live DJ mixing (Pocaille) and real-time projection control (Melesul3) at the ROMEO’SAT space.',
     },
     tools: ['Resolume Arena', 'DJing & Synchro BPM'],
+    externalUrl: 'https://lumifest.ca/',
+    externalLabel: {
+      fr: 'Site officiel Lumifest ↗',
+      en: 'Official Lumifest website ↗',
+    },
     schematic: 'stage-festival',
   },
   {
@@ -1107,11 +1230,11 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
         },
       },
       {
-        id: 'GjwO4b9vihI',
-        poster: 'https://i.ytimg.com/vi/GjwO4b9vihI/hqdefault.jpg',
+        id: 'r2KSTgJPw3c',
+        poster: 'https://i.ytimg.com/vi/r2KSTgJPw3c/hqdefault.jpg',
         caption: {
-          fr: 'Das Mörtal — The Killing (Visualiser officiel par Melesul3)',
-          en: 'Das Mörtal — The Killing (Official Visualizer by Melesul3)',
+          fr: 'Das Mörtal — Réfléchir Dans la Boîte (Never Forgotten EP — Vidéo : Jérôme LeBel)',
+          en: 'Das Mörtal — Réfléchir Dans la Boîte (Never Forgotten EP — Video: Jérôme LeBel)',
         },
       },
     ],
@@ -1120,10 +1243,15 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'I created stage visuals and music visualizers for Das Mörtal. On tour, I also supported logistics and equipment handling.',
     },
     detail: {
-      fr: 'Collaborateur visuel de longue date de l’artiste électronique montréalais Das Mörtal : création de séquences scéniques sur mesure, VJing en direct et réalisation de visualiseurs officiels (dont Hotline Miami II et The Killing). En tournée aux États-Unis, au Canada et en Europe (dont The Curse Tour et des dates avec Dance With The Dead), j’ai aussi participé à la logistique, au matériel et à la marchandise.',
-      en: 'Long-term visual collaborator for Montreal electronic artist Das Mörtal: custom live show sequences, live VJing, and official music visualizers (including Hotline Miami II and The Killing). On tour across the US, Canada, and Europe (including The Curse Tour and dates with Dance With The Dead), I also supported logistics, gear handling, and merch.',
+      fr: 'Collaborateur visuel de longue date de l’artiste électronique montréalais Das Mörtal : création de séquences scéniques sur mesure, VJing en direct et réalisation de visualiseurs officiels (dont Hotline Miami II et la série Never Forgotten EP). En tournée aux États-Unis, au Canada et en Europe (dont The Curse Tour et des dates avec Dance With The Dead), j’ai aussi participé à la logistique, au matériel et à la marchandise.',
+      en: 'Long-term visual collaborator for Montreal electronic artist Das Mörtal: custom live show sequences, live VJing, and official music visualizers (including Hotline Miami II and the Never Forgotten EP series). On tour across the US, Canada, and Europe (including The Curse Tour and dates with Dance With The Dead), I also supported logistics, gear handling, and merch.',
     },
     tools: ['Resolume Arena', 'After Effects', 'Premiere Pro'],
+    externalUrl: 'https://lisbonluxrecords.com/das-mortal/',
+    externalLabel: {
+      fr: 'Das Mörtal — Lisbon Lux Records ↗',
+      en: 'Das Mörtal — Lisbon Lux Records ↗',
+    },
     schematic: 'stage-festival',
   },
   {
@@ -1182,33 +1310,21 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     thumbnailImg: '/assets/projects/pocaille-visualizers/01-children-of-boyard.jpg',
+    hideCaptions: true,
     summary: {
       fr: 'Près de dix ans de visualiseurs animés réalisés pour mes propres pièces électroniques, des premiers essais 2014 jusqu’à Children of Boyard (2023).',
       en: 'Nearly a decade of animated visualizers created for my own electronic tracks, from early 2014 uploads through Children of Boyard (2023).',
     },
     detail: {
-      fr: 'Laboratoire continu d’expérimentation motion et d’identité visuelle autour de mon projet musical Pocaille : conception, animation et montage de visualiseurs complets accompagnant mes singles, EPs et albums publiés sur YouTube entre 2014 et 2023.',
-      en: 'Ongoing motion design and visual-identity lab built around my electronic music project Pocaille: directing, animating, and editing visualizers for singles, EPs, and full albums uploaded to YouTube between 2014 and 2023.',
-    },
-    highlightsTitle: {
-      fr: 'Chronologie des visualiseurs (2014 → 2023)',
-      en: 'Visualizers timeline (2014 → 2023)',
-    },
-    highlights: {
-      fr: [
-        '2023 : Children of Boyard',
-        '2017 : Série complète de 9 visualiseurs pour l’album Le Lac des Sauces (Voyage Interstellaire, Le Lac des Sauces, Melding, Pupula Duplex, L’heure mauve, Remezcla, Bonjour-hi, Gilgamesh, Cortège)',
-        '2015 : Visuel complet Beyond Time Or Space EP',
-        '2014 : Premiers visualiseurs (That’s life in the big city, Cordrazine, Cosmic Love, Flying Triangles, Tachyon Pulses, Chibougamau, Vellocet)',
-      ],
-      en: [
-        '2023: Children of Boyard',
-        '2017: Complete 9-track visualizer series for the album Le Lac des Sauces (Voyage Interstellaire, Le Lac des Sauces, Melding, Pupula Duplex, L’heure mauve, Remezcla, Bonjour-hi, Gilgamesh, Cortège)',
-        '2015: Full-length visualizer for Beyond Time Or Space EP',
-        '2014: First visualizer uploads (That’s life in the big city, Cordrazine, Cosmic Love, Flying Triangles, Tachyon Pulses, Chibougamau, Vellocet)',
-      ],
+      fr: 'Laboratoire continu d’expérimentation motion et d’identité visuelle autour de mon projet musical Pocaille : conception, animation et montage d’une série chronologique de visualiseurs animés, boucles 3D/rétro et accompagnements d’albums complets publiés sur YouTube entre 2014 et 2023.',
+      en: 'Ongoing motion design and visual-identity lab built around my electronic music project Pocaille: directing, animating, and editing a chronological series of animated visualizers, retro/3D loops, and full-album visual companions uploaded to YouTube between 2014 and 2023.',
     },
     tools: ['After Effects', 'Photoshop', 'Blender', 'Resolume Arena'],
+    externalUrl: 'https://www.youtube.com/@pocaillemusic',
+    externalLabel: {
+      fr: 'Chaîne YouTube @pocaillemusic ↗',
+      en: 'YouTube Channel @pocaillemusic ↗',
+    },
     schematic: 'stage-festival',
   },
   {
@@ -1216,20 +1332,77 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     year: { fr: '2013–2014', en: '2013–2014' },
     category: 'explorations',
     tags: {
-      fr: ['Fulldome 360', '2K HAP / DXV'],
-      en: ['360 Fulldome', '2K HAP / DXV'],
+      fr: ['Fulldome 360', 'SAT Fest 2013', 'Court métrage'],
+      en: ['360 Fulldome', 'SAT Fest 2013', 'Short film'],
     },
     title: {
-      fr: 'Horizon Ludique & Pack Fulldome N.E.S.T. Immersion',
-      en: 'Horizon Ludique & N.E.S.T. Immersion Fulldome Pack',
+      fr: 'Horizon Ludique — Court métrage fulldome 360°',
+      en: 'Horizon Ludique — 360° Fulldome Short Film',
     },
     venueOrContext: {
-      fr: 'SAT Fest, Jena (DE), MIFF Melbourne (AU), CURRENTS Santa Fe (US), Fulldome UK Rio (BR)',
-      en: 'SAT Fest, Jena (DE), MIFF Melbourne (AU), CURRENTS Santa Fe (US), Fulldome UK Rio (BR)',
+      fr: 'SAT Fest 2013 (Montréal) · Jena (DE), MIFF Melbourne (AU), CURRENTS Santa Fe (US), Fulldome UK Rio (BR)',
+      en: 'SAT Fest 2013 (Montreal) · Jena (DE), MIFF Melbourne (AU), CURRENTS Santa Fe (US), Fulldome UK Rio (BR)',
     },
     formatSpec: {
-      fr: 'Court métrage domemaster 360° + Pack commercial Melesul3 I encodé en 2K HAP & 2K DXV',
-      en: '360° domemaster short film + Melesul3 I commercial VJ loop pack in 2K HAP & 2K DXV',
+      fr: 'Court métrage domemaster 360° (5 min) · Cocréation visuelle et conception sonore',
+      en: '360° domemaster short film (5 min) · Visual co-creation and sound design',
+    },
+    thumbnailImg: '/assets/projects/pocaille-covers/14-horizon-ludique.jpg',
+    galleryImages: [
+      {
+        src: '/assets/projects/horizon-ludique-film/01-horizon-ludique-sat.jpg',
+        alt: {
+          fr: 'Capture fulldome d’Horizon Ludique (SAT Fest 2013 — Jérôme LeBel & Joseph Lefèvre)',
+          en: 'Fulldome still from Horizon Ludique (SAT Fest 2013 — Jérôme LeBel & Joseph Lefèvre)',
+        },
+      },
+      {
+        src: '/assets/projects/pocaille-covers/14-horizon-ludique.jpg',
+        alt: {
+          fr: 'Visuel de la trame sonore Horizon Ludique (Pocaille, 2013)',
+          en: 'Artwork for the Horizon Ludique soundtrack (Pocaille, 2013)',
+        },
+      },
+    ],
+    summary: {
+      fr: 'Court métrage fulldome 360° de 5 minutes présenté à SAT Fest 2013 et sélectionné dans 4 pays.',
+      en: '5-minute 360° fulldome short film premiered at SAT Fest 2013 and screened in 4 countries.',
+    },
+    detail: {
+      fr: 'Court métrage domemaster 360° de 5 minutes présenté à SAT Fest 2013 (cocréation visuelle avec Joseph Lefèvre / 8bitboy et conception sonore signée Pocaille), sélectionné en 2014 au Jena FullDome Festival (Allemagne), au MIFF (Australie), à CURRENTS Santa Fe (États-Unis) et à Fulldome UK au Planétarium de Rio de Janeiro (Brésil).',
+      en: '5-minute 360° domemaster short film premiered at SAT Fest 2013 (visual co-creation with Joseph Lefèvre / 8bitboy and original sound design as Pocaille), selected in 2014 at Jena FullDome Festival (Germany), MIFF (Australia), CURRENTS Santa Fe (USA), and Fulldome UK at the Rio de Janeiro Planetarium (Brazil).',
+    },
+    tools: ['Domemaster 360', 'After Effects', 'Conception sonore'],
+    credits: {
+      fr: 'Visuels : Jérôme LeBel (Melesul3) & Joseph Lefèvre (8bitboy) · Audio : Jérôme LeBel (Pocaille).',
+      en: 'Visuals: Jérôme LeBel (Melesul3) & Joseph Lefèvre (8bitboy) · Audio: Jérôme LeBel (Pocaille).',
+    },
+    externalUrl: 'https://sat.qc.ca/en/events/sat-fest-2013',
+    externalLabel: {
+      fr: 'Archive SAT Fest 2013 ↗',
+      en: 'SAT Fest 2013 archive ↗',
+    },
+    schematic: 'fulldome-pack',
+  },
+  {
+    id: 'pack-fulldome-nest',
+    year: { fr: '2014', en: '2014' },
+    category: 'explorations',
+    tags: {
+      fr: ['Fulldome 360', '2K HAP / DXV', 'N.E.S.T. Immersion'],
+      en: ['360 Fulldome', '2K HAP / DXV', 'N.E.S.T. Immersion'],
+    },
+    title: {
+      fr: 'Pack Fulldome Melesul3 I — N.E.S.T. Immersion',
+      en: 'Melesul3 I Fulldome Pack — N.E.S.T. Immersion',
+    },
+    venueOrContext: {
+      fr: 'N.E.S.T. Immersion · Pack commercial de boucles VJ domemaster 360°',
+      en: 'N.E.S.T. Immersion · Commercial 360° domemaster VJ loop pack',
+    },
+    formatSpec: {
+      fr: 'Pack commercial Melesul3 I encodé en 2K HAP (alpha) & 2K DXV (alpha)',
+      en: 'Melesul3 I commercial VJ loop pack encoded in 2K HAP (alpha) & 2K DXV (alpha)',
     },
     thumbnailImg: '/assets/brand/nest-melesul3-prev.png',
     cardThumbImg: '/assets/thumbs/nest-melesul3-card.jpg',
@@ -1257,18 +1430,14 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       },
     ],
     summary: {
-      fr: 'Court métrage fulldome sélectionné dans 4 pays et pack commercial de boucles 360 2K HAP/DXV.',
-      en: 'Fulldome short film screened in 4 countries and commercial 2K HAP/DXV 360 loop pack.',
+      fr: 'Pack commercial de boucles sphériques domemaster 360° encodé en 2K HAP et 2K DXV pour N.E.S.T. Immersion.',
+      en: 'Commercial 360° domemaster VJ loop pack encoded in 2K HAP and 2K DXV for N.E.S.T. Immersion.',
     },
     detail: {
-      fr: 'Cocréation visuelle (avec Joseph Lefèvre) et conception sonore de l’œuvre fulldome Horizon Ludique (SAT Fest 2013), sélectionnée en 2014 au Jena FullDome Festival (Allemagne), au MIFF (Australie), à CURRENTS Santa Fe (États-Unis) et à Fulldome UK au Planétarium de Rio de Janeiro (Brésil). En parallèle, production et encodage du pack commercial 360 Melesul3 I (2K HAP et 2K DXV) distribué par N.E.S.T. Immersion.',
-      en: 'Visual co-creation (with Joseph Lefèvre) and sound design for the fulldome short Horizon Ludique (SAT Fest 2013), selected in 2014 at Jena FullDome Festival (Germany), MIFF (Australia), CURRENTS Santa Fe (USA), and Fulldome UK at the Rio de Janeiro Planetarium (Brazil). Also produced and encoded the commercial Melesul3 I 360 VJ pack in 2K HAP and 2K DXV formats for N.E.S.T. Immersion.',
+      fr: 'Production et encodage du pack commercial 360° Melesul3 I (96 secondes de boucles sphériques domemaster en 2K HAP avec alpha et 2K DXV avec alpha), conçu pour le mixage VJ en dôme immersif et distribué sur la boutique de N.E.S.T. Immersion.',
+      en: 'Produced and encoded the commercial Melesul3 I 360° VJ loop pack (96 seconds of spherical domemaster loops in 2K HAP with alpha and 2K DXV with alpha), built for live fulldome mixing and distributed through the N.E.S.T. Immersion store.',
     },
-    tools: ['Domemaster 360', 'After Effects', 'Conception sonore', '2K HAP / DXV'],
-    credits: {
-      fr: 'Horizon Ludique : cocréation visuelle avec Joseph Lefèvre · Distribution pack 360 : N.E.S.T. Immersion.',
-      en: 'Horizon Ludique: visual co-creation with Joseph Lefèvre · 360 pack distribution: N.E.S.T. Immersion.',
-    },
+    tools: ['Domemaster 360', 'After Effects', '2K HAP / DXV'],
     externalUrl: 'https://nestimmersion.ca/store.php',
     externalLabel: {
       fr: 'Boutique N.E.S.T. Immersion ↗',
@@ -1296,8 +1465,24 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       fr: 'Résidence VJ en trio, captations live 64hz.Mothership, campagne presskit Bushido Studio & tournée festivals',
       en: 'Resident three-VJ visual division, 64hz.Mothership live sessions, Bushido Studio presskit & festival tour',
     },
-    youtubeId: 'HgyGPs7t_QU',
+    youtubeId: 'a2_rg0ss4k8',
     youtubeVideos: [
+      {
+        id: 'a2_rg0ss4k8',
+        poster: 'https://i.ytimg.com/vi/a2_rg0ss4k8/hqdefault.jpg',
+        caption: {
+          fr: '64hz.Mothership 016 — Wave Parasites (Visuals by Melesul3)',
+          en: '64hz.Mothership 016 — Wave Parasites (Visuals by Melesul3)',
+        },
+      },
+      {
+        id: 'JelcWtiiqo0',
+        poster: 'https://i.ytimg.com/vi/JelcWtiiqo0/hqdefault.jpg',
+        caption: {
+          fr: '64hz.Mothership 013 — DeRic Frey (Visuals by Melesul3)',
+          en: '64hz.Mothership 013 — DeRic Frey (Visuals by Melesul3)',
+        },
+      },
       {
         id: 'HgyGPs7t_QU',
         poster: '/assets/brand/collectif-64hz.jpg',
@@ -1307,11 +1492,11 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
         },
       },
       {
-        id: 'JelcWtiiqo0',
-        poster: 'https://i.ytimg.com/vi/JelcWtiiqo0/hqdefault.jpg',
+        id: 'CGap_Fym018',
+        poster: 'https://i.ytimg.com/vi/CGap_Fym018/hqdefault.jpg',
         caption: {
-          fr: '64hz.Mothership 013 — DeRic Frey (Visuals by Melesul3)',
-          en: '64hz.Mothership 013 — DeRic Frey (Visuals by Melesul3)',
+          fr: '64hz.Mothership 001 — Cyre (Visuals by Melesul3)',
+          en: '64hz.Mothership 001 — Cyre (Visuals by Melesul3)',
         },
       },
     ],
@@ -1324,24 +1509,6 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     detail: {
       fr: 'Membre du trio de la division visuelle de 64hz (aux côtés de Lydia Yakonowsky et Matthew Grey-Noble / VJ Gre¥_nø). Résidence VJ sur la série d’émissions filmées 64hz.Mothership, collaboration visuelle créditée avec Bushido Studio Créatif sur le presskit 2017, et tournée 64HZ.10YRS Summer Splash Tour (Piknic Électronik, Eclipse, Totem, Under Pressure, SAT).',
       en: 'Member of 64hz’s three-artist visual division (alongside Lydia Yakonowsky and Matthew Grey-Noble / VJ Gre¥_nø). Resident VJ for the filmed 64hz.Mothership live sessions, credited visual collaborator with Bushido Studio Créatif on the 2017 presskit, and touring visualist on the 64HZ.10YRS Summer Splash Tour (Piknic Électronik, Eclipse, Totem, Under Pressure, SAT).',
-    },
-    highlightsTitle: {
-      fr: 'Captations 64hz.Mothership (Visuals by Melesul3)',
-      en: '64hz.Mothership Live Captures (Visuals by Melesul3)',
-    },
-    highlights: {
-      fr: [
-        '64hz.Mothership 016 : Wave Parasites & Bushido b2b Galaks',
-        '64hz.Mothership 013 : DeRic Frey',
-        '64hz.Mothership 010 : Pleckobwoy & Tone Selekt',
-        '64hz.Mothership 001 : Cyre, Tonnetz & Monokini San',
-      ],
-      en: [
-        '64hz.Mothership 016: Wave Parasites & Bushido b2b Galaks',
-        '64hz.Mothership 013: DeRic Frey',
-        '64hz.Mothership 010: Pleckobwoy & Tone Selekt',
-        '64hz.Mothership 001: Cyre, Tonnetz & Monokini San',
-      ],
     },
     tools: ['Resolume Arena', 'After Effects', 'Photoshop'],
     credits: {
@@ -1366,12 +1533,12 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     year: { fr: '2007', en: '2007' },
     category: 'corpo',
     tags: {
-      fr: ['Corporatif & médical', 'Réalisation AV'],
-      en: ['Corporate & medical', 'AV production'],
+      fr: ['Médical', 'Réalisation AV'],
+      en: ['Medical', 'AV production'],
     },
     title: {
-      fr: 'Production vidéo médicale & corporative — CD-Pharma',
-      en: 'Medical & Corporate Video Production — CD-Pharma',
+      fr: 'Production vidéo médicale — CD-Pharma',
+      en: 'Medical Video Production — CD-Pharma',
     },
     venueOrContext: {
       fr: 'CD-Pharma Productions médicales interactives, Montréal · Archive 2007',

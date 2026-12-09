@@ -197,7 +197,9 @@ export function CaseStudyDialog({
             <h1 id={titleId} className="case-dialog-title">
               {project.title[lang]}
             </h1>
-            <p className="case-dialog-venue">{project.venueOrContext[lang]}</p>
+            {project.venueOrContext[lang] && (
+              <p className="case-dialog-venue">{project.venueOrContext[lang]}</p>
+            )}
 
             <div className="case-dialog-media">
               {(() => {
@@ -329,12 +331,18 @@ export function CaseStudyDialog({
                           ›
                         </button>
                         {showBottomOverlay && (
-                          <div className="case-album-overlay-bottom">
-                            <p className="case-album-caption">
-                              {current.kind === 'video'
-                                ? current.caption[lang]
-                                : current.alt[lang]}
-                            </p>
+                          <div
+                            className={`case-album-overlay-bottom ${
+                              project.hideCaptions ? 'is-counter-only' : ''
+                            }`}
+                          >
+                            {!project.hideCaptions && (
+                              <p className="case-album-caption">
+                                {current.kind === 'video'
+                                  ? current.caption[lang]
+                                  : current.alt[lang]}
+                              </p>
+                            )}
                             <span
                               className="case-album-counter"
                               aria-live="polite"
@@ -406,12 +414,6 @@ export function CaseStudyDialog({
             </div>
 
             <div className="case-spec-block">
-              <h2 className="spec-label">{labels.overviewRole[lang]}</h2>
-              {project.formatSpec[lang] && (
-                <p className="spec-text case-format-lead">
-                  {project.formatSpec[lang]}
-                </p>
-              )}
               <p className="case-detail-copy">{project.detail[lang]}</p>
             </div>
 
@@ -476,9 +478,7 @@ export function CaseStudyDialog({
                     href={project.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`btn-terminal btn-sm ${
-                      project.internalRoute ? '' : 'btn-accent'
-                    }`}
+                    className="btn-terminal btn-accent btn-sm"
                   >
                     {project.externalLabel
                       ? project.externalLabel[lang]
@@ -491,7 +491,7 @@ export function CaseStudyDialog({
                     href={lnk.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-terminal btn-sm"
+                    className="btn-terminal btn-accent btn-sm"
                   >
                     {lnk.label[lang]}
                   </a>
