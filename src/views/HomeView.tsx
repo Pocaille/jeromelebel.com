@@ -42,20 +42,6 @@ export function HomeView({ lang, onVideoPlayChange }: HomeViewProps) {
             <span className="locked-block-live">{c.summaryLine[lang]}</span>
           </span>
         </h1>
-
-        <div className="home-geocities-wrap">
-          <img
-            src="/assets/brand/under-construction.gif"
-            alt={
-              lang === 'fr'
-                ? 'Site en construction'
-                : 'Site under construction'
-            }
-            width={246}
-            height={30}
-            className="geocities-gif"
-          />
-        </div>
       </div>
     </div>
   );

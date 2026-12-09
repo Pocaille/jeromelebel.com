@@ -1800,28 +1800,28 @@ export const DESIGN_PROJECTS: ProjectCaseStudy[] = [
         },
       },
       {
-        src: '/assets/projects/rave-de-nuit/07-anim-acid-smiley.gif',
+        src: '/assets/projects/rave-de-nuit/07-anim-acid-smiley.webp',
         alt: {
           fr: 'Visuel animé Saison 1 — Vinyle Acid Smiley & typographie néon Rave de Nuit',
           en: 'Season 1 animated visual — Acid Smiley vinyl & neon Rave de Nuit typography',
         },
       },
       {
-        src: '/assets/projects/rave-de-nuit/08-anim-story-chromatic.gif',
+        src: '/assets/projects/rave-de-nuit/08-anim-story-chromatic.webp',
         alt: {
           fr: 'Story animée 9:16 — Typographie chromatique radiale Rave de Nuit · CISM 89,3 FM',
           en: '9:16 animated story — Radial chromatic Rave de Nuit · CISM 89.3 FM motion graphic',
         },
       },
       {
-        src: '/assets/projects/rave-de-nuit/09-anim-story-glitch.gif',
+        src: '/assets/projects/rave-de-nuit/09-anim-story-glitch.webp',
         alt: {
           fr: 'Story animée 9:16 — Typographie glitch peinte Rave de Nuit',
           en: '9:16 animated story — Painted glitch Rave de Nuit motion graphic',
         },
       },
       {
-        src: '/assets/projects/rave-de-nuit/10-anim-story-matrix.gif',
+        src: '/assets/projects/rave-de-nuit/10-anim-story-matrix.webp',
         alt: {
           fr: 'Story animée 9:16 — Défilement typographique doré & matrice glitch Rave de Nuit',
           en: '9:16 animated story — Scrolling gold typography & glitch matrix for Rave de Nuit',
@@ -2027,14 +2027,14 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
         },
       },
       {
-        src: '/assets/projects/rave-de-nuit/07-anim-acid-smiley.gif',
+        src: '/assets/projects/rave-de-nuit/07-anim-acid-smiley.webp',
         alt: {
           fr: 'Visuel animé Saison 1 — Vinyle Acid Smiley Rave de Nuit',
           en: 'Season 1 animated visual — Acid Smiley vinyl Rave de Nuit',
         },
       },
       {
-        src: '/assets/projects/rave-de-nuit/08-anim-story-chromatic.gif',
+        src: '/assets/projects/rave-de-nuit/08-anim-story-chromatic.webp',
         alt: {
           fr: 'Story animée 9:16 — Rave de Nuit · CISM 89,3 FM',
           en: '9:16 animated story — Rave de Nuit · CISM 89.3 FM',
