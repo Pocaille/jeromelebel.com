@@ -153,9 +153,7 @@ export function CaseStudyDialog({
       {project && (
         <div className="case-dialog-inner">
           <header className="case-dialog-header">
-            <div className="case-dialog-meta">
-              <span className="row-year">{project.year[lang]}</span>
-            </div>
+            <div className="case-dialog-meta" />
             <div className="case-win-controls">
               {onPrev && (
                 <button

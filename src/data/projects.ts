@@ -178,22 +178,22 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: '2026 Visual Reel — VJ Melesul3',
     },
     venueOrContext: {
-      fr: 'Montréal & tournées · Scène, festivals, mapping architectural et dôme 360',
-      en: 'Montreal & tours · Stages, festivals, architectural mapping, and 360 dome',
+      fr: 'Montréal · Loops VJ, motion design & créations 360°',
+      en: 'Montreal · VJ loops, motion design & 360° visuals',
     },
     formatSpec: {
-      fr: 'Sélection de captations scéniques, multi-écrans LED, mapping extérieur et performances Satosphère 360°',
-      en: 'Selected live stage captures, multi-screen LED setups, outdoor facade mapping, and 360° Satosphère performances',
+      fr: 'Sélection de loops VJ, animations motion design et créations visuelles temps réel',
+      en: 'Selection of VJ loops, motion design animations, and real-time visual pieces',
     },
     youtubeId: 'qndctIjX_HE',
     thumbnailImg: '/assets/brand/yt-demo-2026.jpg',
     summary: {
-      fr: 'Aperçu concentré de mes créations visuelles récentes pour la scène, le mapping, l’événementiel et le dôme 360.',
-      en: 'Concentrated reel of recent live visuals across concert stages, facade mapping, events, and 360 fulldome.',
+      fr: 'Sélection de loops VJ, animations motion design et créations temps réel (le prochain démo intégrera davantage de captations live).',
+      en: 'Selection of VJ loops, motion design animations, and real-time visuals (the next reel will feature more live stage footage).',
     },
     detail: {
-      fr: "Montage démo rassemblant des extraits de concerts symphoniques et électroniques, d'habillages multi-écrans LED, de projections architecturales et de performances immersives en direct pilotées dans Resolume Arena sous le nom Melesul3.",
-      en: 'Showreel compiling excerpts from symphonic and electronic concerts, multi-screen LED stage packages, architectural facade projections, and live fulldome performances mixed in Resolume Arena as Melesul3.',
+      fr: "Montage démo rassemblant principalement mes loops VJ, animations motion design et créations visuelles temps réel réalisées sous le nom Melesul3 pour la scène, les écrans LED, le mapping et le dôme 360° — le prochain démo intégrera davantage de captations live.",
+      en: 'Showreel compiling mostly my VJ loops, motion design animations, and real-time visuals crafted as Melesul3 for stages, LED screens, projection mapping, and 360° fulldome — the next reel will feature more live concert footage.',
     },
     tools: ['Resolume Arena', 'ShaderPusher', 'After Effects', 'Blender', 'Domemaster 360'],
     schematic: 'stage-festival',
@@ -270,8 +270,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'I prepared the video sequences and mixed them live to follow the orchestra’s tempo.',
     },
     detail: {
-      fr: 'Concert multimédia de l’Orchestre Portable de Jeux Vidéo, un ensemble d’une vingtaine de musiciens. J’ai préparé les séquences vidéo dans Resolume Arena avec une marge pour chaque pièce, puis je les ai mixées manuellement en salle pour suivre les variations de tempo de l’orchestre.',
-      en: 'Multimedia concert by the Orchestre Portable de Jeux Vidéo, an ensemble of about twenty musicians. I prepared the video sequences in Resolume Arena with extra material for each piece and mixed them manually during the concert to follow changes in the orchestra’s tempo.',
+      fr: 'Concert multimédia de l’Orchestre Portable de Jeux Vidéo (une vingtaine de musiciens). J’ai réalisé le montage vidéo, extrait des textures et assets de ROM originales avec ShaderPusher, reprogrammé certains segments de jeux pour y glisser des clins d’œil humoristiques, puis mixé les séquences manuellement dans Resolume Arena en salle pour suivre le tempo de l’orchestre.',
+      en: 'Multimedia concert by the Orchestre Portable de Jeux Vidéo (around twenty musicians). I edited the video sequences, extracted original ROM textures and assets using ShaderPusher, reprogrammed game segments to slip in humorous visual easter eggs, and mixed everything live in Resolume Arena to follow the orchestra’s tempo.',
     },
     tools: ['Resolume Arena', 'After Effects', 'Premiere Pro', 'DXV'],
     credits: {
@@ -303,16 +303,16 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: ['Live VJ', 'GrosJoueurs Festival', 'Ausgang Plaza'],
     },
     title: {
-      fr: 'Shadow Wizard Money Gang — Vendredi 13 Bash (Festival GrosJoueurs)',
-      en: 'Shadow Wizard Money Gang — Friday the 13th Bash (GrosJoueurs Festival)',
+      fr: 'Shadow Wizard Money Gang — Vendredi 13 Bash',
+      en: 'Shadow Wizard Money Gang — Friday the 13th Bash',
     },
     venueOrContext: {
-      fr: 'Ausgang Plaza, Montréal · 13 novembre 2026 · Présenté par Berzerk Studio',
-      en: 'Ausgang Plaza, Montreal · November 13, 2026 · Presented by Berzerk Studio',
+      fr: 'Ausgang Plaza, Montréal · 13 novembre 2026 · Festival GrosJoueurs',
+      en: 'Ausgang Plaza, Montreal · November 13, 2026 · GrosJoueurs Festival',
     },
     formatSpec: {
-      fr: 'Mixage visuel temps réel en direct (VJ Melesul3) pour la soirée rave immersive du Vendredi 13 Bash',
-      en: 'Real-time live visual mixing (VJ Melesul3) for the Friday the 13th Bash immersive rave',
+      fr: 'Mixage visuel temps réel en direct (VJ Melesul3)',
+      en: 'Real-time live visual mixing (VJ Melesul3)',
     },
     thumbnailImg: '/assets/projects/grosjoueurs/01-swmg-mowie-starburst.jpg',
     cardThumbImg: '/assets/thumbs/swmg-card.jpg',
@@ -327,8 +327,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Live VJ visuals (Melesul3) for the Shadow Wizard Money Gang — Friday the 13th Bash rave at GrosJoueurs Festival.',
     },
     detail: {
-      fr: 'Mixage visuel temps réel en direct sous le nom Melesul3 pour la soirée rave immersive « Vendredi 13 Bash » présentée par Berzerk Studio dans le cadre du Festival GrosJoueurs à l’Ausgang Plaza, accompagnant le collectif Shadow Wizard Money Gang ainsi que Mowie, The Bald Girl et lb66 (avec également un set DJ sous le nom Pocaille).',
-      en: 'Real-time live visual mixing as VJ Melesul3 for the “Vendredi 13 Bash” immersive rave presented by Berzerk Studio at GrosJoueurs Festival (Ausgang Plaza), accompanying Shadow Wizard Money Gang alongside Mowie, The Bald Girl, and lb66 (plus a DJ set as Pocaille).',
+      fr: 'Mixage visuel temps réel (VJ Melesul3) pour la soirée rave présentée par Berzerk Studio, accompagnant Shadow Wizard Money Gang, Mowie, The Bald Girl et lb66 — en plus d’un set DJ sous le nom Pocaille.',
+      en: 'Real-time live visual mixing (VJ Melesul3) for the rave presented by Berzerk Studio, accompanying Shadow Wizard Money Gang, Mowie, The Bald Girl, and lb66 — plus a DJ set as Pocaille.',
     },
     tools: ['Resolume Arena', 'ShaderPusher FFGL', 'After Effects'],
     credits: {
@@ -368,8 +368,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: "Panoramic outdoor architectural facade piece and original soundtrack created for MAPP_MTL's 10th edition.",
     },
     detail: {
-      fr: "Projection architecturale grand format présentée en extérieur à Montréal lors de la soirée MINUTE_MAPP. Sous le nom Melesul3, j'ai conçu et animé l'œuvre visuelle complète sur le gabarit panoramique sur mesure du site en faisant réagir le mouvement et les particules aux découpes du bâtiment, en plus de composer la trame sonore originale accompagnant la projection.",
-      en: "Large-scale outdoor facade projection presented in Montreal for MINUTE_MAPP Night. Performing as Melesul3, I designed and animated the full panoramic piece on the site's custom architectural template, shaping movement and particles around the building's cutouts, and composed the original soundtrack accompanying the projection.",
+      fr: "Œuvre panoramique conçue et animée sur mesure sous le nom Melesul3 : le mouvement et les particules réagissent aux découpes architecturales de la façade, accompagnés d’une trame sonore originale.",
+      en: "Custom panoramic facade piece designed and animated as Melesul3: movement and particles react to the building's architectural cutouts, paired with an original soundtrack.",
     },
     tools: ['After Effects', 'ShaderPusher', 'Photoshop', 'Ableton Live'],
     externalUrl: 'https://www.mappmtl.com/',
@@ -405,8 +405,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: '360° audiovisual piece co-created for the Satosphère dome and its spatialized speaker array.',
     },
     detail: {
-      fr: 'Projection sphérique domemaster 360° et composition électroacoustique spatialisée multi-haut-parleurs. J’ai contribué à la conception visuelle 360° de cette œuvre collective, présentée dans la Satosphère en avril 2026.',
-      en: '360° spherical domemaster projection paired with multi-speaker spatialized electroacoustic composition. I contributed to the 360° visual design of this collaborative work, presented in the Satosphère in April 2026.',
+      fr: 'Conception visuelle domemaster 360° pour cette œuvre collective accompagnée d’une composition électroacoustique spatialisée.',
+      en: '360° domemaster visual design for this collaborative piece paired with a spatialized electroacoustic composition.',
     },
     tools: ['Domemaster 360', 'ShaderPusher', 'After Effects', 'Resolume Arena'],
     credits: {
@@ -590,8 +590,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Over 12 years of 360-degree fulldome creation and live visual performance in the Satosphère.',
     },
     detail: {
-      fr: 'VJ régulier sous le nom Melesul3 pour la programmation culturelle, festivalière et événementielle de la Satosphère (dôme immersif 360° de 18 m × 11 m à 8 projecteurs). Préparation de banques domemaster sphériques, de visuels sur mesure, de plugins FFGL temps réel et de sessions Resolume structurées pour un déploiement rapide et stable sur la machine de la salle. Cocréation audiovisuelle Milk (avec Manuel Chantre).',
-      en: 'Recurring live visualist as VJ Melesul3 across the Satosphère’s cultural, festival, and special event programming (18 m × 11 m 8-projector 360° immersive dome). Built structured spherical domemaster media banks, bespoke animations, real-time FFGL plugins, and Resolume sessions for fast setup and rock-solid playback on the house rig. Co-creation of the audiovisual work Milk (with Manuel Chantre).',
+      fr: 'VJ régulier sous le nom Melesul3 pour la programmation culturelle, festivalière et événementielle du dôme immersif 360° (18 m × 11 m, 8 projecteurs). Préparation de banques domemaster, de visuels sur mesure, de plugins FFGL temps réel et de sessions Resolume structurées pour un déploiement rapide et fiable sur la machine de la salle.',
+      en: 'Recurring live visualist as VJ Melesul3 across the 360° dome’s cultural, festival, and special event programming (18 m × 11 m, 8 projectors). Built structured domemaster media banks, bespoke animations, real-time FFGL plugins, and Resolume sessions for fast, rock-solid playback on the house rig.',
     },
     highlightsTitle: {
       fr: 'Événements, collaborations & soirées marquantes à la SAT',
@@ -599,27 +599,27 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
     },
     highlights: {
       fr: [
-        '2014–2026 — Soirées spéciales & artistes invités : Fred Everything (2024), Nuits blanches SAT (2014, 2015, 2016, 2019 et 2025 présentée par Ubisoft), Halloween SAT (2022, 2025), Nouvel An (2014–2025) et soirées privées (dont LVLMLD 2026)',
-        '2023 & 2026 — Fierté Montréal × Satosphère (août) : VJing 360° en direct pour Pleasure Dome (2023, 2026) et Queen & Queer (2023, avec Fred Trétout)',
-        '2022 — Première Séville Films & 25e anniversaire de la SAT (juin) : VJing live dans la Satosphère',
-        '2019 — Osheaga Pre-Party (juillet) : performance visuelle live (Melesul3) pour l’avant-soirée officielle Osheaga à la SAT',
-        '2017 & 2020 — MUTEK Montréal & séries récurrentes : Dômesicle, Afrotonik, MUTEK (2017 avec Harvey Sutherland ; 2020 séries Expérience & Nocturne avec CMD et Musique Nouvelle)',
-        '2016 — Kanaval KANPE — VIP Dôme (février) : animations sphériques 360° sur mesure (intégration des logos KANAVAL / KANPE et palmiers animés en direct) pour le bénéfice de la fondation KANPE',
+        '2014–2026 — Fred Everything (2024), Nuits blanches (2014, 2015, 2016, 2019 et 2025 présentée par Ubisoft), Halloween (2022, 2025), Nouvel An (2014–2025) et soirées privées (dont LVLMLD 2026)',
+        '2023 & 2026 — Fierté Montréal (août) : Pleasure Dome (2023, 2026) et Queen & Queer (2023, avec Fred Trétout)',
+        '2022 — Première Séville Films & 25e anniversaire de la SAT (juin)',
+        '2019 — Osheaga Pre-Party (juillet)',
+        '2017 & 2020 — Dômesicle, Afrotonik et MUTEK Montréal (2017 avec Harvey Sutherland ; 2020 avec CMD et Musique Nouvelle)',
+        '2016 — Kanaval KANPE — VIP (février) : animations sur mesure (logos KANAVAL / KANPE et palmiers animés)',
       ],
       en: [
-        '2014–2026 — Special nights & guest artists: Fred Everything (2024), Nuit blanche at the SAT (2014, 2015, 2016, 2019, and 2025 presented by Ubisoft), SAT Halloween (2022, 2025), New Year’s Eve (2014–2025), and private showcases (including LVLMLD 2026)',
-        '2023 & 2026 — Fierté Montréal × Satosphère (August): live 360° VJing for Pleasure Dome (2023, 2026) and Queen & Queer (2023, with Fred Trétout)',
-        '2022 — Séville Films Premiere & SAT 25th Anniversary (June): live fulldome VJ sets in the Satosphère',
-        '2019 — Osheaga Pre-Party (July): live visual performance (Melesul3) for the official Osheaga pre-party at the SAT',
-        '2017 & 2020 — MUTEK Montreal & recurring series: Dômesicle, Afrotonik, MUTEK (2017 with Harvey Sutherland; 2020 Experience & Nocturne series with CMD and Musique Nouvelle)',
-        '2016 — Kanaval KANPE — VIP Dome (February): custom 360° spherical animations (KANAVAL / KANPE logos and live-mixed animated palms) for the KANPE Foundation benefit',
+        '2014–2026 — Fred Everything (2024), Nuit blanche (2014, 2015, 2016, 2019, and 2025 presented by Ubisoft), Halloween (2022, 2025), New Year’s Eve (2014–2025), and private showcases (including LVLMLD 2026)',
+        '2023 & 2026 — Fierté Montréal (August): Pleasure Dome (2023, 2026) and Queen & Queer (2023, with Fred Trétout)',
+        '2022 — Séville Films Premiere & SAT 25th Anniversary (June)',
+        '2019 — Osheaga Pre-Party (July)',
+        '2017 & 2020 — Dômesicle, Afrotonik, and MUTEK Montreal (2017 with Harvey Sutherland; 2020 with CMD and Musique Nouvelle)',
+        '2016 — Kanaval KANPE — VIP (February): custom animations (KANAVAL / KANPE logos and animated palms)',
       ],
     },
     tools: ['Resolume Arena', 'Domemaster 360', 'ShaderPusher FFGL', 'After Effects', 'HAP / DXV'],
-    externalUrl: 'https://sat.qc.ca/fr/evenements/nuit-blanche-2025',
+    externalUrl: 'https://sat.qc.ca/fr/satosphere/',
     externalLabel: {
-      fr: 'Programmation SAT (Nuit blanche) ↗',
-      en: 'SAT program archive ↗',
+      fr: 'La Satosphère (SAT) ↗',
+      en: 'Satosphère (SAT) ↗',
     },
     schematic: 'satosphere-dome',
   },
@@ -636,8 +636,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'MUTEK Montreal Festival — Satosphère',
     },
     venueOrContext: {
-      fr: 'Satosphère (SAT), Montréal · Édition 2017 et 21e édition hybride (septembre 2020)',
-      en: 'Satosphère (SAT), Montreal · 2017 Edition and 21st Hybrid Edition (September 2020)',
+      fr: 'Montréal · Éditions 2017 et 2020',
+      en: 'Montreal · 2017 and 2020 Editions',
     },
     formatSpec: {
       fr: 'Création et mixage temps réel domemaster 360° devant public et en webdiffusion en direct',
@@ -649,18 +649,18 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       {
         src: '/assets/projects/mutek/mutek-2020-cmd-melesul3-bruno-destombes.jpg',
         alt: {
-          fr: 'MUTEK Montréal 2020 (Satosphère) — Artiste : CMD / VJ : Melesul3 · Photo : Bruno Destombes',
-          en: 'MUTEK Montreal 2020 (Satosphère) — Artist: CMD / VJ: Melesul3 · Photo: Bruno Destombes',
+          fr: 'MUTEK Montréal 2020 — Artiste : CMD / VJ : Melesul3 · Photo : Bruno Destombes',
+          en: 'MUTEK Montreal 2020 — Artist: CMD / VJ: Melesul3 · Photo: Bruno Destombes',
         },
       },
     ],
     summary: {
-      fr: 'Création et performance visuelle 360° en direct dans la Satosphère pour Harvey Sutherland (2017), CMD et Musique Nouvelle (2020).',
-      en: 'Live 360° fulldome visual performances in the Satosphère for Harvey Sutherland (2017), CMD, and Musique Nouvelle (2020).',
+      fr: 'Performances visuelles en direct pour Harvey Sutherland (2017), CMD et Musique Nouvelle (2020).',
+      en: 'Live visual performances for Harvey Sutherland (2017), CMD, and Musique Nouvelle (2020).',
     },
     detail: {
-      fr: "Performances visuelles sphériques sous le nom Melesul3 lors de deux éditions du festival MUTEK Montréal dans le dôme de la Satosphère : accompagnement live de Harvey Sutherland (2017), puis création et mixage 360° pour les séries Expérience et Nocturne de la 21e édition (septembre 2020, édition hybride avec public en salle et webdiffusion internationale) aux côtés de CMD et du duo Musique Nouvelle.",
-      en: 'Fulldome live visual performances as Melesul3 across two editions of MUTEK Montreal in the Satosphère dome: live set with Harvey Sutherland (2017), followed by 360° visual creation and live mixing for the Experience and Nocturne series of the 21st edition (September 2020, hybrid in-person and internationally livestreamed showcase) accompanying CMD and Musique Nouvelle.',
+      fr: "Création et mixage temps réel sous le nom Melesul3 pour deux éditions du festival : accompagnement live de Harvey Sutherland (2017), puis séries Expérience et Nocturne de la 21e édition hybride (public en salle et webdiffusion internationale, septembre 2020) aux côtés de CMD et du duo Musique Nouvelle.",
+      en: 'Real-time visual creation and live mixing as Melesul3 across two festival editions: live set with Harvey Sutherland (2017), followed by the Experience and Nocturne series of the 21st hybrid edition (in-person and international livestream, September 2020) accompanying CMD and Musique Nouvelle.',
     },
     tools: ['Resolume Arena', 'Domemaster 360', 'After Effects', 'HAP / DXV'],
     credits: {
@@ -682,8 +682,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Cantrex PrimeTime Conference — 8 LED Totems',
     },
     venueOrContext: {
-      fr: 'Conférence Cantrex PrimeTime · Scène corporative à 8 totems LED verticaux de hauteurs variées',
-      en: 'Cantrex PrimeTime Conference · Corporate stage with 8 vertical LED totems of varying heights',
+      fr: 'Scène corporative · Totems verticaux de hauteurs variées',
+      en: 'Corporate stage · Vertical totems of varying heights',
     },
     formatSpec: {
       fr: 'Pixel map multi-totems LED · Boucles, bumpers, transitions Resolume, versions ralenties & stills de secours',
@@ -698,13 +698,18 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'For Colegram, I adapted loops and Resolume transitions to the pixel map for eight LED totems. I also delivered slower versions and backup stills.',
     },
     detail: {
-      fr: 'Scène corporative composée de huit totems LED de hauteurs variées. Pour Colegram, j’ai conçu et adapté les boucles d’ambiance, bumpers, transitions Resolume, versions ralenties et images fixes de secours au plan de pixels révisé des totems.',
-      en: 'Corporate stage setup featuring eight vertical LED totems of varying heights. For Colegram, I designed and adapted ambient loops, bumpers, Resolume transitions, slower alternates, and still-image backups to match the revised LED pixel map.',
+      fr: 'Pour Colegram, conception et adaptation des boucles d’ambiance, bumpers, transitions Resolume, versions ralenties et images fixes de secours au plan de pixels révisé des huit totems.',
+      en: 'For Colegram, designed and adapted ambient loops, bumpers, Resolume transitions, slowed alternates, and still-image backups to match the revised pixel map across all eight totems.',
     },
     tools: ['After Effects', 'Resolume Arena', 'Illustrator', 'Photoshop', 'Pixel Mapping LED'],
     credits: {
       fr: 'Mandat et direction client pilotés par Olivier Guillemette (Colegram).',
       en: 'Mandate and client direction led by Olivier Guillemette (Colegram).',
+    },
+    externalUrl: 'https://www.colegram.com/',
+    externalLabel: {
+      fr: 'Colegram ↗',
+      en: 'Colegram ↗',
     },
     schematic: 'led-totems-8',
   },
@@ -721,8 +726,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Jean Coutu Gala Night — REBEL Toronto',
     },
     venueOrContext: {
-      fr: 'REBEL Entertainment Complex, Toronto · Système LED multi-écrans grand format',
-      en: 'REBEL Entertainment Complex, Toronto · Large-scale multi-screen LED architecture',
+      fr: 'Système LED multi-écrans grand format',
+      en: 'Large-scale multi-screen LED architecture',
     },
     formatSpec: {
       fr: 'Gabarit multi-écrans de la salle · Boucles d’ambiance + segment musical continu de 15 min',
@@ -787,14 +792,25 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'I produced the animations for REBEL’s screens and a 15-minute video sequence for the musical performance. Art direction and review by Nicolas-Julien Bougie.',
     },
     detail: {
-      fr: "Déploiement visuel sur le système multi-écrans géant du REBEL à Toronto. J'ai produit les animations d'ambiance ainsi qu'un segment visuel continu de 15 minutes accompagnant la performance musicale, adaptés au gabarit technique de la salle.",
-      en: "Visual package built for REBEL Toronto's multi-screen setup. I produced the ambient animations and a 15-minute musical performance segment tailored to the venue's screen template.",
+      fr: "Production des animations d'ambiance et d'un segment visuel continu de 15 minutes accompagnant la performance musicale, adaptés au gabarit technique de la salle.",
+      en: "Produced the ambient animations and a continuous 15-minute visual sequence for the live musical performance, tailored to the venue's screen template.",
     },
     tools: ['After Effects', 'Photoshop', 'Illustrator', 'Multi-Screen Canvas'],
     credits: {
       fr: 'Agence Niché · Direction artistique, contrôle qualité et relation client : Nicolas-Julien Bougie.',
       en: 'Agence Niché · Art direction, QA, and client lead: Nicolas-Julien Bougie.',
     },
+    externalUrl: 'https://agenceniche.com/',
+    externalLabel: {
+      fr: 'Agence Niché ↗',
+      en: 'Agence Niché ↗',
+    },
+    extraLinks: [
+      {
+        label: { fr: 'Nicolas-Julien Bougie ↗', en: 'Nicolas-Julien Bougie ↗' },
+        url: 'https://www.linkedin.com/in/nicolas-julien-bougie/',
+      },
+    ],
     schematic: 'rebel-multiscreen',
   },
   {
@@ -806,12 +822,12 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: ['Lighting', 'Audio sync'],
     },
     title: {
-      fr: 'Les Galets — Natashquan',
-      en: 'Les Galets — Natashquan',
+      fr: 'Les Galets en sons et en lumières',
+      en: 'Les Galets in Sound and Light',
     },
     venueOrContext: {
       fr: 'Site patrimonial des Galets, Natashquan (Côte-Nord) · Spectacle extérieur estival',
-      en: 'Les Galets Heritage Site, Natashquan · Outdoor summer multimedia show',
+      en: 'Les Galets Heritage Site, Natashquan (Côte-Nord) · Outdoor summer show',
     },
     formatSpec: {
       fr: 'Programmation et animation lumineuse calée à la trame sonore sur bâtiments patrimoniaux',
@@ -840,14 +856,25 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Soundtrack-synced lighting animation programmed on heritage buildings.',
     },
     detail: {
-      fr: "Spectacle estival en plein air à Natashquan. J'ai assuré la programmation et l'animation lumineuse calée sur la trame sonore pour mettre en valeur les bâtiments patrimoniaux du site.",
-      en: "Outdoor summer show in Natashquan. I handled lighting programming and animation synchronized to the soundtrack across the site's heritage buildings.",
+      fr: "Programmation et animation lumineuse calée sur la trame sonore (30 minutes en boucle) pour mettre en valeur les anciens hangars de pêcheurs patrimoniaux.",
+      en: 'Soundtrack-synced lighting programming and animation (30-minute loop) illuminating the historic fishermen’s sheds.',
     },
     tools: ['Programmation lumière', 'Synchronisation audio', 'Reaper'],
     credits: {
       fr: 'Direction et production : Olivier Guillemette (Colegram).',
       en: 'Direction and production: Olivier Guillemette (Colegram).',
     },
+    externalUrl: 'https://lenord-cotier.com/2026/07/20/les-galets-de-natashquan-en-sons-et-en-lumieres/',
+    externalLabel: {
+      fr: 'Article Le Nord-Côtier ↗',
+      en: 'Le Nord-Côtier article ↗',
+    },
+    extraLinks: [
+      {
+        label: { fr: 'Colegram ↗', en: 'Colegram ↗' },
+        url: 'https://www.colegram.com/',
+      },
+    ],
     schematic: 'heritage-lighting',
   },
   {
@@ -898,8 +925,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Non-narrative short film selected for Dérapage 25 (visual direction and full original soundtrack composition).',
     },
     detail: {
-      fr: 'Œuvre audiovisuelle non narrative présentée en sélection officielle lors de la 25e édition de Dérapage (dans le cadre des Sommets du cinéma d’animation à Montréal). Réalisation visuelle complète, animation et composition originale de la trame sonore conçues en dialogue direct entre matière sonore et image.',
-      en: 'Non-narrative audiovisual work selected for the 25th edition of Dérapage (presented during Montreal’s Sommets du cinéma d’animation). Full visual direction, animation, and original soundtrack composed in tight dialogue between sound and moving image.',
+      fr: 'Œuvre audiovisuelle non narrative de 2 min 16 s en sélection officielle : réalisation visuelle, animation et composition de la trame sonore conçues en dialogue direct entre son et image (en plus d’Éléphant Blanc, Prix du meilleur son en 2013).',
+      en: 'Non-narrative audiovisual piece (2m16s) in official selection: visual direction, animation, and original soundtrack composed in tight dialogue between sound and image (alongside Éléphant Blanc, Best Sound Award winner in 2013).',
     },
     tools: ['After Effects', 'Ableton Live', 'Reaper', 'ShaderPusher'],
     externalUrl: 'https://derapage.ca/',
@@ -972,13 +999,18 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Live VJ performance (2025), followed by on-site projection setup and live FOH video management (2026).',
     },
     detail: {
-      fr: "Performance visuelle en direct lors de la première édition (2025), puis prise en charge de l'installation des projections sur place et gestion de la régie vidéo en direct pour l'édition 2026.",
-      en: 'Delivered live visuals during the inaugural 2025 edition, then handled on-site projection setup and live front-of-house video operations for the 2026 edition.',
+      fr: "Performance VJ en direct lors de la première édition (2025), puis installation des projecteurs, alignement et gestion complète de la régie vidéo en direct pour l'édition 2026.",
+      en: 'Live VJ performance during the inaugural 2025 edition, followed by on-site projector installation, alignment, and full live front-of-house video operations in 2026.',
     },
     tools: ['Resolume Arena', 'Mapping projection', 'Régie vidéo'],
     credits: {
       fr: 'Photos AMP Festival 2026 : Bernard Bastien.',
       en: 'AMP Festival 2026 photos: Bernard Bastien.',
+    },
+    externalUrl: 'https://amp-festival.com/',
+    externalLabel: {
+      fr: 'Site officiel AMP Festival ↗',
+      en: 'Official AMP Festival website ↗',
     },
     schematic: 'stage-festival',
   },
@@ -1010,8 +1042,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Live multi-container VJ sets (2018, 2026) and livestreamed MARATHON@SAT dome production (2021).',
     },
     detail: {
-      fr: 'Performances visuelles en direct sous le nom Melesul3 sur trois formats distincts d’Igloofest : scènes extérieures hivernales au Vieux-Port de Montréal et édition spéciale diffusée depuis la Satosphère, adaptées aux géométries multi-surfaces et au mapping Resolume Advanced Output.',
-      en: 'Live visual performances as Melesul3 across three distinct Igloofest formats: outdoor winter stages at the Old Port of Montreal and a livestreamed special inside the Satosphère, tailored to multi-surface stage geometry and Resolume Advanced Output mapping.',
+      fr: 'Performances VJ en direct (Melesul3) sur trois formats distincts : scènes extérieures hivernales multi-conteneurs au Vieux-Port de Montréal et édition spéciale webdiffusée depuis la Satosphère, adaptées au mapping Resolume Advanced Output.',
+      en: 'Live VJ performances (Melesul3) across three distinct formats: outdoor winter multi-container stages at the Old Port of Montreal and a livestreamed special inside the Satosphère, tailored to Resolume Advanced Output mapping.',
     },
     highlights: {
       fr: [
@@ -1171,8 +1203,8 @@ export const MOTION_PROJECTS: ProjectCaseStudy[] = [
       en: 'Live VJing in the 2018 edition (SAT programming) and solo simultaneous DJ + VJ performance for the 10th edition in 2026.',
     },
     detail: {
-      fr: 'Double participation au festival d’arts numériques Lumifest dans le Vieux-Longueuil : d’abord invité comme VJ en direct dans la programmation SAT en septembre 2018, puis de retour pour la 10e édition en 2026 avec une prestation audiovisuelle solo combinant mixage musical DJ (Pocaille) et pilotage simultané des projections (Melesul3) à l’espace ROMEO’SAT.',
-      en: 'Two appearances at the Lumifest digital arts festival in Old Longueuil: first invited as live VJ under the SAT programming in September 2018, then returning for the 10th anniversary edition in 2026 with a solo audiovisual set uniting live DJ mixing (Pocaille) and real-time projection control (Melesul3) at the ROMEO’SAT space.',
+      fr: 'Double participation au festival d’arts numériques : invité comme VJ en direct dans la programmation SAT en septembre 2018, puis de retour pour la 10e édition en 2026 avec une prestation solo combinant DJ set (Pocaille) et pilotage simultané des projections (Melesul3) à l’espace ROMEO’SAT.',
+      en: 'Two appearances at the digital arts festival: invited as live VJ under the SAT programming in September 2018, then returning for the 10th anniversary edition in 2026 with a solo set uniting live DJing (Pocaille) and simultaneous projection control (Melesul3) at the ROMEO’SAT space.',
     },
     tools: ['Resolume Arena', 'DJing & Synchro BPM'],
     externalUrl: 'https://lumifest.ca/',
@@ -1632,8 +1664,8 @@ export const DESIGN_PROJECTS: ProjectCaseStudy[] = [
       en: 'Full 2026 physical and digital graphics package (custom PCB badge artwork, lanyards, tokens, t-shirt, signage) and AV co-lead.',
     },
     detail: {
-      fr: 'Infographiste résident et co-VP de l’équipe audiovisuelle de NorthSec. Pour l’édition 2026, conception graphique complète des éléments physiques et numériques : design visuel du badge sur circuit imprimé (volet graphique du PCB uniquement, hors électronique et logiciel), cordons (lanyards), jetons remis aux participants, t-shirt officiel, autocollants, signalétique sur site et visuels web, en plus des habillages animés diffusés en salle.',
-      en: 'Resident graphic designer and co-VP of the audiovisual crew for NorthSec. For the 2026 edition, designed the complete physical and digital visual package: custom PCB badge artwork (graphic layout only, excluding hardware and firmware engineering), lanyards, participant tokens, official t-shirt, stickers, on-site signage panels, and web assets, alongside live room motion overlays.',
+      fr: 'Infographiste résident et co-VP de l’équipe audiovisuelle. Conception complète des éléments physiques et numériques de l’édition 2026 : visuel du badge sur circuit imprimé (couches graphiques uniquement, hors électronique et logiciel), cordons (lanyards), jetons (challenge coins), t-shirt officiel, autocollants, signalétique sur site, visuels web et habillages animés diffusés en salle.',
+      en: 'Resident graphic designer and co-VP of the audiovisual crew. Designed the complete 2026 physical and digital visual package: custom PCB badge artwork (visual layers only, excluding hardware and firmware engineering), lanyards, challenge coins, official t-shirt, stickers, on-site signage, web assets, and live room motion overlays.',
     },
     tools: ['Illustrator', 'Photoshop', 'Prépresse & couches PCB', 'After Effects'],
     schematic: 'northsec-pcb',
@@ -1693,8 +1725,8 @@ export const DESIGN_PROJECTS: ProjectCaseStudy[] = [
       en: 'Art direction and album covers for Montreal label Toy Company and Plogue’s official chipsynth companion compilations (SFC, MD, PortaFM & Playroom Vol. 6).',
     },
     detail: {
-      fr: 'Direction artistique, système typographique et design graphique des pochettes réunissant les trois compilations officielles accompagnant les synthétiseurs virtuels chipsynth de Plogue Art et Technologie — chipsynth PortaFM SONGS (2018), chipsynth MD SONGS (2019) et chipsynth SFC SONGS (2020) — ainsi que la pochette de Toy Company & Playroom Vol. 6 (2018), le matériel promotionnel de l’étiquette, le matriçage audio (Playroom Vol. 4) et la coordination d’une vitrine de plus de 30 artistes à la SAT.',
-      en: 'Art direction, typographic system, and sleeve design spanning all three official companion compilations for Plogue Art et Technologie’s chipsynth virtual instruments — chipsynth PortaFM SONGS (2018), chipsynth MD SONGS (2019), and chipsynth SFC SONGS (2020) — alongside Toy Company & Playroom Vol. 6 (2018), label promotional graphics, audio mastering (Playroom Vol. 4), and organizing a 30+ artist showcase at the SAT.',
+      fr: 'Direction artistique et design graphique des pochettes des trois compilations officielles accompagnant les synthétiseurs virtuels de Plogue (PortaFM SONGS 2018, MD SONGS 2019, SFC SONGS 2020) et de Toy Company & Playroom Vol. 6 (2018), ainsi que du matériel promo, du matriçage audio (Playroom Vol. 4) et d’une vitrine de plus de 30 artistes à la SAT.',
+      en: 'Art direction and cover design across all three official companion compilations for Plogue’s virtual instruments (PortaFM SONGS 2018, MD SONGS 2019, SFC SONGS 2020) and Toy Company & Playroom Vol. 6 (2018), alongside label promo graphics, audio mastering (Playroom Vol. 4), and organizing a 30+ artist showcase at the SAT.',
     },
     tools: ['Illustrator', 'Photoshop', 'Direction artistique'],
     externalUrl: 'https://toycompany.bandcamp.com/album/chipsynth-sfc-songs',
@@ -1866,8 +1898,8 @@ export const DESIGN_PROJECTS: ProjectCaseStudy[] = [
       en: 'Official cover artwork designed for Game Genie Sokolov’s Beyond Io RMX remix EP.',
     },
     detail: {
-      fr: 'Direction artistique et design graphique de la pochette de l’EP de remixes Beyond Io RMX de l’artiste montréalaise Game Genie Sokolov (paru en mars 2019 avec des remixes signés Pocaille, Apoplexia et Deltanoyz) : traitement visuel tramé 16-bit, intégration du logo et mise en page typographique.',
-      en: 'Art direction and cover design for Montreal artist Game Genie Sokolov’s Beyond Io RMX remix EP (released March 2019 featuring remixes by Pocaille, Apoplexia, and Deltanoyz): 16-bit dithered visual treatment, logo integration, and typographic layout.',
+      fr: 'Traitement tramé 16-bit (dithering), intégration du logo et mise en page typographique pour cet EP de remixes (avec Pocaille, Apoplexia et Deltanoyz).',
+      en: '16-bit dithered image treatment, logo integration, and cover typography for this remix EP (featuring Pocaille, Apoplexia, and Deltanoyz).',
     },
     tools: ['Photoshop', 'Illustrator', 'Pixel art / Dithering'],
     externalUrl: 'https://ggsokolov.bandcamp.com/album/beyond-io-rmx',
@@ -1975,8 +2007,8 @@ export const DESIGN_PROJECTS: ProjectCaseStudy[] = [
       en: 'Visual identity, episode covers, and animated motion stories created for the weekly CISM 89.3 FM radio show.',
     },
     detail: {
-      fr: "Conception de l'identité visuelle, des gabarits graphiques promotionnels (identités saisonnières, pochettes d'épisodes, bannières YouTube/Apple Podcasts) et d'une série de stories verticales 9:16 et boucles animées réalisées dans After Effects pour l'émission Rave de Nuit diffusée chaque vendredi à minuit sur CISM 89,3 FM.",
-      en: 'Designed the visual identity, recurring promotional templates (seasonal identities, episode covers, YouTube/Apple Podcasts banners), and a suite of animated 9:16 stories and looping motion graphics built in After Effects for Rave de Nuit, airing Friday nights at midnight on CISM 89.3 FM.',
+      fr: "Conception de l'identité visuelle, des gabarits promotionnels (identités saisonnières, pochettes d'épisodes, bannières YouTube/Apple Podcasts) et d'une série de stories verticales 9:16 et boucles animées dans After Effects pour cette émission diffusée chaque vendredi à minuit.",
+      en: 'Designed the visual identity, recurring promotional templates (seasonal identities, episode covers, YouTube/Apple Podcasts banners), and a suite of animated 9:16 stories and looping motion graphics in After Effects for this Friday-midnight broadcast.',
     },
     tools: ['Photoshop', 'Illustrator', 'After Effects', 'Motion design 9:16'],
     externalUrl: 'https://cism893.ca/emissions/rave-de-nuit/',
@@ -2020,8 +2052,8 @@ export const DESIGN_PROJECTS: ProjectCaseStudy[] = [
       en: 'Graphic design and CD cover artwork created for Montreal rock band Chariot Of Shame’s self-titled album.',
     },
     detail: {
-      fr: 'Crédité au design graphique (Graphic Design) de l’édition CD originale de l’album éponyme de Chariot Of Shame (cos-001, 7 titres, enregistré au Beat Box Studio à Montréal, mixé au Studio Frisson et matricé chez Grey Market Mastering, 2006).',
-      en: 'Credited for Graphic Design on the physical CD release of Chariot Of Shame’s self-titled 7-track album (cos-001, recorded at Beat Box Studio in Montreal, mixed at Studio Frisson, and mastered at Grey Market Mastering, 2006).',
+      fr: 'Design graphique de l’édition CD originale (7 titres, enregistré au Beat Box Studio, mixé au Studio Frisson et matricé chez Grey Market Mastering).',
+      en: 'Graphic design for the physical 7-track CD release (recorded at Beat Box Studio, mixed at Studio Frisson, and mastered at Grey Market Mastering).',
     },
     tools: ['Photoshop', 'Illustrator', 'Prépresse CD'],
     credits: {
@@ -2188,8 +2220,8 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
       en: 'Weekly radio show dedicated to Euro Trance, Speed Garage, Hard Bounce, Jungle, and emerging rave aesthetics.',
     },
     detail: {
-      fr: 'Chaque vendredi à minuit sur les ondes de CISM 89,3 FM à Montréal, DJ Pocaille propose trois heures de découvertes électroniques à haute énergie. L’émission prolonge son parcours d’animateur radio amorcé avec Infinibit sur CISM 89,3 FM et s’accompagne de sélections spéciales de festivals ainsi que de diffusions vidéo sur Datagram Radio.',
-      en: 'Every Friday at midnight on Montreal’s CISM 89.3 FM, DJ Pocaille delivers three hours of high-energy electronic discoveries. The show continues his radio journey started with Infinibit on CISM 89.3 FM and includes special festival curations alongside video mix broadcasts on Datagram Radio.',
+      fr: 'Trois heures hebdomadaires de découvertes électroniques à haute énergie — Euro Trance, Speed Garage, Hard Bounce, Jungle et sorties club. Prolonge mon parcours d’animateur amorcé avec Infinibit, avec des sélections spéciales de festivals et des diffusions vidéo sur Datagram Radio.',
+      en: 'Three weekly hours of high-energy electronic discoveries — Euro Trance, Speed Garage, Hard Bounce, Jungle, and fresh club releases. Continues my radio run started with Infinibit, alongside special festival curations and video mixes on Datagram Radio.',
     },
     highlightsTitle: {
       fr: 'Diffusion, formats & émissions spéciales',
@@ -2557,8 +2589,8 @@ export const MUSIC_PROJECTS: ProjectCaseStudy[] = [
       en: 'Officially licensed soundtrack pieces (Le Lac des Sauces and Cosmic Love) for Université de Montréal’s Rétro-ludicité virtual exhibition.',
     },
     detail: {
-      fr: 'Licence officielle de deux pièces originales composées par Pocaille (Le Lac des Sauces et Cosmic Love) afin d’accompagner l’expérience sonore de l’exposition virtuelle Rétro-ludicité, produite par le Laboratoire CinéMédias et le groupe de recherche LUDOV (Chaire de recherche du Canada en études cinématographiques et médiatiques, Université de Montréal).',
-      en: 'Officially licensed two original Pocaille compositions (Le Lac des Sauces and Cosmic Love) for the soundtrack of the virtual exhibition Rétro-ludicité, produced by Laboratoire CinéMédias and the LUDOV research group (Canada Research Chair in Film and Media Studies, Université de Montréal).',
+      fr: 'Licence officielle de deux pièces originales de Pocaille (Le Lac des Sauces et Cosmic Love) pour la trame sonore de cette exposition produite par la Chaire de recherche du Canada en études cinématographiques et médiatiques.',
+      en: 'Officially licensed two original Pocaille tracks (Le Lac des Sauces and Cosmic Love) for the soundtrack of this exhibition produced by the Canada Research Chair in Film and Media Studies.',
     },
     tools: ['Composition originale', 'Synthèse chiptune & rétro', 'Ableton Live'],
     credits: {
