@@ -219,6 +219,22 @@ export function ProfilView({ lang, onNavigateHub, buildHref }: ProfilViewProps) 
             >
               XN Québec ↗
             </a>
+            <a
+              href={CONTACT_INFO.acreaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-social-link"
+            >
+              {lang === 'fr' ? 'Membre ACRÉA ↗' : 'ACRÉA Member ↗'}
+            </a>
+            <a
+              href={CONTACT_INFO.satMemberUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-social-link"
+            >
+              {lang === 'fr' ? 'Membre SAT ↗' : 'SAT Member ↗'}
+            </a>
           </nav>
         </section>
       </div>

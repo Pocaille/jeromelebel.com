@@ -7,6 +7,9 @@ export const CONTACT_INFO = {
   linkedinUrl: 'https://www.linkedin.com/in/jerome-lebel',
   linkedinDisplay: 'jerome-lebel',
   xnQuebecUrl: 'https://www.xnquebec.co/membres/jerome-lebel/',
+  acreaUrl: 'https://www.acrea.ca/',
+  satMemberUrl:
+    'https://docs.google.com/presentation/d/1TUIaF9SX0cjHBQHknji16wt3c8rCOmzMZw6SQJhTDpI/present?slide=id.h1809159e2622e0ab_0_3384',
   instagramMelesul3Url: 'https://www.instagram.com/melesul3',
   instagramMelesul3Display: '@melesul3',
   instagramPocailleUrl: 'https://www.instagram.com/pocaille',

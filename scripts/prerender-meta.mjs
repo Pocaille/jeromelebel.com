@@ -430,6 +430,8 @@ function buildLlmsTxt({
 - **Téléphone / Phone:** ${CONTACT_INFO.phoneDisplay}
 - **LinkedIn:** ${CONTACT_INFO.linkedinUrl}
 - **Xn Québec:** ${CONTACT_INFO.xnQuebecUrl}
+- **Membre ACRÉA:** ${CONTACT_INFO.acreaUrl}
+- **Membre SAT (Société des arts technologiques):** ${CONTACT_INFO.satMemberUrl}
 - **Instagram (VJ / Visuels):** ${CONTACT_INFO.instagramMelesul3Url}
 - **Instagram (Musique / DJ):** ${CONTACT_INFO.instagramPocailleUrl}
 - **Bandcamp (Pocaille):** https://pocaille.bandcamp.com/music
@@ -560,6 +562,8 @@ function buildLlmsFullTxt({
 - Website: ${SITE_ORIGIN}/
 - LinkedIn: ${CONTACT_INFO.linkedinUrl}
 - Xn Québec: ${CONTACT_INFO.xnQuebecUrl}
+- ACRÉA Member: ${CONTACT_INFO.acreaUrl}
+- SAT Member (Société des arts technologiques): ${CONTACT_INFO.satMemberUrl}
 - Instagram (VJ / Visuals): ${CONTACT_INFO.instagramMelesul3Url}
 - Instagram (Music / DJ): ${CONTACT_INFO.instagramPocailleUrl}
 - Facebook: ${CONTACT_INFO.facebookUrl}
