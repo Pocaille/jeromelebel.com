@@ -199,6 +199,8 @@ export class JeromeChoreographer {
   private airPodsStartSeated = false;
   private chairDeployed = false;
   private chairPos = new THREE.Vector3();
+  private fetchChairStartX = 0;
+  private fetchChairSide: -1 | 1 = -1;
 
   // World-space kinematics (m)
   readonly rootSpring = new SpringVec3(0, 0, 0);
@@ -314,7 +316,11 @@ export class JeromeChoreographer {
     if (this.mode === 'HOME_CORNER_PEEK') return 'profile';
     const stage = this.behavior.tap(now, playing);
     if (this.minimal) return stage === 4 && !playing ? 'music' : 'reaction';
+    this.manualMove = null;
+    this.manualTime = 0;
     this.chairDeployed = false;
+    this.props.chair.setState(false, 0, this.rootPos, 0);
+    this.props.ladder.setPlacement(false, this.rootPos, this.rootPos, 0);
     this.props.chair.root.visible = this.props.ladder.root.visible = false;
     this.mode = playing ? 'DANCE' : 'STAND_WAIT';
     this.timeInState = 0;
@@ -638,9 +644,12 @@ export class JeromeChoreographer {
       }
       if (this.prevMusicPlaying !== musicPlaying) {
         this.prevMusicPlaying = musicPlaying;
+        this.manualMove = null;
+        this.manualTime = 0;
         this.behavior.resetClicks();
         this.homeVideoDancing = false;
         this.profilIdleTotalSec = 0;
+        this.props.ladder.setPlacement(false, this.rootPos, this.rootPos, 0);
         this.props.ladder.root.visible = false;
         if (musicPlaying) {
           this.invited = false;
@@ -661,7 +670,13 @@ export class JeromeChoreographer {
             this.mode = 'REMOVE_AIRPODS';
             this.rootPos.z = 0;
           } else {
-            this.mode = this.route === 'profil' ? 'STAND_WAIT' : 'WAIT_ENTRANCE';
+            this.mode =
+              this.route === 'profil' &&
+              this.mode !== 'WAIT_ENTRANCE' &&
+              this.mode !== 'FOLLOW_WAIT' &&
+              this.rootPos.z >= -0.05
+                ? 'STAND_WAIT'
+                : 'WAIT_ENTRANCE';
             this.timeInState = 0;
           }
         }
@@ -875,6 +890,9 @@ export class JeromeChoreographer {
       if (!musicPlaying && !modalOpen && this.profilIdleTotalSec >= 40.0 && !this.autoMusiqueTriggered) {
         this.beginAutoGotoMusique(proj);
       } else if (this.route === 'profil' && !musicPlaying && this.timeInState >= 12.0) {
+        this.fetchChairStartX = this.rootPos.x;
+        this.fetchChairSide =
+          home && home.minX > home.leftCornerX + 0.6 ? 1 : -1;
         this.mode = 'FETCH_CHAIR';
         this.timeInState = 0;
       }
@@ -883,17 +901,19 @@ export class JeromeChoreographer {
       const shell = getConsoleShellWorldRect(proj);
       const homeX = home ? home.centerX : this.rootPos.x;
       const floorY = home ? home.surfaceY : this.rootPos.y;
-      const edgeX = shell.left + 0.06;
+      const side = this.fetchChairSide;
+      const edgeX = side < 0 ? shell.left + 0.06 : shell.right - 0.06;
       const t = this.timeInState;
 
       if (t < 1.75) {
-        // Phase 1: Walk cleanly to left frame edge facing left (-1.16 rad)
+        // Phase 1: Walk cleanly to outer frame edge facing outward
         const pNorm = clamp01(t / 1.75);
         const u = smoothstep(pNorm);
         this.props.chair.setState(false, 0, this.rootPos, 0);
-        pose.rootPos.set(lerp(homeX, edgeX, u), floorY, 0);
+        pose.rootPos.set(lerp(this.fetchChairStartX, edgeX, u), floorY, 0);
         this.rootPos.copy(pose.rootPos);
-        pose.facingYaw = this.yawSpring.step(-1.16, dt, 6.5, 0.84);
+        this.rootSpring.reset(this.rootPos);
+        pose.facingYaw = this.yawSpring.step(side * 1.16, dt, 6.5, 0.84);
         this.advanceWalkAndComposeGait(pose, dt, Math.sin(pNorm * Math.PI));
         isWalkingFrame = true;
       } else if (t < 2.45) {
@@ -904,8 +924,9 @@ export class JeromeChoreographer {
 
         pose.rootPos.set(edgeX, floorY, 0);
         this.rootPos.copy(pose.rootPos);
-        pose.facingYaw = this.yawSpring.step(-1.15, dt, 6, 0.85);
-        this.composeStandingBase(pose, nowSec, -0.02, dt, -1.15);
+        this.rootSpring.reset(this.rootPos);
+        pose.facingYaw = this.yawSpring.step(side * 1.15, dt, 6, 0.85);
+        this.composeStandingBase(pose, nowSec, -0.02, dt, side * 1.15);
 
         localToWorld(pose.rootPos, pose.facingYaw, 0.22, 0.86, 0.26, _tmpHandL);
         localToWorld(pose.rootPos, pose.facingYaw, -0.20, 0.84, 0.25, _tmpHandR);
@@ -913,22 +934,28 @@ export class JeromeChoreographer {
         pose.rightHandPos.copy(_tmpHandR);
 
         _tmpChairPos.set(
-          lerp(shell.left - 0.18, edgeX - 0.14, u),
+          side < 0
+            ? lerp(shell.left - 0.18, edgeX - 0.14, u)
+            : lerp(shell.right + 0.18, edgeX + 0.14, u),
           floorY + lerp(0.24, 0.20, u),
           lerp(-0.18, 0.02, u)
         );
         this.props.chair.setState(true, 0, _tmpChairPos, pose.facingYaw, 0.18);
       } else if (t < 4.2) {
-        // Phase 3: Carry folded chair cleanly beside left hip back to middle facing right (+1.16 rad)
+        // Phase 3: Carry folded chair cleanly beside left hip back to middle
         const pNorm = clamp01((t - 2.45) / 1.75);
         const u = smoothstep(pNorm);
         this.occluder.update(false, proj);
 
         pose.rootPos.set(lerp(edgeX, homeX, u), floorY, 0);
         this.rootPos.copy(pose.rootPos);
+        this.rootSpring.reset(this.rootPos);
         const turnAround = smoothstep(clamp01(pNorm / 0.28));
         const turnFront = smoothstep(clamp01((pNorm - 0.76) / 0.24));
-        const desiredYaw = pNorm < 0.28 ? lerp(-1.15, 1.16, turnAround) : lerp(1.16, 0.08, turnFront);
+        const desiredYaw =
+          pNorm < 0.28
+            ? lerp(side * 1.15, -side * 1.16, turnAround)
+            : lerp(-side * 1.16, 0.08, turnFront);
         pose.facingYaw = this.yawSpring.step(desiredYaw, dt, 5.2, 0.88);
         this.advanceWalkAndComposeGait(pose, dt, Math.sin(pNorm * Math.PI));
         isWalkingFrame = true;
@@ -944,6 +971,7 @@ export class JeromeChoreographer {
         const u = clamp01((t - 4.2) / 1.1);
         pose.rootPos.set(homeX, floorY, 0);
         this.rootPos.copy(pose.rootPos);
+        this.rootSpring.reset(this.rootPos);
         pose.facingYaw = this.yawSpring.step(0.08, dt, 6, 0.85);
 
         if (u < 0.5) {
@@ -1106,6 +1134,7 @@ export class JeromeChoreographer {
         this.airPodsOutOfCoat = false;
         this.props.airpods.hide();
         if (this.route === 'profil') {
+          this.rootSpring.reset(this.rootPos);
           this.mode = 'STAND_WAIT';
           this.timeInState = 0;
         } else {
@@ -1156,6 +1185,7 @@ export class JeromeChoreographer {
       occluderActive = wrap.occluderActive;
       this.occluder.update(occluderActive, proj, -0.06);
       this.rootPos.copy(pose.rootPos);
+      this.rootSpring.reset(this.rootPos);
       pose.facingYaw = this.yawSpring.step(wrap.targetYaw, dt, 7, 0.84);
       this.advanceWalkAndComposeGait(pose, dt, wrap.strideAmp);
       isWalkingFrame = true;
@@ -1211,6 +1241,7 @@ export class JeromeChoreographer {
             0
           );
           this.rootPos.copy(pose.rootPos);
+          this.rootSpring.reset(this.rootPos);
           pose.facingYaw = this.yawSpring.step(this.cornerExitSide * 1.16, dt, 7, 0.84);
           this.advanceWalkAndComposeGait(pose, dt, 0.92);
           isWalkingFrame = true;
@@ -1225,6 +1256,7 @@ export class JeromeChoreographer {
             lerp(0, -0.26, arcZ)
           );
           this.rootPos.copy(pose.rootPos);
+          this.rootSpring.reset(this.rootPos);
           pose.facingYaw = this.yawSpring.step(
             this.cornerExitSide * lerp(1.16, 2.15, arcZ),
             dt,
@@ -1242,6 +1274,7 @@ export class JeromeChoreographer {
           this.occluder.update(true, proj, -0.06);
           pose.rootPos.set(lerp(xClear, xHidden, su), this.cornerPivotPos.y, -0.26);
           this.rootPos.copy(pose.rootPos);
+          this.rootSpring.reset(this.rootPos);
           pose.facingYaw = this.yawSpring.step(this.cornerExitSide * 2.15, dt, 7.5, 0.84);
           this.advanceWalkAndComposeGait(pose, dt, 0.62 * (1 - su));
           isWalkingFrame = true;
@@ -1440,6 +1473,7 @@ export class JeromeChoreographer {
               lerp(0, ladderBase.z + 0.16, u)
             );
             this.rootPos.copy(pose.rootPos);
+            this.rootSpring.reset(this.rootPos);
             const walkDir = Math.sign(ladderBase.x - this.traverseStartPos.x) || 1;
             const targetYaw =
               u < 0.75
@@ -1477,6 +1511,7 @@ export class JeromeChoreographer {
 
             pose.rootPos.set(_tmpRungL.x, _tmpRungL.y - 0.04, _tmpRungL.z + 0.14);
             this.rootPos.copy(pose.rootPos);
+            this.rootSpring.reset(this.rootPos);
             pose.facingYaw = this.yawSpring.step(Math.PI - 0.14, dt, 7, 0.85);
             pose.pelvisDip = -0.04;
             pose.torsoPitch = 0.08;
@@ -1497,6 +1532,7 @@ export class JeromeChoreographer {
             this.props.ladder.getRungWorldPos(stance, 0, _tmpRungR);
             pose.rootPos.set(_tmpRungR.x, _tmpRungR.y - 0.04, _tmpRungR.z + 0.14);
             this.rootPos.copy(pose.rootPos);
+            this.rootSpring.reset(this.rootPos);
             pose.facingYaw = this.yawSpring.step(Math.PI - 0.18, dt, 7, 0.85);
 
             this.props.ladder.getRungWorldPos(stance, -0.10, pose.leftFootPos);
@@ -1915,7 +1951,7 @@ export class JeromeChoreographer {
     const idx = Math.floor(t / 4);
     if (idx !== this.idleIndex) {
       this.idleIndex = idx;
-      this.idleMove = pickVaried<Move>(['idle', 'relax', 'look', 'scan'], this.idleMove);
+      this.idleMove = pickVaried<Move>(['idle', 'relax', 'look'], this.idleMove);
       const choices: Accessory[] = ['phone', 'cup'];
       this.idleProp = this.behavior.unlocked && Math.random() < .22 ? pickVaried(choices, this.idleProp) : null;
     }

@@ -57,7 +57,6 @@ export const BUDDY_REMOTE_MOVES: readonly BuddyRemoteMove[] = [
   { id: 'idle', label: { fr: 'Idle', en: 'Idle' }, group: 'idles', kind: 'clip', clip: 'idle' },
   { id: 'relax', label: { fr: 'Relax', en: 'Relax' }, group: 'idles', kind: 'clip', clip: 'relax' },
   { id: 'look', label: { fr: 'Regarder', en: 'Look' }, group: 'idles', kind: 'clip', clip: 'look' },
-  { id: 'scan', label: { fr: 'Observer', en: 'Scan' }, group: 'idles', kind: 'clip', clip: 'scan' },
   { id: 'wave', label: { fr: 'Coucou', en: 'Wave' }, group: 'idles', kind: 'clip', clip: 'wave' },
   { id: 'chair', label: { fr: 'Chaise', en: 'Chair' }, group: 'idles', kind: 'chair' },
 

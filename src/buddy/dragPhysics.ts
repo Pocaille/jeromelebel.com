@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { clamp, Pendulum2D } from './mathSprings';
-import { getConsoleShellWorldRect, scanSectionPlatforms, pxToWorldX, pxToWorldY, type ViewportProjection, type DomPlatform } from './domPlatforms';
+import { getConsoleShellWorldRect, getProfilHomePlatform, scanSectionPlatforms, pxToWorldX, pxToWorldY, type ViewportProjection, type DomPlatform } from './domPlatforms';
 import type { PoseTargets } from './rigSolver';
 
 export class DragPhysics {
@@ -60,6 +60,8 @@ export class DragPhysics {
     }
     if (this.state !== 'falling') return;
     const platforms = scanSectionPlatforms(p);
+    const home = getProfilHomePlatform(p);
+    if (home) platforms.push(home);
     const ledge = platforms.find(a => a.kind === 'card-corner' && Math.abs(a.surfaceY - pos.y - 1.53) < .17 &&
       Math.abs(a.centerX - pos.x) < .45 && v.y < 0);
     if (!this.caught && ledge) {
