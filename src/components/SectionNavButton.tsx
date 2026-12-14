@@ -405,11 +405,11 @@ export function BrandNavButton({
         elRef.current = node;
       }}
       href={href}
-      className={`nav-tab-btn nav-fx-btn brand-nav-btn ${
+      className={`nav-tab-btn nav-fx-btn brand-nav-btn nav-bookend-btn ${
         isCurrent ? 'is-active' : ''
       } ${bursting ? 'is-bursting' : ''}`}
       aria-current={isCurrent ? 'page' : undefined}
-      aria-label={`${brandName} — ${hoverLabel}`}
+      aria-label={`${brandName} - ${hoverLabel}`}
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse' && canMorphDesktop()) {
           const dir = detectEntryDirection(e, elRef.current);
@@ -472,16 +472,17 @@ export function BrandNavButton({
 
 interface LangNavButtonProps {
   lang: Lang;
+  href: string;
   ariaLabel: string;
-  onToggle: () => void;
 }
 
-export function LangNavButton({ lang, ariaLabel, onToggle }: LangNavButtonProps) {
+export function LangNavButton({ lang, href, ariaLabel }: LangNavButtonProps) {
   usePointerDirectionTracker();
   const [bursting, setBursting] = useState(false);
-  const btnRef = useRef<HTMLButtonElement | null>(null);
+  const btnRef = useRef<HTMLAnchorElement | null>(null);
   const timerRef = useRef<number | null>(null);
   const sweepDirRef = useRef<SweepDirection>('ltr');
+  const nextLang: Lang = lang === 'fr' ? 'en' : 'fr';
 
   const fireBurst = (direction?: SweepDirection) => {
     const activeDirection = direction ?? sweepDirRef.current;
@@ -514,16 +515,13 @@ export function LangNavButton({ lang, ariaLabel, onToggle }: LangNavButtonProps)
   }, []);
 
   return (
-    <button
+    <a
       ref={btnRef}
-      type="button"
+      href={href}
+      hrefLang={nextLang}
       className={`nav-tab-btn nav-fx-btn lang-nav-btn ${
         bursting ? 'is-bursting' : ''
       }`}
-      onClick={() => {
-        fireBurst();
-        onToggle();
-      }}
       onPointerEnter={(e) => {
         if (e.pointerType === 'mouse') {
           const dir = detectEntryDirection(e, btnRef.current);
@@ -550,14 +548,15 @@ export function LangNavButton({ lang, ariaLabel, onToggle }: LangNavButtonProps)
         className="locked-text-stack align-center nav-fx-label-stack"
         aria-hidden="true"
       >
-        <span className="locked-text-sizer">FR / EN</span>
-        <span className="locked-text-live nav-fx-live lang-pair-live">
-          <span className={lang === 'fr' ? 'lang-active' : 'lang-dim'}>FR</span>
-          <span className="lang-sep">{' / '}</span>
-          <span className={lang === 'en' ? 'lang-active' : 'lang-dim'}>EN</span>
+        <span className="locked-text-sizer">ENG</span>
+        <span className="locked-text-sizer">FR</span>
+        <span className="locked-text-live nav-fx-live">
+          {lang === 'fr' ? 'ENG' : 'FR'}
         </span>
-        <span className="nav-fx-glitch-slice">FR / EN</span>
+        <span className="nav-fx-glitch-slice">
+          {lang === 'fr' ? 'ENG' : 'FR'}
+        </span>
       </span>
-    </button>
+    </a>
   );
 }

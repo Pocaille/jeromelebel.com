@@ -62,7 +62,7 @@ export function StageSchematic({
             );
           })}
           <text x="240" y="74" textAnchor="middle" className="schem-txt-acc">
-            {isFr ? 'OPJV — Concert multimédia' : 'OPJV — Multimedia Concert'}
+            {isFr ? 'OPJV - Concert multimédia' : 'OPJV - Multimedia Concert'}
           </text>
           <text x="240" y="92" textAnchor="middle" className="schem-txt">
             {isFr
@@ -339,7 +339,7 @@ export function StageSchematic({
             );
           })}
           <text x="36" y="34" className="schem-txt-acc">
-            Les Galets — Natashquan
+            Les Galets - Natashquan
           </text>
           <text x="36" y="50" className="schem-txt">
             {isFr

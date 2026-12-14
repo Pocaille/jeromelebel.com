@@ -1,7 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SITE_CONTENT, type Lang, type StandaloneRouteId } from '../data/content';
 import { CONTACT_INFO } from '../data/links';
 import { LockedText } from '../components/LockedText';
+import {
+  BUDDY_REMOTE_GROUPS,
+  BUDDY_REMOTE_MOVES,
+  dispatchBuddyRemoteMove,
+} from '../buddy/remoteMoves';
 
 interface ProfilViewProps {
   lang: Lang;
@@ -10,76 +15,49 @@ interface ProfilViewProps {
   buddyEnabled?: boolean;
 }
 
-type CopyState = 'idle' | 'copied' | 'manual';
-
 export function ProfilView({
   lang,
   onNavigateHub,
   buildHref,
   buddyEnabled = false,
 }: ProfilViewProps) {
-  const [copyState, setCopyState] = useState<CopyState>('idle');
-  const emailLinkRef = useRef<HTMLAnchorElement | null>(null);
-  const timerRef = useRef<number | null>(null);
   const p = SITE_CONTENT.profil;
+  const [remoteOpen, setRemoteOpen] = useState(false);
+  const [activeMoveId, setActiveMoveId] = useState<string | null>(null);
 
-  const selectEmailAddress = () => {
-    const el = emailLinkRef.current;
-    if (!el || typeof window === 'undefined') return;
-    const sel = window.getSelection();
-    if (!sel) return;
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    sel.removeAllRanges();
-    sel.addRange(range);
+  useEffect(() => {
+    if (!remoteOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setRemoteOpen(false);
+        setActiveMoveId(null);
+        dispatchBuddyRemoteMove(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [remoteOpen]);
+
+  useEffect(() => {
+    return () => {
+      dispatchBuddyRemoteMove(null);
+    };
+  }, []);
+
+  const handleToggleRemote = () => {
+    setRemoteOpen((prev) => {
+      const next = !prev;
+      if (!next) {
+        setActiveMoveId(null);
+        dispatchBuddyRemoteMove(null);
+      }
+      return next;
+    });
   };
 
-  const resetCopyLater = (ms: number) => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-    }
-    timerRef.current = window.setTimeout(() => {
-      setCopyState('idle');
-      timerRef.current = null;
-    }, ms);
-  };
-
-  const handleCopyEmail = async () => {
-    let ok = false;
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(CONTACT_INFO.email);
-        ok = true;
-      } catch {
-        ok = false;
-      }
-    }
-
-    if (!ok) {
-      try {
-        const input = document.createElement('input');
-        input.value = CONTACT_INFO.email;
-        input.setAttribute('readonly', '');
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        document.body.appendChild(input);
-        input.focus();
-        input.select();
-        ok = document.execCommand('copy') === true;
-        document.body.removeChild(input);
-      } catch {
-        ok = false;
-      }
-    }
-
-    if (ok) {
-      setCopyState('copied');
-      resetCopyLater(2400);
-    } else {
-      selectEmailAddress();
-      setCopyState('manual');
-      resetCopyLater(4500);
-    }
+  const handleTriggerMove = (moveId: string | null) => {
+    setActiveMoveId(moveId);
+    dispatchBuddyRemoteMove(moveId);
   };
 
   const availableCvs = (['fr', 'en'] as const)
@@ -90,8 +68,8 @@ export function ProfilView({
     <div className="view-profil">
       <div className="profil-top-grid">
         <header className="section-header">
-          <h1 id="main-heading" tabIndex={-1} className="section-title">
-            <LockedText fr={p.heading.fr} en={p.heading.en} lang={lang} align="start" />
+          <h1 id="main-heading" tabIndex={-1} className="visually-hidden">
+            {p.heading[lang]}
           </h1>
           <p className="section-intro">
             <span className="locked-block-stack">
@@ -106,59 +84,17 @@ export function ProfilView({
           </p>
         </header>
 
-        <section className="profil-contact-strip" aria-labelledby="contact-heading">
-          <h2 id="contact-heading" className="subpanel-heading">
-            <LockedText
-              fr={p.contactHeading.fr}
-              en={p.contactHeading.en}
-              lang={lang}
-              align="start"
-            />
-          </h2>
-
+        <section
+          className="profil-contact-strip"
+          aria-label={p.contactHeading[lang]}
+        >
           <div className="contact-primary-row">
-            <div className="email-copy-row">
-              <a
-                ref={emailLinkRef}
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="contact-link-hero"
-              >
-                {CONTACT_INFO.email}
-              </a>
-              <button
-                type="button"
-                className="btn-terminal btn-xs"
-                onClick={handleCopyEmail}
-              >
-                <span className="locked-text-stack align-center">
-                  <span className="locked-text-sizer" aria-hidden="true">
-                    {p.copyBtn.fr}
-                  </span>
-                  <span className="locked-text-sizer" aria-hidden="true">
-                    {p.copyBtn.en}
-                  </span>
-                  <span className="locked-text-sizer" aria-hidden="true">
-                    {p.copiedBtn.fr}
-                  </span>
-                  <span className="locked-text-sizer" aria-hidden="true">
-                    {p.copiedBtn.en}
-                  </span>
-                  <span className="locked-text-live">
-                    {copyState === 'copied' ? p.copiedBtn[lang] : p.copyBtn[lang]}
-                  </span>
-                </span>
-              </button>
-              {copyState === 'manual' && (
-                <span className="copy-manual-hint">{p.copyManualHint[lang]}</span>
-              )}
-              <span className="visually-hidden" aria-live="polite">
-                {copyState === 'copied'
-                  ? p.copiedBtn[lang]
-                  : copyState === 'manual'
-                    ? p.copyManualHint[lang]
-                    : ''}
-              </span>
-            </div>
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="contact-link-hero"
+            >
+              {CONTACT_INFO.email}
+            </a>
 
             <a href={CONTACT_INFO.phoneHref} className="contact-link-hero">
               {CONTACT_INFO.phoneDisplay}
@@ -254,15 +190,7 @@ export function ProfilView({
       </div>
 
       <div className="profil-two-col">
-        <section className="profil-section" aria-labelledby="timeline-heading">
-          <h2 id="timeline-heading" className="subpanel-heading">
-            <LockedText
-              fr={p.timelineHeading.fr}
-              en={p.timelineHeading.en}
-              lang={lang}
-              align="start"
-            />
-          </h2>
+        <section className="profil-section" aria-label={p.timelineHeading[lang]}>
           <ol className="timeline-list" role="list">
             {p.timeline.map((item) => (
               <li key={item.org.fr} className="timeline-item">
@@ -301,15 +229,10 @@ export function ProfilView({
         </section>
 
         <div className="profil-right-col">
-          <section className="profil-section profil-tools-section" aria-labelledby="tools-heading">
-            <h2 id="tools-heading" className="subpanel-heading">
-              <LockedText
-                fr={p.toolsHeading.fr}
-                en={p.toolsHeading.en}
-                lang={lang}
-                align="start"
-              />
-            </h2>
+          <section
+            className="profil-section profil-tools-section"
+            aria-label={p.toolsHeading[lang]}
+          >
             <div className="tools-tiers-stack">
               {p.toolGroups.map((group) => (
                 <div key={group.title.fr} className="tool-tier-card">
@@ -335,44 +258,9 @@ export function ProfilView({
 
           <section
             className="profil-section other-projects-strip"
-            aria-labelledby="other-projects-heading"
+            aria-label={p.otherProjects.heading[lang]}
           >
-            <h2 id="other-projects-heading" className="subpanel-heading">
-              <LockedText
-                fr={p.otherProjects.heading.fr}
-                en={p.otherProjects.heading.en}
-                lang={lang}
-                align="start"
-              />
-            </h2>
             <div className="other-projects-links">
-              <a
-                href={buildHref('/ravedenuit')}
-                className="other-project-card"
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                    return;
-                  }
-                  e.preventDefault();
-                  onNavigateHub('ravedenuit');
-                }}
-              >
-                <span className="other-project-title">Rave de Nuit →</span>
-                <span className="other-project-sub">
-                  <span className="locked-block-stack">
-                    <span className="locked-block-sizer" aria-hidden="true">
-                      {p.otherProjects.raveDesc.fr}
-                    </span>
-                    <span className="locked-block-sizer" aria-hidden="true">
-                      {p.otherProjects.raveDesc.en}
-                    </span>
-                    <span className="locked-block-live">
-                      {p.otherProjects.raveDesc[lang]}
-                    </span>
-                  </span>
-                </span>
-              </a>
-
               <a
                 href={buildHref('/pocaille')}
                 className="other-project-card"
@@ -384,7 +272,7 @@ export function ProfilView({
                   onNavigateHub('pocaille');
                 }}
               >
-                <span className="other-project-title">DJ Pocaille →</span>
+                <span className="other-project-title">pocaille.com →</span>
                 <span className="other-project-sub">
                   <span className="locked-block-stack">
                     <span className="locked-block-sizer" aria-hidden="true">
@@ -395,6 +283,33 @@ export function ProfilView({
                     </span>
                     <span className="locked-block-live">
                       {p.otherProjects.pocailleDesc[lang]}
+                    </span>
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={buildHref('/ravedenuit')}
+                className="other-project-card"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                  }
+                  e.preventDefault();
+                  onNavigateHub('ravedenuit');
+                }}
+              >
+                <span className="other-project-title">ravedenuit.com →</span>
+                <span className="other-project-sub">
+                  <span className="locked-block-stack">
+                    <span className="locked-block-sizer" aria-hidden="true">
+                      {p.otherProjects.raveDesc.fr}
+                    </span>
+                    <span className="locked-block-sizer" aria-hidden="true">
+                      {p.otherProjects.raveDesc.en}
+                    </span>
+                    <span className="locked-block-live">
+                      {p.otherProjects.raveDesc[lang]}
                     </span>
                   </span>
                 </span>
@@ -414,7 +329,90 @@ export function ProfilView({
       </footer>
 
       {buddyEnabled && (
-        <div className="profil-buddy-stage" data-buddy-home aria-hidden="true" />
+        <div
+          className={`profil-buddy-stage ${remoteOpen ? 'is-remote-open' : ''}`}
+          data-buddy-home
+        >
+          {!remoteOpen && (
+            <button
+              type="button"
+              className="buddy-remote-toggle"
+              onClick={handleToggleRemote}
+              aria-expanded={false}
+              aria-label={
+                lang === 'fr'
+                  ? 'Ouvrir la télécommande secrète de l’avatar 3D'
+                  : 'Open secret 3D avatar remote control'
+              }
+              title={lang === 'fr' ? 'Télécommande 3D' : '3D Remote'}
+            >
+              x
+            </button>
+          )}
+
+          {remoteOpen && (
+            <section
+              className="buddy-remote-panel"
+              aria-label={
+                lang === 'fr'
+                  ? 'Télécommande des mouvements de Jérôme 3D'
+                  : 'Jérôme 3D motion remote control'
+              }
+            >
+              <div className="buddy-remote-header">
+                <span className="buddy-remote-title">
+                  {lang === 'fr' ? 'JÉRÔME · RC' : 'JÉRÔME · RC'}
+                </span>
+                <div className="buddy-remote-actions">
+                  <button
+                    type="button"
+                    className={`buddy-remote-ctrl ${activeMoveId === null ? 'is-active' : ''}`}
+                    onClick={() => handleTriggerMove(null)}
+                  >
+                    AUTO
+                  </button>
+                  <button
+                    type="button"
+                    className="buddy-remote-ctrl is-close"
+                    onClick={handleToggleRemote}
+                    aria-label={
+                      lang === 'fr'
+                        ? 'Fermer la télécommande'
+                        : 'Close remote control'
+                    }
+                    title={lang === 'fr' ? 'Fermer' : 'Close'}
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="buddy-remote-scroll">
+                {BUDDY_REMOTE_GROUPS.map((group) => (
+                  <div key={group.id} className="buddy-remote-group">
+                    <span className="buddy-remote-group-label">
+                      {group.label[lang]}
+                    </span>
+                    <div className="buddy-remote-grid">
+                      {BUDDY_REMOTE_MOVES.filter((m) => m.group === group.id).map(
+                        (move) => (
+                          <button
+                            key={move.id}
+                            type="button"
+                            className={`buddy-remote-btn ${activeMoveId === move.id ? 'is-active' : ''}`}
+                            onClick={() => handleTriggerMove(move.id)}
+                          >
+                            {move.label[lang]}
+                          </button>
+                        )
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       )}
     </div>
   );

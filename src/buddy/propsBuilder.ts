@@ -1,11 +1,37 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { clamp01 } from './mathSprings';
+
+export interface AirPodsState {
+  caseVisible: boolean;
+  caseOpen: number;
+  /** 0 = held at casePos in front of chest, 1 = tucked inside coatPocketAnchor behind CoatFrontL */
+  casePocketBlend?: number;
+  casePos: THREE.Vector3;
+  caseYaw: number;
+  leftMode: 'hidden' | 'hand' | 'ear';
+  rightMode: 'hidden' | 'hand' | 'ear';
+  leftHandPos?: THREE.Vector3;
+  rightHandPos?: THREE.Vector3;
+  leftPinchAnchor?: THREE.Object3D;
+  rightPinchAnchor?: THREE.Object3D;
+  coatPocketAnchor?: THREE.Object3D;
+  leftEarAnchor?: THREE.Object3D;
+  rightEarAnchor?: THREE.Object3D;
+  headBone?: THREE.Object3D;
+}
+
+export interface AirPodsProp {
+  root: THREE.Group;
+  setState: (state: AirPodsState) => void;
+  hide: () => void;
+}
 
 export interface BuddyPropsRig {
   group: THREE.Group;
   chair: FoldingChairProp;
   ladder: LadderProp;
-  lasso: LassoProp;
+  airpods: AirPodsProp;
   updatePalette: (accentHex: string) => void;
   dispose: () => void;
 }
@@ -13,7 +39,13 @@ export interface BuddyPropsRig {
 export interface FoldingChairProp {
   root: THREE.Group;
   seatY: number;
-  setState: (visible: boolean, openAmount: number, worldPos: THREE.Vector3, yaw: number) => void;
+  setState: (
+    visible: boolean,
+    openAmount: number,
+    worldPos: THREE.Vector3,
+    yaw: number,
+    carryTiltZ?: number
+  ) => void;
 }
 
 export interface LadderProp {
@@ -27,22 +59,6 @@ export interface LadderProp {
     extendFraction?: number
   ) => void;
   getRungWorldPos: (rungFloat: number, sideOffset: number, out: THREE.Vector3) => THREE.Vector3;
-}
-
-export interface LassoProp {
-  root: THREE.Group;
-  setSpinning: (
-    handPos: THREE.Vector3,
-    spinPhase: number,
-    radius?: number
-  ) => void;
-  setGrapple: (
-    handPos: THREE.Vector3,
-    anchorPos: THREE.Vector3,
-    tautness: number,
-    timeSec: number
-  ) => void;
-  hide: () => void;
 }
 
 export function buildBuddyProps(accentHex: string): BuddyPropsRig {
@@ -61,10 +77,6 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
     roughness: 0.45,
     emissive: new THREE.Color(accentHex),
     emissiveIntensity: 0.16,
-  });
-
-  const ropeMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(accentHex),
   });
 
   // =========================================================================
@@ -97,7 +109,7 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
   bLegL.position.set(-0.185, 0.19, 0);
   const bLegR = new THREE.Mesh(bUpGeo, frameMat);
   bLegR.position.set(0.185, 0.19, 0);
-  const backRestGeo = new THREE.BoxGeometry(0.4, 0.15, 0.032);
+  const backRestGeo = new RoundedBoxGeometry(.4,.15,.032,2,.015);
   const backRest = new THREE.Mesh(backRestGeo, accentMat);
   backRest.position.set(0, 0.58, 0);
   backPivot.add(bLegL, bLegR, backRest);
@@ -105,7 +117,7 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
   // Seat cushion hinged near rear
   const seatPivot = new THREE.Group();
   seatPivot.position.set(0, seatHeight, -0.08);
-  const seatGeo = new THREE.BoxGeometry(0.38, 0.036, 0.36);
+  const seatGeo = new RoundedBoxGeometry(.38,.036,.36,2,.014);
   const seatMesh = new THREE.Mesh(seatGeo, accentMat);
   seatMesh.position.set(0, 0, 0.16);
   seatPivot.add(seatMesh);
@@ -116,24 +128,24 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
   const chair: FoldingChairProp = {
     root: chairRoot,
     seatY: seatHeight,
-    setState(visible, openAmount, worldPos, yaw) {
-      chairRoot.visible = visible && openAmount > 0.02;
+    setState(visible, openAmount, worldPos, yaw, carryTiltZ = 0) {
+      chairRoot.visible = visible;
       if (!chairRoot.visible) return;
       const open = clamp01(openAmount);
       chairRoot.position.copy(worldPos);
-      chairRoot.rotation.set(0, yaw, 0);
-      // Unfold legs & flatten seat
-      frontLegsPivot.rotation.x = 0.42 * open;
+      chairRoot.rotation.set(0, yaw, carryTiltZ);
+      chairRoot.scale.setScalar(1.0);
+      // Fold flat when carried (open=0) and unfold solidly behind Jérôme (open=1)
+      frontLegsPivot.rotation.x = 0.04 + 0.38 * open;
       frontLegsPivot.position.z = 0.09 * open;
-      backPivot.rotation.x = -0.26 * open;
+      backPivot.rotation.x = -0.04 - 0.22 * open;
       backPivot.position.z = -0.07 * open;
-      seatPivot.rotation.x = (1 - open) * 1.45;
-      chairRoot.scale.setScalar(0.35 + 0.65 * open);
+      seatPivot.rotation.x = (1 - open) * 1.48;
     },
   };
 
   // =========================================================================
-  // 2. Climbing Ladder (Twin rails + 7 illuminated/accent rungs)
+  // 2. Climbing Ladder (Extendable rails + instanced rungs at human scale)
   // =========================================================================
   const ladderRoot = new THREE.Group();
   ladderRoot.visible = false;
@@ -151,11 +163,12 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
 
   const rungGeo = new THREE.CylinderGeometry(0.011, 0.011, ladderWidth, 8);
   rungGeo.rotateZ(Math.PI / 2);
-  for (let i = 0; i < rungCount; i++) {
-    const rung = new THREE.Mesh(rungGeo, accentMat);
-    rung.position.set(0, (i + 0.65) * rungSpacing, 0);
-    ladderRoot.add(rung);
-  }
+  // Grow the rung count with the DOM span, particularly on portrait screens.
+  const rungs = new THREE.InstancedMesh(rungGeo, accentMat, 96);
+  rungs.frustumCulled = false;
+  const rungMatrix = new THREE.Matrix4();
+  let lastLength = -1;
+  ladderRoot.add(rungs);
   group.add(ladderRoot);
 
   const _lUp = new THREE.Vector3(0, 1, 0);
@@ -178,115 +191,178 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
       ladderRoot.position.copy(_lBase);
       _lQuat.setFromUnitVectors(_lUp, _lDir);
       ladderRoot.quaternion.copy(_lQuat);
-      const scaleY = (len / totalLadderLen) * clamp01(extendFraction);
-      ladderRoot.scale.set(1, Math.max(0.1, scaleY), 1);
+      if (len !== lastLength) {
+        lastLength = len;
+        for (const rail of [railL, railR]) {
+          rail.scale.y = len / totalLadderLen;
+          rail.position.y = len * .5;
+        }
+        this.rungCount = rungs.count = Math.min(96, Math.max(2, Math.round(len / rungSpacing)));
+        this.rungSpacing = len / rungs.count;
+        for (let i=0; i<rungs.count; i++) {
+          rungs.setMatrixAt(i, rungMatrix.makeTranslation(0, (i + .5) * this.rungSpacing, 0));
+        }
+        rungs.instanceMatrix.needsUpdate = true;
+      }
+      ladderRoot.scale.set(1, clamp01(extendFraction), 1);
     },
     getRungWorldPos(rungFloat, sideOffset, out) {
       ladderRoot.updateMatrixWorld(true);
-      const yLocal = (rungFloat + 0.65) * rungSpacing;
+      const yLocal = (rungFloat + .5) * this.rungSpacing;
       out.set(sideOffset, yLocal, 0.02);
       return out.applyMatrix4(ladderRoot.matrixWorld);
     },
   };
 
   // =========================================================================
-  // 3. Grappling Lasso (dynamic curved rope + noose loop)
+  // 4. AirPods Pro Charging Case + Left/Right Earbuds
   // =========================================================================
-  const lassoRoot = new THREE.Group();
-  lassoRoot.visible = false;
+  const airpodsRoot = new THREE.Group();
+  airpodsRoot.name = 'JeromeAirPods';
 
-  const ropeSegments = 22;
-  const ropePositions = new Float32Array((ropeSegments + 1) * 3);
-  const ropeGeo = new THREE.BufferGeometry();
-  ropeGeo.setAttribute('position', new THREE.BufferAttribute(ropePositions, 3));
-  const ropeLine = new THREE.Line(ropeGeo, ropeMat);
-  ropeLine.frustumCulled = false;
+  const whiteGlossMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.16,
+    metalness: 0.04,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.24,
+  });
+  const ledMat = new THREE.MeshBasicMaterial({ color: 0x32e875 });
+  const chromeTipMat = new THREE.MeshStandardMaterial({
+    color: 0xd8dee9,
+    roughness: 0.2,
+    metalness: 0.85,
+  });
 
-  const loopSegments = 20;
-  const loopPositions = new Float32Array((loopSegments + 1) * 3);
-  const loopGeo = new THREE.BufferGeometry();
-  loopGeo.setAttribute('position', new THREE.BufferAttribute(loopPositions, 3));
-  const loopLine = new THREE.Line(loopGeo, ropeMat);
-  loopLine.frustumCulled = false;
+  const caseRoot = new THREE.Group();
+  caseRoot.visible = false;
 
-  // Small anchor ring knot
-  const knotMesh = new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 8), accentMat);
+  const caseBodyGeo = new THREE.CapsuleGeometry(0.013, 0.036, 6, 12);
+  caseBodyGeo.rotateZ(Math.PI / 2);
+  const caseBody = new THREE.Mesh(caseBodyGeo, whiteGlossMat);
+  caseBody.scale.set(1.0, 1.35, 1.0);
+  caseBody.position.set(0, 0, 0);
 
-  lassoRoot.add(ropeLine, loopLine, knotMesh);
-  group.add(lassoRoot);
+  const ledGeo = new THREE.SphereGeometry(0.003, 6, 6);
+  const ledMesh = new THREE.Mesh(ledGeo, ledMat);
+  ledMesh.position.set(0, 0.004, 0.0135);
 
-  const lasso: LassoProp = {
-    root: lassoRoot,
-    setSpinning(handPos, spinPhase, radius = 0.28) {
-      lassoRoot.visible = true;
-      const cx = handPos.x + Math.cos(spinPhase) * (radius * 0.25);
-      const cy = handPos.y + 0.24;
-      const cz = handPos.z + Math.sin(spinPhase) * (radius * 0.25);
+  const lidPivot = new THREE.Group();
+  lidPivot.position.set(0, 0.016, -0.011);
+  const caseLidGeo = new THREE.CapsuleGeometry(0.0125, 0.036, 6, 12);
+  caseLidGeo.rotateZ(Math.PI / 2);
+  const caseLid = new THREE.Mesh(caseLidGeo, whiteGlossMat);
+  caseLid.scale.set(1.0, 0.82, 0.98);
+  caseLid.position.set(0, 0.006, 0.011);
+  lidPivot.add(caseLid);
 
-      const rp = ropeGeo.getAttribute('position') as THREE.BufferAttribute;
-      const tipX = cx + Math.cos(spinPhase) * radius;
-      const tipY = cy + Math.sin(spinPhase * 2) * 0.04;
-      const tipZ = cz + Math.sin(spinPhase) * radius;
+  caseRoot.add(caseBody, ledMesh, lidPivot);
 
-      for (let i = 0; i <= ropeSegments; i++) {
-        const t = i / ropeSegments;
-        const arc = Math.sin(t * Math.PI) * 0.08;
-        rp.setXYZ(
-          i,
-          handPos.x + (tipX - handPos.x) * t,
-          handPos.y + (tipY - handPos.y) * t + arc,
-          handPos.z + (tipZ - handPos.z) * t
+  const podBulbGeo = new THREE.SphereGeometry(0.014, 10, 10);
+  const podStemGeo = new THREE.CylinderGeometry(0.0042, 0.0036, 0.036, 8);
+  const podTipGeo = new THREE.CylinderGeometry(0.0038, 0.0038, 0.004, 8);
+
+  const createEarbud = (): THREE.Group => {
+    const pod = new THREE.Group();
+    pod.visible = false;
+    const bulb = new THREE.Mesh(podBulbGeo, whiteGlossMat);
+    bulb.scale.set(0.95, 0.9, 1.25);
+    const stem = new THREE.Mesh(podStemGeo, whiteGlossMat);
+    stem.position.set(0, -0.02, 0.004);
+    stem.rotation.x = 0.18;
+    const tip = new THREE.Mesh(podTipGeo, chromeTipMat);
+    tip.position.set(0, -0.038, 0.0072);
+    tip.rotation.x = 0.18;
+    pod.add(bulb, stem, tip);
+    return pod;
+  };
+
+  const podL = createEarbud();
+  const podR = createEarbud();
+  airpodsRoot.add(caseRoot, podL, podR);
+  group.add(airpodsRoot);
+
+  const _pocketWorld = new THREE.Vector3();
+  const _pinchWorld = new THREE.Vector3();
+
+  const airpods: AirPodsProp = {
+    root: airpodsRoot,
+    setState(state) {
+      caseRoot.visible = state.caseVisible;
+      if (state.caseVisible) {
+        const pocketT = clamp01(state.casePocketBlend ?? 0);
+        if (pocketT > 0.001 && state.coatPocketAnchor) {
+          state.coatPocketAnchor.updateWorldMatrix(true, false);
+          state.coatPocketAnchor.getWorldPosition(_pocketWorld);
+          caseRoot.position.copy(state.casePos).lerp(_pocketWorld, pocketT);
+        } else {
+          caseRoot.position.copy(state.casePos);
+        }
+        // Tilt case slim-wise parallel to chest/lapel as it slips behind CoatFrontL
+        caseRoot.rotation.set(
+          0.18 * (1 - pocketT) + 0.05 * pocketT,
+          state.caseYaw - pocketT * 0.45,
+          pocketT * 0.35
         );
+        lidPivot.rotation.x = -clamp01(state.caseOpen) * 1.55;
       }
-      rp.needsUpdate = true;
 
-      const lp = loopGeo.getAttribute('position') as THREE.BufferAttribute;
-      for (let i = 0; i <= loopSegments; i++) {
-        const a = (i / loopSegments) * Math.PI * 2 + spinPhase;
-        lp.setXYZ(
-          i,
-          cx + Math.cos(a) * radius,
-          cy + Math.sin(a * 2 + spinPhase) * 0.035,
-          cz + Math.sin(a) * radius
-        );
+      if (state.leftMode === 'ear' && state.leftEarAnchor && state.headBone) {
+        podL.visible = true;
+        state.leftEarAnchor.updateWorldMatrix(true, false);
+        state.headBone.updateWorldMatrix(true, false);
+        state.leftEarAnchor.getWorldPosition(podL.position);
+        state.headBone.getWorldQuaternion(podL.quaternion);
+        podL.rotateZ(0.14);
+        podL.rotateY(-0.18);
+      } else if (state.leftMode === 'hand') {
+        if (state.leftPinchAnchor) {
+          podL.visible = true;
+          state.leftPinchAnchor.updateWorldMatrix(true, false);
+          state.leftPinchAnchor.getWorldPosition(_pinchWorld);
+          podL.position.copy(_pinchWorld);
+          podL.rotation.set(0.22, state.caseYaw, 0.15);
+        } else if (state.leftHandPos) {
+          podL.visible = true;
+          podL.position.copy(state.leftHandPos);
+          podL.rotation.set(0.25, 0, 0.15);
+        } else {
+          podL.visible = false;
+        }
+      } else {
+        podL.visible = false;
       }
-      lp.needsUpdate = true;
-      knotMesh.position.set(tipX, tipY, tipZ);
-    },
-    setGrapple(handPos, anchorPos, tautness, timeSec) {
-      lassoRoot.visible = true;
-      const rp = ropeGeo.getAttribute('position') as THREE.BufferAttribute;
-      const sag = (1 - clamp01(tautness)) * 0.28;
-      for (let i = 0; i <= ropeSegments; i++) {
-        const t = i / ropeSegments;
-        const px = handPos.x + (anchorPos.x - handPos.x) * t;
-        const py =
-          handPos.y +
-          (anchorPos.y - handPos.y) * t -
-          Math.sin(t * Math.PI) * sag +
-          (1 - clamp01(tautness)) * Math.sin(t * 10 - timeSec * 14) * 0.03;
-        const pz = handPos.z + (anchorPos.z - handPos.z) * t;
-        rp.setXYZ(i, px, py, pz);
-      }
-      rp.needsUpdate = true;
 
-      // Shrink loop around anchor corner
-      const lp = loopGeo.getAttribute('position') as THREE.BufferAttribute;
-      const loopR = 0.055;
-      for (let i = 0; i <= loopSegments; i++) {
-        const a = (i / loopSegments) * Math.PI * 2;
-        lp.setXYZ(
-          i,
-          anchorPos.x + Math.cos(a) * loopR,
-          anchorPos.y + Math.sin(a) * loopR * 0.55,
-          anchorPos.z + Math.sin(a) * loopR * 0.6
-        );
+      if (state.rightMode === 'ear' && state.rightEarAnchor && state.headBone) {
+        podR.visible = true;
+        state.rightEarAnchor.updateWorldMatrix(true, false);
+        state.headBone.updateWorldMatrix(true, false);
+        state.rightEarAnchor.getWorldPosition(podR.position);
+        state.headBone.getWorldQuaternion(podR.quaternion);
+        podR.rotateZ(-0.14);
+        podR.rotateY(0.18);
+      } else if (state.rightMode === 'hand') {
+        if (state.rightPinchAnchor) {
+          podR.visible = true;
+          state.rightPinchAnchor.updateWorldMatrix(true, false);
+          state.rightPinchAnchor.getWorldPosition(_pinchWorld);
+          podR.position.copy(_pinchWorld);
+          podR.rotation.set(0.22, state.caseYaw, -0.15);
+        } else if (state.rightHandPos) {
+          podR.visible = true;
+          podR.position.copy(state.rightHandPos);
+          podR.rotation.set(0.25, 0, -0.15);
+        } else {
+          podR.visible = false;
+        }
+      } else {
+        podR.visible = false;
       }
-      lp.needsUpdate = true;
-      knotMesh.position.copy(anchorPos);
     },
     hide() {
-      lassoRoot.visible = false;
+      caseRoot.visible = false;
+      podL.visible = false;
+      podR.visible = false;
     },
   };
 
@@ -294,11 +370,10 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
     group,
     chair,
     ladder,
-    lasso,
+    airpods,
     updatePalette(nextAccentHex: string) {
       accentMat.color.set(nextAccentHex);
       accentMat.emissive.set(nextAccentHex);
-      ropeMat.color.set(nextAccentHex);
     },
     dispose() {
       legGeo.dispose();
@@ -307,13 +382,19 @@ export function buildBuddyProps(accentHex: string): BuddyPropsRig {
       backRestGeo.dispose();
       seatGeo.dispose();
       railGeo.dispose();
+      rungs.dispose();
       rungGeo.dispose();
-      ropeGeo.dispose();
-      loopGeo.dispose();
-      knotMesh.geometry.dispose();
+      caseBodyGeo.dispose();
+      ledGeo.dispose();
+      caseLidGeo.dispose();
+      podBulbGeo.dispose();
+      podStemGeo.dispose();
+      podTipGeo.dispose();
       frameMat.dispose();
       accentMat.dispose();
-      ropeMat.dispose();
+      whiteGlossMat.dispose();
+      ledMat.dispose();
+      chromeTipMat.dispose();
     },
   };
 }

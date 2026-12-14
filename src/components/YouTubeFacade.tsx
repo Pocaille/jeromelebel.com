@@ -3,6 +3,7 @@ import type { Lang } from '../data/content';
 
 interface YouTubeFacadeProps {
   youtubeId: string;
+  videoUrl?: string;
   provider?: 'youtube' | 'vimeo';
   title: string;
   localPoster?: string;
@@ -14,6 +15,7 @@ interface YouTubeFacadeProps {
 
 export function YouTubeFacade({
   youtubeId,
+  videoUrl,
   provider = 'youtube',
   title,
   localPoster,
@@ -49,6 +51,25 @@ export function YouTubeFacade({
       : `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`;
 
   if (isPlaying) {
+    if (videoUrl && videoUrl.trim().length > 0) {
+      return (
+        <div className="yt-player-wrap is-active">
+          <div className="yt-aspect-box">
+            <video
+              className="yt-iframe"
+              src={videoUrl}
+              poster={posterSrc}
+              controls
+              autoPlay
+              playsInline
+              preload="auto"
+              aria-label={title}
+            />
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="yt-player-wrap is-active">
         <div className="yt-aspect-box">

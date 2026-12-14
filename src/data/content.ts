@@ -22,8 +22,8 @@ export interface NavTabItem {
 }
 
 export const HOME_PAGE_TITLE = {
-  fr: 'Jérôme LeBel — Vidéo scénique, immersif 360, design & outils temps réel',
-  en: 'Jérôme LeBel — Live Video, 360 Immersive, Design & Real-Time Tools',
+  fr: 'Jérôme LeBel - Vidéo scénique, immersif 360, design & outils temps réel',
+  en: 'Jérôme LeBel - Live Video, 360 Immersive, Design & Real-Time Tools',
 };
 
 export const NAV_TABS: NavTabItem[] = [
@@ -34,8 +34,8 @@ export const NAV_TABS: NavTabItem[] = [
     label: { fr: 'Motion', en: 'Motion' },
     mobileLabel: { fr: 'Motion', en: 'Motion' },
     pageTitle: {
-      fr: 'Motion & Scène — Jérôme LeBel (Melesul3)',
-      en: 'Motion & Live Video — Jérôme LeBel (Melesul3)',
+      fr: 'Motion & Scène - Jérôme LeBel (Melesul3)',
+      en: 'Motion & Live Video - Jérôme LeBel (Melesul3)',
     },
   },
   {
@@ -45,8 +45,8 @@ export const NAV_TABS: NavTabItem[] = [
     label: { fr: 'Design', en: 'Design' },
     mobileLabel: { fr: 'Design', en: 'Design' },
     pageTitle: {
-      fr: 'Design graphique — Jérôme LeBel',
-      en: 'Graphic Design — Jérôme LeBel',
+      fr: 'Design graphique - Jérôme LeBel',
+      en: 'Graphic Design - Jérôme LeBel',
     },
   },
   {
@@ -56,30 +56,30 @@ export const NAV_TABS: NavTabItem[] = [
     label: { fr: 'Musique', en: 'Music' },
     mobileLabel: { fr: 'Musique', en: 'Music' },
     pageTitle: {
-      fr: 'Musique & Audio — Jérôme LeBel (Pocaille)',
-      en: 'Music & Audio — Jérôme LeBel (Pocaille)',
+      fr: 'Musique & Audio - Jérôme LeBel (Pocaille)',
+      en: 'Music & Audio - Jérôme LeBel (Pocaille)',
     },
   },
   {
     id: 'outils',
     path: '/outils',
     defaultShader: 'salt-flats-dither',
-    label: { fr: 'Outils & IA', en: 'Tools & AI' },
-    mobileLabel: { fr: 'Outils IA', en: 'AI Tools' },
+    label: { fr: 'Outils & labo', en: 'Tools & Lab' },
+    mobileLabel: { fr: 'Labo', en: 'Lab' },
     pageTitle: {
-      fr: 'Outils & IA — ShaderPusher & projets | Jérôme LeBel',
-      en: 'Tools & AI — ShaderPusher & Projects | Jérôme LeBel',
+      fr: 'Outils & labo - ShaderPusher & projets | Jérôme LeBel',
+      en: 'Tools & Lab - ShaderPusher & Projects | Jérôme LeBel',
     },
   },
   {
     id: 'profil',
     path: '/profil',
     defaultShader: 'dune-dither',
-    label: { fr: 'Profil & Contact', en: 'Profile & Contact' },
-    mobileLabel: { fr: 'Profil', en: 'Profile' },
+    label: { fr: 'Contact', en: 'Contact' },
+    mobileLabel: { fr: 'Contact', en: 'Contact' },
     pageTitle: {
-      fr: 'Profil & Contact — Jérôme LeBel',
-      en: 'Profile & Contact — Jérôme LeBel',
+      fr: 'Contact - Jérôme LeBel',
+      en: 'Contact - Jérôme LeBel',
     },
   },
 ];
@@ -111,16 +111,18 @@ export const SITE_CONTENT = {
 
   home: {
     demoVideo: {
+      /** URL directe MP4/WebM (ex: Cloudflare R2) - prioritaire sur youtubeId si renseignée */
+      videoUrl: 'https://pub-d1bec730d7c94f1c94ec483d10c81c56.r2.dev/demo-2026-web.mp4',
       youtubeId: 'qndctIjX_HE',
       title: {
-        fr: 'Démo visuelle 2026 — VJ Melesul3',
-        en: '2026 Visual Reel — VJ Melesul3',
+        fr: 'Démo visuelle 2026 - VJ Melesul3',
+        en: '2026 Visual Reel - VJ Melesul3',
       },
       localPoster: '/assets/brand/yt-demo-2026.jpg',
     },
     summaryLine: {
-      fr: 'Conception visuelle et régie vidéo en direct (scène, festivals, dôme 360, événements corporatifs), design graphique et outils temps réel.',
-      en: 'Live visual design and front-of-house playback (stages, festivals, 360 fulldome, corporate events), graphic design, and real-time tools.',
+      fr: "Créateur numérique spécialisé dans les visuels de scène, je mène un projet multimédia de bout en bout, du tournage à la postproduction, jusqu'à la production musicale.",
+      en: 'Digital creator specializing in live stage visuals, I take multimedia projects from start to finish - from filming and post-production to music production.',
     },
   },
 
@@ -141,8 +143,8 @@ export const SITE_CONTENT = {
       en: 'Graphic Design',
     },
     subtitle: {
-      fr: 'Identités événementielles, imprimés, design de badges PCB et pochettes de parutions.',
-      en: 'Event visual identities, print production, custom PCB badge artwork, and album sleeves.',
+      fr: "Identités d'événements, imprimés, produits dérivés (badges électroniques, t-shirts, autocollants) et pochettes d'albums.",
+      en: 'Event identities, print production, merchandise (electronic badges, t-shirts, stickers), and album covers.',
     },
   },
 
@@ -191,8 +193,8 @@ export const SITE_CONTENT = {
       en: 'ShaderPusher',
     },
     intro: {
-      fr: "ShaderPusher est mon outil maison de création visuelle en shaders GLSL : contrairement à la vidéo IA générative, chaque visuel est un look procédural original (2D ou 3D), dirigé artistiquement et codé sur mesure avec l'assistance d'une IA pouvant tourner entièrement en local. Comme l'image est générée mathématiquement en temps réel, un même look s'adapte sans perte de qualité à n'importe quel format — canevas multi-écrans LED hors norme, projection panoramique ou dôme immersif 360. Ce flux réduit drastiquement les temps de rendu en production et permet de compiler des plugins FFGL natifs pilotables directement en régie dans Resolume Arena. Il est aussi possible de rouler certains shaders directement dans le navigateur avec quelques compromis : c'est cette approche qui alimente l'aperçu interactif ci-dessous (ainsi que les arrière-plans du site).",
-      en: "ShaderPusher is my custom GLSL visual creation tool: unlike generative AI video, every piece is an original 2D or 3D procedural look, art-directed and vibe-coded in shaders with AI assistance able to run locally. Because visuals are generated mathematically in real time, any look adapts natively to custom multi-screen LED canvases, panoramic stages, or 360° fulldome projections with zero quality loss. This workflow drastically cuts render times in production and compiles directly into native FFGL plugins for live control inside Resolume Arena. Shaders can also run directly in the browser with a few compromises, which is what powers the interactive preview below (as well as the site's backgrounds).",
+      fr: "ShaderPusher est un hub multi-modèles que j'ai développé pour créer des visuels temps réel : il roule en local sur deux ordinateurs, et je fais la sélection à distance. Chaque look peut ensuite partir en plugin pour Resolume, en environnement 3D dans TouchDesigner, en vidéo dans n'importe quel format, ou dans Blender pour un rendu haute qualité qui sert de base à un look plus léché. Certains roulent aussi dans le navigateur, comme l'aperçu ci-dessous et les fonds du site.",
+      en: "ShaderPusher is a multi-model hub I built to create real-time visuals: it runs locally across two computers, and I curate the outputs remotely. From there, any look can be exported as a Resolume plugin, a 3D environment in TouchDesigner, a video in any format, or brought into Blender for a high-quality render that serves as the base for a more polished look. Some also run directly in the browser, powering the preview below and the site's backgrounds.",
     },
     bgToggleLabel: {
       fr: 'Fond du site :',
@@ -207,31 +209,31 @@ export const SITE_CONTENT = {
       en: 'Static',
     },
     githubComingSoon: {
-      fr: 'GitHub — bientôt disponible',
-      en: 'GitHub — coming soon',
+      fr: 'GitHub - bientôt disponible',
+      en: 'GitHub - coming soon',
     },
     scrollCue: {
-      fr: 'Autres outils & projets IA ↓',
-      en: 'More tools & AI projects ↓',
+      fr: 'Autres projets ↓',
+      en: 'Other projects ↓',
     },
     moreProjectsHeading: {
-      fr: 'Autres outils & projets IA',
-      en: 'Other Tools & AI Projects',
+      fr: 'Autres projets',
+      en: 'Other Projects',
     },
     moreProjectsIntro: {
-      fr: "Expérimentations maison, récupération de vieux hardware et outils créatifs assistés par l'IA.",
-      en: 'Custom experiments, hardware upcycling, and AI-assisted creative tools.',
+      fr: '',
+      en: '',
     },
   },
 
   profil: {
     heading: {
-      fr: 'Profil & Contact',
-      en: 'Profile & Contact',
+      fr: 'Contact',
+      en: 'Contact',
     },
     bio: {
-      fr: "Basé à Montréal, je travaille à l'intersection de la vidéo scénique, des environnements immersifs 360, du design graphique et de l'audio, de la conception en studio jusqu'à la régie en direct. À l'aise sur le plan technique, je maîtrise aussi les bases générales de technicien audiovisuel (installation, câblage, routage vidéo/audio et dépannage sur le terrain).",
-      en: 'Based in Montreal, I work across live stage video, 360 immersive environments, graphic design, and audio — from studio creation to front-of-house playback. Equally comfortable on the technical side, I bring solid general AV technician fundamentals (setup, cabling, video/audio signal routing, and on-site troubleshooting).',
+      fr: "Concepteur multimédia basé à Montréal, je crée depuis plus de 20 ans des visuels pour la scène, l'immersif, l'événementiel et la formation. Je fais aussi du design graphique, de la vidéo et de l'audio, du studio jusqu'à la régie, avec une base technique solide en audiovisuel et en informatique.",
+      en: 'Montreal-based multimedia designer with over 20 years of experience creating visuals for live stages, immersive spaces, events, and training. I also work across graphic design, video, and audio - from studio production to front-of-house playback - backed by a strong technical foundation in audiovisual systems and IT.',
     },
     contactHeading: {
       fr: 'Contact',
@@ -255,34 +257,23 @@ export const SITE_CONTENT = {
       {
         period: { fr: 'Depuis 2025', en: '2025–Present' },
         org: {
-          fr: 'Jérôme LeBel / Melesul3',
-          en: 'Jérôme LeBel / Melesul3',
+          fr: 'Jérôme LeBel',
+          en: 'Jérôme LeBel',
         },
         role: {
-          fr: 'Conception vidéo scénique, multi-écrans, 360 et outils temps réel',
-          en: 'Live stage video, multi-screen, 360 & real-time tools',
+          fr: 'Conception vidéo scénique, multi-écrans, outils temps réel, consultation IT et IA',
+          en: 'Live stage video, multi-screen, real-time tools, IT and AI consulting',
         },
       },
       {
         period: { fr: 'Depuis 2013', en: '2013–Present' },
         org: {
-          fr: 'Société des arts technologiques (SAT)',
-          en: 'Société des arts technologiques (SAT)',
+          fr: 'Melesul3',
+          en: 'Melesul3',
         },
         role: {
-          fr: 'Artiste visuel live régulier (VJ Melesul3) dans le dôme 360° de la Satosphère',
-          en: 'Recurring live visualist (VJ Melesul3) — Satosphère 360° dome',
-        },
-      },
-      {
-        period: { fr: '2011–2018', en: '2011–2018' },
-        org: {
-          fr: 'Toy Company',
-          en: 'Toy Company',
-        },
-        role: {
-          fr: 'Cofondateur, direction artistique et coordination générale (compilations, soirées et festival 30+ artistes à la SAT)',
-          en: 'Co-founder, art direction & general coordination (compilations, showcases & 30+ artist festival at the SAT)',
+          fr: 'Artiste visuel live (scène, festivals et Satosphère)',
+          en: 'Live visual artist (stages, festivals, and Satosphère)',
         },
       },
       {
@@ -292,8 +283,19 @@ export const SITE_CONTENT = {
           en: 'Department of National Defence',
         },
         role: {
-          fr: 'Spécialiste en production multimédia (plateau, montage, motion, studio audio)',
-          en: 'Multimedia Production Specialist (studio, editing, motion, audio)',
+          fr: 'Spécialiste en production multimédia : contenu de formation, plateau, montage, motion et studio audio.',
+          en: 'Multimedia Production Specialist: training content, studio shoots, editing, motion design, and audio studio.',
+        },
+      },
+      {
+        period: { fr: '2011–2018', en: '2011–2018' },
+        org: {
+          fr: 'Toy Company',
+          en: 'Toy Company',
+        },
+        role: {
+          fr: 'Cofondateur, direction artistique et coordination générale (compilations, soirées et festival)',
+          en: 'Co-founder, art direction, and general coordination (compilations, showcases, and festival)',
         },
       },
       {
@@ -303,46 +305,44 @@ export const SITE_CONTENT = {
           en: 'CD-Pharma Interactive Medical Productions',
         },
         role: {
-          fr: 'Concepteur multimédia puis directeur technique',
-          en: 'Multimedia Designer, then Technical Director',
+          fr: 'Concepteur multimédia, puis directeur technique : contenu médical interactif et formation.',
+          en: 'Multimedia Designer, then Technical Director: interactive medical content and training.',
         },
       },
     ],
     toolGroups: [
       {
         title: {
-          fr: 'Quotidien',
+          fr: 'Outils quotidiens',
           en: 'Daily tools',
         },
         items: {
           fr: [
+            'Claude Code',
             'Resolume Arena',
             'After Effects',
             'Photoshop',
-            'Illustrator',
             'Premiere Pro',
             'DaVinci Resolve',
             'Blender',
             'OBS',
             'Ableton Live',
             'Reaper',
-            'Claude Code',
             'Antigravity',
             'macOS',
             'Windows',
           ],
           en: [
+            'Claude Code',
             'Resolume Arena',
             'After Effects',
             'Photoshop',
-            'Illustrator',
             'Premiere Pro',
             'DaVinci Resolve',
             'Blender',
             'OBS',
             'Ableton Live',
             'Reaper',
-            'Claude Code',
             'Antigravity',
             'macOS',
             'Windows',
@@ -375,8 +375,8 @@ export const SITE_CONTENT = {
       },
     },
     copyright: {
-      fr: '© 2026 Jérôme LeBel — Tous droits réservés.',
-      en: '© 2026 Jérôme LeBel — All rights reserved.',
+      fr: '© 2026 Jérôme LeBel - Tous droits réservés.',
+      en: '© 2026 Jérôme LeBel - All rights reserved.',
     },
   },
 };

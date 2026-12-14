@@ -34,12 +34,14 @@ function ProjectThumbnailRow({
   href,
   lang,
   thumbnailAspect = '16/9',
+  showYear = true,
   onSelect,
 }: {
   project: ProjectCaseStudy;
   href: string;
   lang: Lang;
   thumbnailAspect?: '16/9' | 'square';
+  showYear?: boolean;
   onSelect: (p: ProjectCaseStudy) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -152,14 +154,16 @@ function ProjectThumbnailRow({
                 <span className="locked-block-live">{project.title[lang]}</span>
               </span>
             </h2>
-            <span className="row-year">
-              <LockedText
-                fr={project.year.fr}
-                en={project.year.en}
-                lang={lang}
-                align="end"
-              />
-            </span>
+            {showYear && (
+              <span className="row-year">
+                <LockedText
+                  fr={project.year.fr}
+                  en={project.year.en}
+                  lang={lang}
+                  align="end"
+                />
+              </span>
+            )}
           </div>
           <p className="row-summary">
             <span className="locked-block-stack">
@@ -181,7 +185,6 @@ function ProjectThumbnailRow({
 export function ProjectsListView({
   sectionPath,
   heading,
-  subtitle,
   projects,
   filters,
   headerSlot,
@@ -269,27 +272,12 @@ export function ProjectsListView({
 
   return (
     <div className="view-projects-list">
-      <header className="projects-list-header">
-        <div className="projects-title-wrap">
-          <h1 id="main-heading" tabIndex={-1} className="section-title">
-            <LockedText fr={heading.fr} en={heading.en} lang={lang} align="start" />
-          </h1>
-          {subtitle && (
-            <p className="projects-subtitle">
-              <span className="locked-block-stack">
-                <span className="locked-block-sizer" aria-hidden="true">
-                  {subtitle.fr}
-                </span>
-                <span className="locked-block-sizer" aria-hidden="true">
-                  {subtitle.en}
-                </span>
-                <span className="locked-block-live">{subtitle[lang]}</span>
-              </span>
-            </p>
-          )}
-        </div>
+      <h1 id="main-heading" tabIndex={-1} className="visually-hidden">
+        {heading[lang]}
+      </h1>
 
-        {filters && (
+      {filters && (
+        <header className="projects-list-header">
           <div
             className="filter-bar"
             role="group"
@@ -312,8 +300,8 @@ export function ProjectsListView({
               );
             })}
           </div>
-        )}
-      </header>
+        </header>
+      )}
 
       {headerSlot}
 
@@ -343,6 +331,7 @@ export function ProjectsListView({
             href={buildHref(`${sectionPath}/${project.id}`)}
             lang={lang}
             thumbnailAspect={thumbnailAspect}
+            showYear={false}
             onSelect={handleSelectProject}
           />
         ))}
@@ -351,6 +340,7 @@ export function ProjectsListView({
       <CaseStudyDialog
         project={selectedProject}
         lang={lang}
+        buildHref={buildHref}
         onClose={onCloseProject}
         onPrev={canStep ? handlePrevProject : undefined}
         onNext={canStep ? handleNextProject : undefined}

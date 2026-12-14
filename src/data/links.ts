@@ -65,30 +65,30 @@ export const RAVE_DE_NUIT_HUB: StandaloneHubConfig = {
   route: '/ravedenuit',
   shaderId: 'dither-coast',
   pageTitle: {
-    fr: 'Rave de Nuit — CISM 89,3 FM | DJ Pocaille',
-    en: 'Rave de Nuit — CISM 89.3 FM | DJ Pocaille',
+    fr: 'Rave de Nuit - CISM 89,3 FM | DJ Pocaille',
+    en: 'Rave de Nuit - CISM 89.3 FM | DJ Pocaille',
   },
   codeHeader: 'ON AIR // VENDREDI MINUIT · CISM 89,3 FM MONTRÉAL',
   title: 'RAVE DE NUIT',
   subtitle: {
     fr: 'CISM 89,3 FM · Émission hebdomadaire animée et mixée par DJ Pocaille',
-    en: 'CISM 89.3 FM · Weekly 3-hour radio show hosted & mixed by DJ Pocaille',
+    en: 'CISM 89.3 FM · Weekly 1-hour radio show hosted & mixed by DJ Pocaille',
   },
   bio: {
-    fr: 'Rave de Nuit — CISM 89,3 FM. DJ Pocaille vous embarque chaque vendredi à minuit sur CISM 89,3 FM à Montréal (émission hebdomadaire préenregistrée de trois heures consacrée à la musique électronique).',
-    en: 'Rave de Nuit — CISM 89.3 FM. Weekly pre-recorded three-hour electronic music radio show curated, mixed, and hosted by DJ Pocaille, airing Friday nights at midnight on CISM 89.3 FM in Montreal.',
+    fr: 'Rave de Nuit - CISM 89,3 FM. DJ Pocaille vous embarque chaque vendredi à minuit sur CISM 89,3 FM à Montréal (émission hebdomadaire préenregistrée d’une heure consacrée à la musique électronique).',
+    en: 'Rave de Nuit - CISM 89.3 FM. Weekly pre-recorded one-hour electronic music radio show curated, mixed, and hosted by DJ Pocaille, airing Friday nights at midnight on CISM 89.3 FM in Montreal.',
   },
   artwork: '/assets/brand/rave-de-nuit-promo.jpg',
   artworkAlt: {
-    fr: 'Visuel officiel Rave de Nuit — CISM 89,3 FM',
-    en: 'Rave de Nuit — CISM 89.3 FM official artwork',
+    fr: 'Visuel officiel Rave de Nuit - CISM 89,3 FM',
+    en: 'Rave de Nuit - CISM 89.3 FM official artwork',
   },
   primaryLinks: [
     {
       id: 'cism',
       label: {
-        fr: 'Page web officielle — CISM 89,3 FM',
-        en: 'Official Show Page — CISM 89.3 FM',
+        fr: 'Page web officielle - CISM 89,3 FM',
+        en: 'Official Show Page - CISM 89.3 FM',
       },
       sublabel: {
         fr: 'Écoute en rattrapage et archives des émissions',
@@ -101,8 +101,8 @@ export const RAVE_DE_NUIT_HUB: StandaloneHubConfig = {
     {
       id: 'spotify-playlists',
       label: {
-        fr: 'Playlists Spotify — Rave de Nuit',
-        en: 'Spotify Playlists — Rave de Nuit',
+        fr: 'Playlists Spotify - Rave de Nuit',
+        en: 'Spotify Playlists - Rave de Nuit',
       },
       url: 'https://open.spotify.com/user/hdd75spxw9r4uv5j3seha0i9b',
       tag: 'SPOTIFY',
@@ -128,8 +128,8 @@ export const RAVE_DE_NUIT_HUB: StandaloneHubConfig = {
     {
       id: 'apple-podcasts',
       label: {
-        fr: 'Apple Podcasts — CISM 89,3 Rave de Nuit',
-        en: 'Apple Podcasts — CISM 89.3 Rave de Nuit',
+        fr: 'Apple Podcasts - CISM 89,3 Rave de Nuit',
+        en: 'Apple Podcasts - CISM 89.3 Rave de Nuit',
       },
       url: 'https://podcasts.apple.com/ca/podcast/cism-89-3-rave-de-nuit/id1746127835',
       tag: 'PODCAST',
@@ -137,8 +137,8 @@ export const RAVE_DE_NUIT_HUB: StandaloneHubConfig = {
     {
       id: 'tidal-playlists',
       label: {
-        fr: 'Tidal — Recherche & sélections',
-        en: 'Tidal — Search & Selections',
+        fr: 'Tidal - Recherche & sélections',
+        en: 'Tidal - Search & Selections',
       },
       url: 'https://tidal.com/search?q=Pocaille',
       tag: 'TIDAL',
@@ -176,8 +176,8 @@ export const POCAILLE_HUB: StandaloneHubConfig = {
   route: '/pocaille',
   shaderId: 'dither-orbit',
   pageTitle: {
-    fr: 'DJ Pocaille — Producteur & DJ à Montréal',
-    en: 'DJ Pocaille — Producer & DJ from Montreal',
+    fr: 'DJ Pocaille - Producteur & DJ à Montréal',
+    en: 'DJ Pocaille - Producer & DJ from Montreal',
   },
   codeHeader: 'AUDIO // SYNTHS · CONSOLES RÉTRO · DANCEFLOOR',
   title: 'DJ POCAILLE',
@@ -186,20 +186,20 @@ export const POCAILLE_HUB: StandaloneHubConfig = {
     en: 'Electronic Music Producer & DJ · Montreal, Québec',
   },
   bio: {
-    fr: 'DJ Pocaille — Producteur et DJ de Montréal, Québec (synthétiseurs, sonorités de consoles rétro et plancher de danse).',
-    en: 'DJ Pocaille — Producer and DJ from Montreal, Québec (synthesizers, retro console sounds, and dancefloor energy).',
+    fr: 'DJ Pocaille - Producteur et DJ de Montréal, Québec (synthétiseurs, sonorités de consoles rétro et plancher de danse).',
+    en: 'DJ Pocaille - Producer and DJ from Montreal, Québec (synthesizers, retro console sounds, and dancefloor energy).',
   },
   artwork: '/assets/brand/pocaille-lac-des-sauces.jpg',
   artworkAlt: {
-    fr: 'Pochette album Le Lac des Sauces — Pocaille',
-    en: 'Le Lac des Sauces album cover — Pocaille',
+    fr: 'Pochette album Le Lac des Sauces - Pocaille',
+    en: 'Le Lac des Sauces album cover - Pocaille',
   },
   primaryLinks: [
     {
       id: 'best-of-spotify',
       label: {
-        fr: 'Best of Pocaille — Playlist Spotify',
-        en: 'Best of Pocaille — Spotify Playlist',
+        fr: 'Best of Pocaille - Playlist Spotify',
+        en: 'Best of Pocaille - Spotify Playlist',
       },
       sublabel: {
         fr: 'Sélection des meilleures productions originales',
@@ -212,8 +212,8 @@ export const POCAILLE_HUB: StandaloneHubConfig = {
     {
       id: 'best-of-youtube',
       label: {
-        fr: 'Best of Pocaille — Playlist YouTube',
-        en: 'Best of Pocaille — YouTube Playlist',
+        fr: 'Best of Pocaille - Playlist YouTube',
+        en: 'Best of Pocaille - YouTube Playlist',
       },
       sublabel: {
         fr: 'Écoute directe des morceaux marquants',
@@ -226,12 +226,12 @@ export const POCAILLE_HUB: StandaloneHubConfig = {
     {
       id: 'rave-de-nuit',
       label: {
-        fr: 'Rave de Nuit — CISM 89,3 FM →',
-        en: 'Rave de Nuit — CISM 89.3 FM →',
+        fr: 'Rave de Nuit - CISM 89,3 FM →',
+        en: 'Rave de Nuit - CISM 89.3 FM →',
       },
       sublabel: {
         fr: 'Émission hebdomadaire chaque vendredi à minuit',
-        en: 'Weekly 3-hour Friday midnight radio show',
+        en: 'Weekly 1-hour Friday midnight radio show',
       },
       url: '/ravedenuit',
       isInternal: true,
@@ -241,8 +241,8 @@ export const POCAILLE_HUB: StandaloneHubConfig = {
     {
       id: 'melesul3-vj',
       label: {
-        fr: 'Travail VJ & Visuels — Melesul3 →',
-        en: 'VJ & Live Visuals Portfolio — Melesul3 →',
+        fr: 'Travail VJ & Visuels - Melesul3 →',
+        en: 'VJ & Live Visuals Portfolio - Melesul3 →',
       },
       sublabel: {
         fr: 'Portfolio scénique, dôme 360 & ShaderPusher',

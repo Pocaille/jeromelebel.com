@@ -4,17 +4,22 @@ import type { HubLinkItem, StandaloneHubConfig } from '../data/links';
 interface StandaloneHubViewProps {
   config: StandaloneHubConfig;
   lang: Lang;
+  buildHref: (path: string) => string;
   onInternalNavigate: (path: string) => void;
 }
 
 export function StandaloneHubView({
   config,
   lang,
+  buildHref,
   onInternalNavigate,
 }: StandaloneHubViewProps) {
   const renderHubLink = (item: HubLinkItem, compact = false) => {
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
       if (item.isInternal) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+          return;
+        }
         e.preventDefault();
         onInternalNavigate(item.url);
       }
@@ -23,7 +28,7 @@ export function StandaloneHubView({
     return (
       <a
         key={item.id}
-        href={item.url}
+        href={item.isInternal ? buildHref(item.url) : item.url}
         onClick={handleClick}
         target={item.isInternal || item.url.startsWith('mailto:') ? undefined : '_blank'}
         rel={
@@ -73,7 +78,7 @@ export function StandaloneHubView({
 
       <nav
         className="hub-links-stack"
-        aria-label={`${config.title} — ${lang === 'fr' ? 'Liens principaux' : 'Primary links'}`}
+        aria-label={`${config.title} - ${lang === 'fr' ? 'Liens principaux' : 'Primary links'}`}
       >
         {config.primaryLinks.map((item) => renderHubLink(item))}
       </nav>

@@ -212,9 +212,9 @@ export function TopBarAudioMini({
         className="topbar-audio-track"
         onClick={onOpenMusic}
         title={
-          currentTrack.title.includes('—')
+          currentTrack.title.includes('-')
             ? currentTrack.title
-            : `Pocaille — ${currentTrack.title}`
+            : `Pocaille - ${currentTrack.title}`
         }
       >
         <span

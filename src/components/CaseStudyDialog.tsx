@@ -7,6 +7,7 @@ import { YouTubeFacade } from './YouTubeFacade';
 interface CaseStudyDialogProps {
   project: ProjectCaseStudy | null;
   lang: Lang;
+  buildHref?: (path: string) => string;
   onClose: () => void;
   onPrev?: () => void;
   onNext?: () => void;
@@ -17,6 +18,7 @@ interface CaseStudyDialogProps {
 export function CaseStudyDialog({
   project,
   lang,
+  buildHref,
   onClose,
   onPrev,
   onNext,
@@ -65,20 +67,58 @@ export function CaseStudyDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [project]);
 
+  const totalSlides = project
+    ? (project.galleryImages?.length ?? 0) +
+      (project.youtubeVideos && project.youtubeVideos.length > 0
+        ? project.youtubeVideos.length
+        : project.youtubeId
+          ? 1
+          : 0)
+    : 0;
+
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft' && onPrev) {
-        e.preventDefault();
-        onPrev();
-      } else if (e.key === 'ArrowRight' && onNext) {
-        e.preventDefault();
-        onNext();
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.tagName === 'VIDEO')
+      ) {
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        if (totalSlides > 1) {
+          e.preventDefault();
+          if (modalVideoPlaying) {
+            setModalVideoPlaying(false);
+            onVideoPlayChange(false);
+          }
+          setActiveGalleryIdx((prev) => (prev - 1 + totalSlides) % totalSlides);
+        } else if (onPrev) {
+          e.preventDefault();
+          onPrev();
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (totalSlides > 1) {
+          e.preventDefault();
+          if (modalVideoPlaying) {
+            setModalVideoPlaying(false);
+            onVideoPlayChange(false);
+          }
+          setActiveGalleryIdx((prev) => (prev + 1) % totalSlides);
+        } else if (onNext) {
+          e.preventDefault();
+          onNext();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [project, onPrev, onNext]);
+  }, [project, totalSlides, modalVideoPlaying, onVideoPlayChange, onPrev, onNext]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -153,7 +193,11 @@ export function CaseStudyDialog({
       {project && (
         <div className="case-dialog-inner">
           <header className="case-dialog-header">
-            <div className="case-dialog-meta" />
+            <div className="case-dialog-meta">
+              <h1 id={titleId} className="case-dialog-title">
+                {project.title[lang]}
+              </h1>
+            </div>
             <div className="case-win-controls">
               {onPrev && (
                 <button
@@ -192,13 +236,6 @@ export function CaseStudyDialog({
           </header>
 
           <div ref={bodyRef} className="case-dialog-body">
-            <h1 id={titleId} className="case-dialog-title">
-              {project.title[lang]}
-            </h1>
-            {project.venueOrContext[lang] && (
-              <p className="case-dialog-venue">{project.venueOrContext[lang]}</p>
-            )}
-
             <div className="case-dialog-media">
               {(() => {
                 type AlbumSlide =
@@ -206,6 +243,7 @@ export function CaseStudyDialog({
                   | {
                       kind: 'video';
                       youtubeId: string;
+                      videoUrl?: string;
                       provider?: 'youtube' | 'vimeo';
                       poster: string;
                       caption: { fr: string; en: string };
@@ -223,6 +261,7 @@ export function CaseStudyDialog({
                     videoSlides.push({
                       kind: 'video',
                       youtubeId: v.id,
+                      videoUrl: v.videoUrl,
                       provider: v.provider,
                       poster: v.poster,
                       caption: v.caption,
@@ -232,6 +271,7 @@ export function CaseStudyDialog({
                   videoSlides.push({
                     kind: 'video',
                     youtubeId: project.youtubeId,
+                    videoUrl: project.videoUrl,
                     poster:
                       project.youtubePoster ||
                       project.thumbnailImg ||
@@ -265,8 +305,8 @@ export function CaseStudyDialog({
                       aria-roledescription="carousel"
                       aria-label={
                         lang === 'fr'
-                          ? `Galerie — ${project.title.fr}`
-                          : `Gallery — ${project.title.en}`
+                          ? `Galerie - ${project.title.fr}`
+                          : `Gallery - ${project.title.en}`
                       }
                     >
                       <div
@@ -276,6 +316,7 @@ export function CaseStudyDialog({
                           <YouTubeFacade
                             key={`${project.id}-${current.provider ?? 'yt'}-${current.youtubeId}`}
                             youtubeId={current.youtubeId}
+                            videoUrl={current.videoUrl}
                             provider={current.provider}
                             title={current.caption[lang]}
                             localPoster={current.poster}
@@ -360,6 +401,7 @@ export function CaseStudyDialog({
                     <YouTubeFacade
                       key={project.id}
                       youtubeId={v.youtubeId}
+                      videoUrl={v.videoUrl}
                       provider={v.provider}
                       title={v.caption[lang]}
                       localPoster={v.poster}
@@ -411,6 +453,24 @@ export function CaseStudyDialog({
               })()}
             </div>
 
+            {project.audioTrack && (
+              <div className="case-audio-player">
+                <span className="case-audio-label">
+                  ♪ {project.audioTrack.title[lang]}
+                </span>
+                <audio
+                  key={project.audioTrack.src}
+                  src={project.audioTrack.src}
+                  controls
+                  preload="metadata"
+                  className="case-audio-el"
+                  onPlay={() => onVideoPlayChange(true)}
+                  onPause={() => onVideoPlayChange(false)}
+                  onEnded={() => onVideoPlayChange(false)}
+                />
+              </div>
+            )}
+
             <div className="case-spec-block">
               <p className="case-detail-copy">{project.detail[lang]}</p>
             </div>
@@ -445,7 +505,7 @@ export function CaseStudyDialog({
               <div className="case-dialog-actions">
                 {project.internalRoute && (
                   <a
-                    href={project.internalRoute}
+                    href={buildHref ? buildHref(project.internalRoute) : project.internalRoute}
                     className="btn-terminal btn-accent btn-sm"
                     onClick={(e) => {
                       if (

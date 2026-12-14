@@ -155,13 +155,6 @@ export function ShaderPusherView({
     }
   };
 
-  const scrollToMoreProjects = () => {
-    const target = document.getElementById('autres-outils-ia');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <div className="view-shaderpusher">
       <div className="sp-showcase-layout">
@@ -171,9 +164,6 @@ export function ShaderPusherView({
               <h1 id="main-heading" tabIndex={-1} className="section-title">
                 {sp.heading[lang]}
               </h1>
-              <span className="sp-status-pill" aria-label={sp.githubComingSoon[lang]}>
-                {sp.githubComingSoon[lang]}
-              </span>
             </div>
 
             <p className="sp-intro-copy">
@@ -288,16 +278,6 @@ export function ShaderPusherView({
           bgOverrideId={bgOverrideId}
           onToggleBgOverride={onToggleBgOverride}
         />
-
-        <div className="sp-scroll-cue-row">
-          <button
-            type="button"
-            className="sp-scroll-cue-btn"
-            onClick={scrollToMoreProjects}
-          >
-            {sp.scrollCue[lang]}
-          </button>
-        </div>
       </div>
 
       <section
@@ -309,7 +289,6 @@ export function ShaderPusherView({
           <h2 id="autres-outils-heading" className="section-title">
             {sp.moreProjectsHeading[lang]}
           </h2>
-          <p className="section-intro">{sp.moreProjectsIntro[lang]}</p>
         </header>
 
         <div className="ai-tools-list">
@@ -319,7 +298,6 @@ export function ShaderPusherView({
             const curIdx = total > 0 ? Math.min(toolAlbumIdx[project.id] ?? 0, total - 1) : 0;
             const curImg = total > 0 ? images[curIdx] : null;
             const hasMedia = Boolean(curImg || project.youtube);
-            const allowZoom = project.allowFullscreen !== false;
 
             return (
               <article
@@ -357,17 +335,36 @@ export function ShaderPusherView({
                       </div>
                     </div>
 
-                    <ul className="tool-tags-row" role="list">
-                      {project.tags[lang].map((tag) => (
-                        <li key={tag} className="tool-pill">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
+                    {project.tags[lang].length > 0 && (
+                      <ul className="tool-tags-row" role="list">
+                        {project.tags[lang].map((tag) => (
+                          <li key={tag} className="tool-pill">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     <p className="tool-project-copy is-hook">{project.hook[lang]}</p>
                     {project.description && (
                       <p className="tool-project-copy">{project.description[lang]}</p>
+                    )}
+                    {project.audioTrack && (
+                      <div className="case-audio-player tool-audio-player">
+                        <span className="case-audio-label">
+                          {project.audioTrack.title[lang]}
+                        </span>
+                        <audio
+                          key={project.audioTrack.src}
+                          src={project.audioTrack.src}
+                          controls
+                          preload="metadata"
+                          className="case-audio-el"
+                          onPlay={() => onVideoPlayChange?.(true)}
+                          onPause={() => onVideoPlayChange?.(false)}
+                          onEnded={() => onVideoPlayChange?.(false)}
+                        />
+                      </div>
                     )}
                   </div>
 
@@ -377,116 +374,58 @@ export function ShaderPusherView({
                       role="region"
                       aria-label={
                         lang === 'fr'
-                          ? `Galerie — ${project.title.fr}`
-                          : `Gallery — ${project.title.en}`
+                          ? `Galerie - ${project.title.fr}`
+                          : `Gallery - ${project.title.en}`
                       }
                     >
                       <div className="sp-album-stage tool-album-stage">
-                        {allowZoom ? (
-                          <button
-                            type="button"
-                            className="sp-album-zoom-btn"
-                            onClick={() =>
-                              setLightboxTarget({
-                                kind: 'tool',
-                                projectId: project.id,
-                              })
-                            }
-                            aria-label={
-                              lang === 'fr'
-                                ? `Agrandir : ${curImg.label.fr}`
-                                : `Expand: ${curImg.label.en}`
-                            }
-                          >
-                            <img
-                              key={curImg.src}
-                              src={curImg.src}
-                              alt={curImg.alt[lang]}
-                              width={curImg.width}
-                              height={curImg.height}
-                              loading="lazy"
-                              decoding="async"
-                              className="sp-album-main-img"
-                            />
-                          </button>
-                        ) : (
-                          <div className="sp-album-static-frame">
-                            <img
-                              key={curImg.src}
-                              src={curImg.src}
-                              alt={curImg.alt[lang]}
-                              width={curImg.width}
-                              height={curImg.height}
-                              loading="lazy"
-                              decoding="async"
-                              className="sp-album-main-img"
-                            />
-                          </div>
-                        )}
-                      </div>
-                      <div className="sp-album-bar">
-                        <span className="sp-album-title">{curImg.label[lang]}</span>
-                        <div className="sp-album-controls">
-                          <button
-                            type="button"
-                            className="sp-album-ctrl-btn"
-                            onClick={() => stepToolShot(project.id, total, -1)}
-                            aria-label={
-                              lang === 'fr' ? 'Image précédente' : 'Previous image'
-                            }
-                            title={
-                              lang === 'fr' ? 'Image précédente' : 'Previous image'
-                            }
-                          >
-                            ‹
-                          </button>
-                          <span className="sp-album-counter" aria-live="polite">
-                            {curIdx + 1} / {total}
-                          </span>
-                          <button
-                            type="button"
-                            className="sp-album-ctrl-btn"
-                            onClick={() => stepToolShot(project.id, total, 1)}
-                            aria-label={
-                              lang === 'fr' ? 'Image suivante' : 'Next image'
-                            }
-                            title={lang === 'fr' ? 'Image suivante' : 'Next image'}
-                          >
-                            ›
-                          </button>
-                          {allowZoom && (
-                            <button
-                              type="button"
-                              className="sp-album-ctrl-btn is-zoom"
-                              onClick={() =>
-                                setLightboxTarget({
-                                  kind: 'tool',
-                                  projectId: project.id,
-                                })
-                              }
-                              aria-label={
-                                lang === 'fr'
-                                  ? `Agrandir : ${curImg.label.fr}`
-                                  : `Expand: ${curImg.label.en}`
-                              }
-                              title={lang === 'fr' ? 'Agrandir' : 'Expand'}
-                            >
-                              <svg
-                                width="14"
-                                height="14"
-                                viewBox="0 0 16 16"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.6"
-                                strokeLinecap="square"
-                                aria-hidden="true"
-                              >
-                                <path d="M6 2.5H2.5V6M10 2.5h3.5V6M13.5 10v3.5H10M2.5 10v3.5H6" />
-                              </svg>
-                            </button>
-                          )}
+                        <div className="sp-album-static-frame">
+                          <img
+                            key={curImg.src}
+                            src={curImg.src}
+                            alt={curImg.alt[lang]}
+                            width={curImg.width}
+                            height={curImg.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="sp-album-main-img"
+                          />
                         </div>
                       </div>
+                      {total > 1 && (
+                        <div className="sp-album-bar">
+                          <span className="sp-album-title">{curImg.label[lang]}</span>
+                          <div className="sp-album-controls">
+                            <button
+                              type="button"
+                              className="sp-album-ctrl-btn"
+                              onClick={() => stepToolShot(project.id, total, -1)}
+                              aria-label={
+                                lang === 'fr' ? 'Image précédente' : 'Previous image'
+                              }
+                              title={
+                                lang === 'fr' ? 'Image précédente' : 'Previous image'
+                              }
+                            >
+                              ‹
+                            </button>
+                            <span className="sp-album-counter" aria-live="polite">
+                              {curIdx + 1} / {total}
+                            </span>
+                            <button
+                              type="button"
+                              className="sp-album-ctrl-btn"
+                              onClick={() => stepToolShot(project.id, total, 1)}
+                              aria-label={
+                                lang === 'fr' ? 'Image suivante' : 'Next image'
+                              }
+                              title={lang === 'fr' ? 'Image suivante' : 'Next image'}
+                            >
+                              ›
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -494,6 +433,7 @@ export function ShaderPusherView({
                     <div className="tool-video-wrap">
                       <YouTubeFacade
                         youtubeId={project.youtube.id}
+                        videoUrl={project.youtube.videoUrl}
                         title={project.youtube.caption[lang]}
                         localPoster={project.youtube.poster}
                         lang={lang}

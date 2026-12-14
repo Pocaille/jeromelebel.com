@@ -1,6 +1,7 @@
 node_modules/
 dist/
 qa/
+media/
 .DS_Store
 *.tsbuildinfo
 .env

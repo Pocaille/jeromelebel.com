@@ -1,47 +1,36 @@
-import { useState } from 'react';
 import { SITE_CONTENT, type Lang } from '../data/content';
-import { YouTubeFacade } from '../components/YouTubeFacade';
+import { HomeAutoplayVideo } from '../components/HomeAutoplayVideo';
 
 interface HomeViewProps {
   lang: Lang;
   onVideoPlayChange: (playing: boolean) => void;
+  onVideoSoundPlayChange?: (playingWithSound: boolean) => void;
 }
 
-export function HomeView({ lang, onVideoPlayChange }: HomeViewProps) {
-  const [heroPlaying, setHeroPlaying] = useState(false);
+export function HomeView({
+  lang,
+  onVideoPlayChange,
+  onVideoSoundPlayChange,
+}: HomeViewProps) {
   const c = SITE_CONTENT.home;
-
-  const handlePlayToggle = (playing: boolean) => {
-    setHeroPlaying(playing);
-    onVideoPlayChange(playing);
-  };
 
   return (
     <div className="view-home">
+      <h1 id="main-heading" tabIndex={-1} className="visually-hidden">
+        {c.demoVideo.title[lang]}
+      </h1>
       <div className="home-showcase">
         <div className="home-video-stage">
-          <YouTubeFacade
+          <HomeAutoplayVideo
+            videoUrl={c.demoVideo.videoUrl}
             youtubeId={c.demoVideo.youtubeId}
+            poster={c.demoVideo.localPoster}
             title={c.demoVideo.title[lang]}
-            localPoster={c.demoVideo.localPoster}
             lang={lang}
-            isPlaying={heroPlaying}
-            onPlayChange={handlePlayToggle}
-            priority
+            onPlayChange={onVideoPlayChange}
+            onSoundPlayChange={onVideoSoundPlayChange}
           />
         </div>
-
-        <h1 id="main-heading" tabIndex={-1} className="home-merged-line">
-          <span className="locked-block-stack">
-            <span className="locked-block-sizer" aria-hidden="true">
-              {c.summaryLine.fr}
-            </span>
-            <span className="locked-block-sizer" aria-hidden="true">
-              {c.summaryLine.en}
-            </span>
-            <span className="locked-block-live">{c.summaryLine[lang]}</span>
-          </span>
-        </h1>
       </div>
     </div>
   );

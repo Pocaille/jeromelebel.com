@@ -4,6 +4,12 @@ RewriteEngine On
 # Ne jamais toucher à /livre ni /stats
 RewriteRule ^(livre|stats)(/|$) - [L]
 
+# Laisser passer immédiatement la sous-requête interne ErrorDocument 404,
+# et retourner un vrai 404 si /404.html est appelé directement
+RewriteCond %{ENV:REDIRECT_STATUS} !^$
+RewriteRule ^404\.html$ - [L]
+RewriteRule ^404\.html$ - [R=404,L]
+
 # Forcer domaine canonique sans www et HTTPS (uniquement sur jeromelebel.com)
 RewriteCond %{HTTP_HOST} ^www\.jeromelebel\.com$ [NC]
 RewriteRule ^ https://jeromelebel.com%{REQUEST_URI} [R=301,L]
@@ -13,20 +19,40 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteCond %{HTTP_HOST} ^jeromelebel\.com$ [NC]
 RewriteRule ^ https://jeromelebel.com%{REQUEST_URI} [R=301,L]
 
+# Retourner un vrai 404 pour toute requête directe vers un index.html de sous-dossier (ex. /motion/igloofest/index.html)
+RewriteCond %{THE_REQUEST} \s+/[^\s?]*/index\.html(?:[\s?]|$) [NC]
+RewriteRule ^ - [R=404,L]
+
+# Rediriger en 301 les anciennes routes avec ?lang=en
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:en/)?shaderpusher/?$ https://jeromelebel.com/en/outils/ [R=301,L,NC,QSD]
+
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:en/)?motion/praesidium-inis/?$ https://jeromelebel.com/en/outils/#praesidium-inis [R=301,L,NC,NE,QSD]
+
+# Rediriger en 301 chaque URL ?lang=en vers son équivalent /en/ (en retirant la query string)
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:en/?)?(?:index\.html)?$ https://jeromelebel.com/en/ [R=301,L,NC,QSD]
+
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$) [NC]
+RewriteRule ^(?:en/)?([^/]+(?:/[^/]+)*)/?$ https://jeromelebel.com/en/$1/ [R=301,L,NC,QSD]
+
 # Rediriger /index.html vers / (éviter doublon canonique)
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ https://jeromelebel.com/ [R=301,L]
 
-# Rediriger l'ancienne route /shaderpusher et /motion/praesidium-inis vers /outils/
+# Rediriger les anciennes routes /shaderpusher et /motion/praesidium-inis vers /outils/ (FR et EN)
 RewriteRule ^shaderpusher/?$ https://jeromelebel.com/outils/ [R=301,L,NC]
+RewriteRule ^en/shaderpusher/?$ https://jeromelebel.com/en/outils/ [R=301,L,NC]
 RewriteRule ^motion/praesidium-inis/?$ https://jeromelebel.com/outils/#praesidium-inis [R=301,L,NC,NE]
+RewriteRule ^en/motion/praesidium-inis/?$ https://jeromelebel.com/en/outils/#praesidium-inis [R=301,L,NC,NE]
 
 # Servir les fichiers et dossiers existants normalement
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Vrai code 404 pour toute URL inexistante (les 44 routes valides sont toutes prérendues)
+# Vrai code 404 pour toute URL inexistante (les 88 routes FR + /en/ sont toutes prérendues)
 ErrorDocument 404 /404.html
 
 # Compression Gzip pour les fichiers texte (vitesse & Core Web Vitals)

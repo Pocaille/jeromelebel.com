@@ -7,15 +7,16 @@ Ce fichier documente le miroir éditable de tout le contenu de `jeromelebel.com`
 - **Page mère (Hub)** : `jeromelebel.com — Miroir du site`
   - Page ID : `432218ad-613f-8112-b897-efcc078abb7e`
   - URL : https://app.notion.com/p/432218ad613f8112b897efcc078abb7e?pvs=204
-- **Base de données inline** : `Fiches Projets & Outils (Motion · Design · Musique · Outils & IA)` (39 fiches)
+- **Base de données inline** : `Fiches Projets & Outils (Motion · Design · Musique · Outils & labo)` (39 fiches)
   - Database URL : https://app.notion.com/p/432218ad613f812695f5ed0b7c86838a
   - Data source ID : `432218ad-613f-812d-b25a-000b97c1312e` (`collection://432218ad-613f-812d-b25a-000b97c1312e`)
-  - Colonnes : `Nom`, `Section` (`Motion`, `Design`, `Musique`, `Outils & IA`), `Ordre`, `Statut` (`En ligne`, `À réviser`, `Modifié — à synchroniser`, `Brouillon`), `Année`, `Slug` (correspond exactement à `id` dans `src/data/projects.ts` ou `src/data/aiTools.ts`), `Notes`.
+  - Colonnes : `Nom`, `Section` (`Motion`, `Design`, `Musique`, `Outils & labo`), `Ordre`, `Statut` (`En ligne`, `À réviser`, `Modifié — à synchroniser`, `Brouillon`), `Année`, `Slug` (correspond exactement à `id` dans `src/data/projects.ts` ou `src/data/aiTools.ts`), `Notes`.
 - **Sous-pages globales** :
   - `Accueil & Navigation (FR / EN)` — `432218ad-613f-81bb-b67f-cb55d6dfb840` → `src/data/content.ts`
   - `Profil, Bio, Affiliations & Contact (FR / EN)` — `432218ad-613f-8132-9cda-fcad28fdc005` → `src/data/content.ts`, `src/data/links.ts`, `src/views/ProfilView.tsx`
-  - `Outils & IA — Intro & ShaderPusher (FR / EN)` — `432218ad-613f-8153-ba45-c6016a5c2d33` → `src/data/content.ts`, `src/views/ShaderPusherView.tsx`
+  - `Outils & labo — Intro & ShaderPusher (FR / EN)` — `432218ad-613f-8153-ba45-c6016a5c2d33` → `src/data/content.ts`, `src/views/ShaderPusherView.tsx`
   - `Lecteur Best Of Pocaille (Tracks)` — `432218ad-613f-819d-a59d-ed95a36b7468` → `src/data/bestOfTracks.ts`
+  - `Pages autonomes — /ravedenuit & /pocaille (FR / EN)` — `435218ad-613f-816d-86e5-cfc796c6bc04` → `src/data/links.ts`
   - `Boîte à commentaires & changements globaux` — `432218ad-613f-81fb-b525-e953dda24fd5`
 
 ## Protocole de synchronisation (règle stricte pour Gemini / Antigravity)

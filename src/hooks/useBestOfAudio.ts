@@ -21,8 +21,9 @@ export interface AudioBeatMetrics {
   barPhase: number;  // 0..1 exact phase within current 4-beat bar
   phrase: number;    // 0..1 exact phase within 8-bar phrase (32 beats)
   bpm: number;       // active BPM from Rekordbox beatgrid
-  beatInBar: 1 | 2 | 3 | 4; // 1..4 count inside bar (honors future fourCountAnchors)
+  beatInBar: 1 | 2 | 3 | 4; // 1..4 count inside bar (uses the current fourCountAnchors)
   barIndex: number;         // monotonic 4-beat bar index
+  buildup?: number; // normalized approach to the next kick return
   activeCue: TrackCueKind | null; // latest crossed TrackCuePoint kind
   cueImpulse: number;       // 1->0 exponential decay on cue hit (~1.2s)
   cueMoveHint: string | null; // optional moveHint from active TrackCuePoint
@@ -100,61 +101,38 @@ function sampleBeatGrid(
   isDownbeat: boolean;
 } {
   let bpm = fallbackBpm > 0 ? fallbackBpm : 120;
-  let beatPhase = 0;
-  let barBeat = 0;
-  let barIndex = 0;
-  let phrase = 0;
-
-  if (!grid.length) {
-    const beats = Math.max(0, tSec) * (bpm / 60);
-    const beatNum = Math.floor(beats);
-    beatPhase = beats - beatNum;
-    barBeat = beatNum % 4;
-    barIndex = Math.floor(beatNum / 4);
-    const phraseBeat = beatNum % 32;
-    phrase = (phraseBeat + beatPhase) / 32;
-  } else {
-    let lo = 0;
-    let hi = grid.length - 1;
-    let idx = 0;
-    if (tSec >= grid[0][0]) {
-      while (lo <= hi) {
-        const mid = (lo + hi) >> 1;
-        if (grid[mid][0] <= tSec) {
-          idx = mid;
-          lo = mid + 1;
-        } else {
-          hi = mid - 1;
-        }
-      }
+  // Integrate segment durations instead of resetting the count at each TEMPO.
+  let beats = tSec * bpm / 60;
+  if (grid.length) {
+    let start = grid[0][0];
+    let accumulated = grid[0][2] - 1;
+    bpm = grid[0][1] || bpm;
+    for (let i = 1; i < grid.length && grid[i][0] <= tSec; i++) {
+      accumulated += Math.round((grid[i][0] - start) * bpm / 60);
+      start = grid[i][0];
+      bpm = grid[i][1] || bpm;
     }
-
-    const [inizio, bpmRaw, battito] = grid[idx];
-    bpm = bpmRaw > 0 ? bpmRaw : fallbackBpm || 120;
-    const beatsFromMarker = (tSec - inizio) * (bpm / 60);
-    const beatNum = Math.floor(beatsFromMarker);
-    beatPhase = ((beatsFromMarker - beatNum) + 1) % 1;
-    const totalBeat = battito - 1 + beatNum;
-    barBeat = ((totalBeat % 4) + 4) % 4;
-    barIndex = Math.max(0, Math.floor(totalBeat / 4));
-    const phraseBeat = ((totalBeat % 32) + 32) % 32;
-    phrase = (phraseBeat + beatPhase) / 32;
+    beats = accumulated + (tSec - start) * bpm / 60;
   }
-
-  // Optional 4-count override anchors (user-curated downbeat timestamps)
-  if (fourCountAnchors && fourCountAnchors.length > 0 && tSec >= fourCountAnchors[0]) {
-    let anchorIdx = 0;
-    for (let i = 0; i < fourCountAnchors.length; i++) {
-      if (fourCountAnchors[i] <= tSec) anchorIdx = i;
-      else break;
+  if (fourCountAnchors?.length) {
+    const bars = fourCountAnchors;
+    let lo = 0, hi = bars.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (bars[mid] <= tSec) lo = mid + 1;
+      else hi = mid;
     }
-    const beatsSinceAnchor = Math.max(0, (tSec - fourCountAnchors[anchorIdx]) * (bpm / 60));
-    const bNum = Math.floor(beatsSinceAnchor);
-    beatPhase = beatsSinceAnchor - bNum;
-    barBeat = bNum % 4;
-    barIndex = anchorIdx * 8 + Math.floor(bNum / 4);
-    phrase = ((bNum % 32) + beatPhase) / 32;
+    const i = Math.max(0, lo - 1);
+    const length = i + 1 < bars.length ? bars[i+1] - bars[i] : 240 / bpm;
+    // Reserve bar zero for a partial pickup. Anchors are measures, not phrases.
+    const pickup = (grid[0]?.[2] ?? 1) === 1 ? 0 : 1;
+    beats = (i + pickup) * 4 + (tSec - bars[i]) * 4 / length;
   }
+  const whole = Math.floor(beats);
+  const beatPhase = beats - whole;
+  const barBeat = ((whole % 4) + 4) % 4;
+  const barIndex = Math.max(0, Math.floor(beats / 4));
+  const phrase = (((beats % 32) + 32) % 32) / 32;
 
   const beatInBar = (barBeat + 1) as 1 | 2 | 3 | 4;
   return {
@@ -172,7 +150,7 @@ function isInManualBreak(track: BestOfTrack, tSec: number): boolean {
   if (!track.breaks || track.breaks.length === 0) return false;
   for (let i = 0; i < track.breaks.length; i++) {
     const [start, end] = track.breaks[i];
-    if (tSec >= start && tSec <= end) return true;
+    if (tSec >= start && tSec < end) return true;
   }
   return false;
 }
@@ -187,6 +165,7 @@ export interface BestOfAudioController {
   duration: number;
   playTrack: (index: number) => void;
   togglePlay: () => void;
+  pause: () => void;
   nextTrack: () => void;
   prevTrack: () => void;
   seek: (seconds: number) => void;
@@ -249,6 +228,7 @@ export function useBestOfAudio(): BestOfAudioController {
     beatEnvelope: 0,
     downbeatEnvelope: 0,
     lastCueIdx: -1,
+    resync: true,
     cueImpulse: 0,
     activeCue: null as TrackCueKind | null,
     cueMoveHint: null as string | null,
@@ -278,6 +258,17 @@ export function useBestOfAudio(): BestOfAudioController {
 
   trackIndexRef.current = trackIndex;
   isPlayingRef.current = isPlaying;
+
+  const resetTimeline = useCallback(() => {
+    const m = metricsRef.current;
+    m.resync = true;
+    m.lastStepMs = m.lowEnergySec = m.dropEnv = m.breakSmooth = m.cueImpulse = 0;
+    m.inBreak = m.prevManualBreak = false;
+    m.lastCueIdx = -1;
+    m.activeCue = m.cueMoveHint = null;
+    m.out.cueImpulse = m.out.buildup = m.out.drop = m.out.breakAmt = 0;
+    m.out.activeCue = m.out.cueMoveHint = null;
+  }, []);
 
   const ensureAudioGraph = useCallback(() => {
     if (typeof window === 'undefined') return null;
@@ -310,12 +301,7 @@ export function useBestOfAudio(): BestOfAudioController {
         // Keep u_awake alive across automatic track transitions (~1.5s grace),
         // but reset break detection so a quiet outro never triggers a false drop on the next track
         transitionGraceUntilRef.current = performance.now() + 1500;
-        metricsRef.current.inBreak = false;
-        metricsRef.current.lowEnergySec = 0;
-        metricsRef.current.prevManualBreak = false;
-        metricsRef.current.lastCueIdx = -1;
-        metricsRef.current.activeCue = null;
-        metricsRef.current.cueMoveHint = null;
+        resetTimeline();
         const nextIdx = (trackIndexRef.current + 1) % BEST_OF_TRACKS.length;
         trackIndexRef.current = nextIdx;
         setTrackIndex(nextIdx);
@@ -359,7 +345,7 @@ export function useBestOfAudio(): BestOfAudioController {
     }
 
     return audioRef.current;
-  }, []);
+  }, [resetTimeline]);
 
   useEffect(() => {
     return () => {
@@ -392,12 +378,7 @@ export function useBestOfAudio(): BestOfAudioController {
       setHasStarted(true);
 
       if (!sameSrc) {
-        metricsRef.current.inBreak = false;
-        metricsRef.current.lowEnergySec = 0;
-        metricsRef.current.prevManualBreak = false;
-        metricsRef.current.lastCueIdx = -1;
-        metricsRef.current.activeCue = null;
-        metricsRef.current.cueMoveHint = null;
+        resetTimeline();
         setCurrentTime(0);
         setDuration(0);
         audio.src = nextTrack.src;
@@ -407,8 +388,20 @@ export function useBestOfAudio(): BestOfAudioController {
         transitionGraceUntilRef.current = 0;
       });
     },
-    [ensureAudioGraph]
+    [ensureAudioGraph, resetTimeline]
   );
+
+  const pause = useCallback(() => {
+    transitionGraceUntilRef.current = 0;
+    if (simRef.current.enabled) {
+      simRef.current.running = false;
+      setIsPlaying(false);
+    }
+    const audio = audioRef.current;
+    if (audio && !audio.paused) {
+      audio.pause();
+    }
+  }, []);
 
   const togglePlay = useCallback(() => {
     const audio = ensureAudioGraph();
@@ -430,6 +423,7 @@ export function useBestOfAudio(): BestOfAudioController {
   const prevTrack = useCallback(() => {
     const audio = audioRef.current;
     if (audio && audio.currentTime > 3) {
+      resetTimeline();
       audio.currentTime = 0;
       setCurrentTime(0);
       return;
@@ -437,15 +431,16 @@ export function useBestOfAudio(): BestOfAudioController {
     playTrack(
       (trackIndexRef.current - 1 + BEST_OF_TRACKS.length) % BEST_OF_TRACKS.length
     );
-  }, [playTrack]);
+  }, [playTrack, resetTimeline]);
 
   const seek = useCallback((seconds: number) => {
     const audio = audioRef.current;
     if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
     const clamped = Math.max(0, Math.min(audio.duration, seconds));
+    resetTimeline();
     audio.currentTime = clamped;
     setCurrentTime(clamped);
-  }, []);
+  }, [resetTimeline]);
 
   const getBeatMetrics = useCallback((): AudioBeatMetrics => {
     const m = metricsRef.current;
@@ -461,6 +456,7 @@ export function useBestOfAudio(): BestOfAudioController {
         : 1 / 60;
     m.lastStepMs = now;
 
+    m.out.buildup = 0;
     // Dev-only synthetic 124 BPM beat/break/drop simulator (?audiosim=1)
     if (import.meta.env.DEV && simRef.current.enabled) {
       const sim = simRef.current;
@@ -517,7 +513,7 @@ export function useBestOfAudio(): BestOfAudioController {
         : clamp01(0.28 + Math.exp(-hihatPhase * 6.5) * 0.55);
 
       const awakeVal = sim.awake !== null ? clamp01(sim.awake) : autoAwake;
-      m.out.playing = awakeVal > 0.001;
+      m.out.playing = sim.awake !== null ? awakeVal > 0.05 : sim.running;
       m.out.awake = awakeVal;
       m.out.groove = sim.groove !== null ? clamp01(sim.groove) : m.grooveSmooth;
       m.out.breakAmt = sim.breakAmt !== null ? clamp01(sim.breakAmt) : m.breakSmooth;
@@ -677,7 +673,7 @@ export function useBestOfAudio(): BestOfAudioController {
     );
     const energyRaw = clamp01(bassRaw * 0.72 + midRaw * 0.28);
 
-    // Optional cue tracking for future user-authored TrackCuePoints
+    // Seek to the current section without firing skipped cues.
     if (track.cues && track.cues.length > 0) {
       let cueIdx = -1;
       for (let i = 0; i < track.cues.length; i++) {
@@ -688,13 +684,20 @@ export function useBestOfAudio(): BestOfAudioController {
         const cue = track.cues[cueIdx];
         m.activeCue = cue.kind;
         m.cueMoveHint = cue.moveHint ?? null;
-        m.cueImpulse = 1.0;
+        if (!m.resync && syncTime - cue.timeSec < 0.3) {
+          m.cueImpulse = 1;
+          if (cue.kind === 'drop' || cue.kind === 'climax') m.dropEnv = 1;
+        }
       } else if (cueIdx < m.lastCueIdx) {
         // User sought backward
         m.activeCue = cueIdx >= 0 ? track.cues[cueIdx].kind : null;
         m.cueMoveHint = cueIdx >= 0 ? (track.cues[cueIdx].moveHint ?? null) : null;
       }
       m.lastCueIdx = cueIdx;
+      const current = track.cues[cueIdx], next = track.cues[cueIdx+1];
+      if (current?.kind === 'buildup' && next) {
+        m.out.buildup = smoothstep01((syncTime-current.timeSec) / Math.max(.001, next.timeSec-current.timeSec));
+      }
     } else {
       m.activeCue = m.inBreak ? 'break' : m.dropEnv > 0.35 ? 'drop' : 'groove';
       m.cueMoveHint = null;
@@ -703,7 +706,7 @@ export function useBestOfAudio(): BestOfAudioController {
     if (m.cueImpulse < 0.002) m.cueImpulse = 0;
 
     // Groove (~2s smoothed energy), fast (~0.25s) & slow (~10s) break envelopes
-    m.grooveSmooth = expFollow(m.grooveSmooth, energyRaw, dt, 2.0);
+    m.grooveSmooth = expFollow(m.grooveSmooth, clamp01(energyRaw + .16 * m.out.buildup), dt, 2.0);
     m.energyFast = expFollow(m.energyFast, energyRaw, dt, 0.25);
     m.energySlow = expFollow(m.energySlow, energyRaw, dt, 10.0);
 
@@ -712,7 +715,7 @@ export function useBestOfAudio(): BestOfAudioController {
     let targetBreak = 0;
     if (hasManualBreaks) {
       const inManual = isInManualBreak(track, syncTime);
-      if (m.prevManualBreak && !inManual && m.breakSmooth > 0.3) {
+      if (!m.resync && m.prevManualBreak && !inManual && m.breakSmooth > 0.3) {
         m.dropEnv = 1.0;
       }
       m.prevManualBreak = inManual;
@@ -743,6 +746,10 @@ export function useBestOfAudio(): BestOfAudioController {
       targetBreak = m.inBreak ? 1 : 0;
     }
 
+    if (m.resync) {
+      m.breakSmooth = targetBreak;
+      m.resync = false;
+    }
     // Break smoothing: ~1.2s rise (tau ~0.55s), ~0.15s fast release (tau ~0.065s)
     m.breakSmooth = expFollow(
       m.breakSmooth,
@@ -840,6 +847,7 @@ export function useBestOfAudio(): BestOfAudioController {
     duration,
     playTrack,
     togglePlay,
+    pause,
     nextTrack,
     prevTrack,
     seek,

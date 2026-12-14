@@ -15,34 +15,69 @@ import {
   type BuddySnapshot,
   JeromeChoreographer,
 } from '../buddy/choreography';
+import { BUDDY_REMOTE_EVENT } from '../buddy/remoteMoves';
 
 interface JeromeBuddyOverlayProps {
   route: MainViewId;
   lang: Lang;
   activeShader: ShaderDefinition;
   audio: BestOfAudioController;
-  isSleepingRequested?: boolean;
-  onSleepChange?: (sleeping: boolean) => void;
+  videoPlaying?: boolean;
+  homeSecondLoop?: boolean;
+  onHomeAvatarSoundClick?: () => void;
+  onNavigateToMusic?: () => void;
+  onNavigateToProfil?: () => void;
 }
 
-const GLB_URL = '/assets/models/jerome-biped.glb';
+function disposeModel(model: THREE.Object3D) {
+  const textures = new Set<THREE.Texture>();
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  model.traverse(obj => {
+    if (!(obj instanceof THREE.Mesh)) return;
+    if (obj instanceof THREE.SkinnedMesh) obj.skeleton.dispose();
+    geometries.add(obj.geometry);
+    for (const mat of Array.isArray(obj.material) ? obj.material : [obj.material]) materials.add(mat);
+  });
+  for (const mat of materials) {
+    for (const value of Object.values(mat)) if (value instanceof THREE.Texture) textures.add(value);
+    mat.dispose();
+  }
+  for (const tex of textures) {
+    tex.dispose();
+    if (typeof ImageBitmap !== 'undefined' && tex.image instanceof ImageBitmap) tex.image.close();
+  }
+  for (const geo of geometries) geo.dispose();
+}
 
 export default function JeromeBuddyOverlay({
   route,
   lang,
   activeShader,
   audio,
-  isSleepingRequested = false,
-  onSleepChange,
+  videoPlaying = false,
+  homeSecondLoop = false,
+  onHomeAvatarSoundClick,
+  onNavigateToMusic,
+  onNavigateToProfil,
 }: JeromeBuddyOverlayProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const handleGroupRef = useRef<HTMLDivElement | null>(null);
-  const handleRef = useRef<HTMLButtonElement | null>(null);
 
   const routeRef = useRef<MainViewId>(route);
   const audioRef = useRef<BestOfAudioController>(audio);
   const shaderRef = useRef<ShaderDefinition>(activeShader);
-  const sleepReqRef = useRef<boolean>(isSleepingRequested);
+  const homeSecondLoopRef = useRef<boolean>(homeSecondLoop);
+  const onHomeSoundRef = useRef<(() => void) | undefined>(onHomeAvatarSoundClick);
+  const onNavigateToMusicRef = useRef<(() => void) | undefined>(onNavigateToMusic);
+  const onNavigateToProfilRef = useRef<(() => void) | undefined>(onNavigateToProfil);
+  const quietRef = useRef(videoPlaying);
+  quietRef.current = videoPlaying;
+  const dragRef = useRef<{ id: number; x: number; y: number; active: boolean } | null>(null);
+  const suppressClick = useRef(false);
+  const [peek, setPeek] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const homeTriggeredRef = useRef<boolean>(false);
   const projRef = useRef<ViewportProjection>(
     computeViewportProjection(
       typeof window !== 'undefined' ? window.innerWidth : 1280,
@@ -57,33 +92,71 @@ export default function JeromeBuddyOverlay({
   const propsRef = useRef<ReturnType<typeof buildBuddyProps> | null>(null);
 
   const [ready, setReady] = useState(false);
-  const [dragging, setDragging] = useState(false);
   const [buddyVisible, setBuddyVisible] = useState(false);
+  const [clickable, setClickable] = useState(false);
   const [liveStatus, setLiveStatus] = useState('');
 
   routeRef.current = route;
   audioRef.current = audio;
   shaderRef.current = activeShader;
-  sleepReqRef.current = isSleepingRequested;
+  homeSecondLoopRef.current = homeSecondLoop;
+  onHomeSoundRef.current = onHomeAvatarSoundClick;
+  onNavigateToMusicRef.current = onNavigateToMusic;
+  onNavigateToProfilRef.current = onNavigateToProfil;
+
+  useEffect(() => {
+    const onScroll = () => choreoRef.current?.onScroll(projRef.current);
+    let soundChosen = false;
+    const onSoundChoice = (event: MouseEvent) => {
+      if (event.isTrusted && event.target instanceof Element && event.target.closest('[data-home-sound-btn]')) soundChosen = true;
+    };
+    const loop = (e: Event) => {
+      if (route !== 'home' || homeTriggeredRef.current || audioRef.current.getBeatMetrics().playing ||
+        !(e.target instanceof HTMLVideoElement) || !e.target.closest('.home-video-stage') ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.querySelector('dialog[open]')) return;
+      const video = e.target;
+      if (!choreoRef.current || !video.muted || soundChosen) return;
+      homeTriggeredRef.current = true;
+      choreoRef.current.triggerHomeSoundClick(projRef.current, () => {
+        if (soundChosen || !video.muted || video.paused || !video.isConnected ||
+          audioRef.current.getBeatMetrics().playing || document.querySelector('dialog[open]')) return;
+        if (onHomeSoundRef.current) onHomeSoundRef.current();
+        else video.closest('.home-video-stage')?.querySelector<HTMLButtonElement>('[data-home-sound-btn].is-muted')?.click();
+      });
+    };
+    document.addEventListener('scroll', onScroll, true);
+    document.addEventListener('ended', loop, true);
+    document.addEventListener('click', onSoundChoice, true);
+    return () => {
+      document.removeEventListener('scroll', onScroll, true);
+      document.removeEventListener('ended', loop, true);
+      document.removeEventListener('click', onSoundChoice, true);
+    };
+  }, [route]);
 
   // React to route transitions without recreating WebGLRenderer
   useEffect(() => {
     const choreo = choreoRef.current;
+    if (route !== 'home') {
+      homeTriggeredRef.current = false;
+    }
     if (!choreo) return;
     const m = audioRef.current.getBeatMetrics();
-    choreo.setRoute(route, projRef.current, m.playing || m.awake > 0.08);
+    choreo.setRoute(route, projRef.current, m.playing);
   }, [route]);
 
-  // React to sleep / wake toggles
+  // Trigger avatar entrance on 2nd loop of home video to click Sound ON & dance
   useEffect(() => {
-    const choreo = choreoRef.current;
-    if (!choreo) return;
-    if (isSleepingRequested) {
-      choreo.sendToSleepBehindCorner(projRef.current);
-    } else if (choreo.mode === 'SLEEPING') {
-      choreo.wakeFromSleep(projRef.current);
+    if (!homeSecondLoop || reduced) {
+      return;
     }
-  }, [isSleepingRequested]);
+    const choreo = choreoRef.current;
+    if (!choreo || homeTriggeredRef.current || route !== 'home') return;
+    homeTriggeredRef.current = true;
+    choreo.triggerHomeSoundClick(projRef.current, () => {
+      onHomeSoundRef.current?.();
+    });
+  }, [homeSecondLoop, route, reduced]);
 
   // Harmonize key/rim/hemisphere lights + GLSL rim uniform with active shader theme
   useEffect(() => {
@@ -112,8 +185,16 @@ export default function JeromeBuddyOverlay({
     const onMove = (e: PointerEvent) => {
       choreoRef.current?.setPointerLookPx(e.clientX, e.clientY, projRef.current);
     };
+    const onRemote = (e: Event) => {
+      const detail = (e as CustomEvent<{ moveId: string | null }>).detail;
+      choreoRef.current?.triggerRemoteMove(detail?.moveId ?? null, projRef.current);
+    };
     window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
+    window.addEventListener(BUDDY_REMOTE_EVENT, onRemote);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener(BUDDY_REMOTE_EVENT, onRemote);
+    };
   }, []);
 
   // Main Three.js + GLTF + Choreography loop
@@ -124,12 +205,15 @@ export default function JeromeBuddyOverlay({
     let disposed = false;
     let rafId = 0;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: window.innerWidth <= 700 ? 'low-power' : 'default',
+      });
+    } catch { return; }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -177,10 +261,12 @@ export default function JeromeBuddyOverlay({
     propsRef.current = propsRig;
     scene.add(propsRig.group);
 
+    let scale = 1;
+    let cost = 0, samples = 0;
     const syncSize = () => {
       const proj = computeViewportProjection(window.innerWidth, window.innerHeight);
       projRef.current = proj;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, proj.isMobile ? 1.4 : 1.8) * scale);
       renderer.setSize(proj.widthPx, proj.heightPx, false);
       camera.aspect = proj.widthPx / proj.heightPx;
       camera.position.z = proj.cameraZ;
@@ -191,27 +277,37 @@ export default function JeromeBuddyOverlay({
 
     const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = reducedMotionMQ.matches;
+    setReduced(reducedMotion);
     const onRMChange = (e: MediaQueryListEvent) => {
       reducedMotion = e.matches;
+      setReduced(e.matches);
     };
     reducedMotionMQ.addEventListener('change', onRMChange);
 
     const snapshot: BuddySnapshot = {
       visible: false,
-      mode: 'BORED_IDLE',
+      clickable: false,
+      mode: 'WAIT_ENTRANCE',
       screenX: -999,
       screenY: -999,
-      widthPx: 88,
+      widthPx: 92,
       heightPx: 190,
-      isDragging: false,
-      isSleeping: false,
     };
 
     const loader = new GLTFLoader();
+    let resume: (() => void) | undefined;
+    const visibility = () => {
+      window.cancelAnimationFrame(rafId);
+      if (!document.hidden) resume?.();
+      else { dragRef.current = null; choreoRef.current?.drag.release(); }
+    };
+    document.addEventListener('visibilitychange', visibility);
+    const hd = !initialProj.isMobile && navigator.hardwareConcurrency >= 8 && window.devicePixelRatio > 1;
+    const GLB_URL = '/assets/models/jerome-' + (hd ? 'hd' : 'biped') + '.glb';
     loader.load(
       GLB_URL,
       (gltf) => {
-        if (disposed) return;
+        if (disposed) { disposeModel(gltf.scene); return; }
         const rig = setupJeromeRig(
           gltf.scene,
           gltf.animations || [],
@@ -228,18 +324,30 @@ export default function JeromeBuddyOverlay({
         choreo.initializeAtRoute(
           routeRef.current,
           projRef.current,
-          m.playing || m.awake > 0.08
+          m.playing
         );
-        if (sleepReqRef.current) {
-          choreo.sendToSleepBehindCorner(projRef.current);
+        if (
+          !reducedMotion && homeSecondLoopRef.current &&
+          routeRef.current === 'home' &&
+          !homeTriggeredRef.current
+        ) {
+          homeTriggeredRef.current = true;
+          choreo.triggerHomeSoundClick(projRef.current, () => {
+            onHomeSoundRef.current?.();
+          });
         }
         setReady(true);
 
         let lastMs = performance.now();
         let prevVis = false;
+        let prevClick = false;
+        let prevPeek = false;
         const tick = (nowMs: number) => {
-          if (disposed) return;
+          if (disposed || document.hidden) return;
           rafId = window.requestAnimationFrame(tick);
+          const fps = reducedMotion ? 12 : !prevVis ? 20 : projRef.current.isMobile || quietRef.current ? 30 : 60;
+          if (nowMs - lastMs < 1000 / fps - 1.2) return;
+          const start = performance.now();
 
           const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastMs) / 1000));
           lastMs = nowMs;
@@ -255,15 +363,29 @@ export default function JeromeBuddyOverlay({
             modalOpen,
             snapshot
           );
+          const isPeek = snapshot.mode === 'HOME_CORNER_PEEK';
+          if (prevPeek !== isPeek) {
+            prevPeek = isPeek;
+            setPeek(isPeek);
+          }
+          if (modalOpen) {
+            choreo.drag.release();
+            dragRef.current = null;
+          }
+          canvas.dataset.mode = snapshot.mode;
 
           if (snapshot.visible !== prevVis) {
             prevVis = snapshot.visible;
             setBuddyVisible(snapshot.visible);
           }
+          if (snapshot.clickable !== prevClick) {
+            prevClick = snapshot.clickable;
+            setClickable(snapshot.clickable);
+          }
 
           const groupEl = handleGroupRef.current;
           if (groupEl) {
-            if (snapshot.visible) {
+            if (snapshot.visible && snapshot.clickable) {
               groupEl.style.transform = `translate3d(${Math.round(snapshot.screenX)}px, ${Math.round(snapshot.screenY)}px, 0)`;
               groupEl.style.width = `${snapshot.widthPx}px`;
               groupEl.style.height = `${snapshot.heightPx}px`;
@@ -274,11 +396,20 @@ export default function JeromeBuddyOverlay({
 
           if (snapshot.visible) {
             renderer.render(scene, camera);
-          } else {
+            cost += performance.now() - start;
+            if (++samples === 90) {
+              const mean = cost / samples;
+              const next = mean > 14 ? Math.max(.65, scale - .15) : mean < 5 ? Math.min(1, scale + .05) : scale;
+              if (next !== scale) { scale = next; syncSize(); }
+              samples = cost = 0;
+            }
+          } else if (canvas.dataset.drawn === 'yes') {
             renderer.clear();
           }
+          canvas.dataset.drawn = snapshot.visible ? 'yes' : 'no';
         };
-        rafId = window.requestAnimationFrame(tick);
+        resume = () => { lastMs = performance.now(); rafId = window.requestAnimationFrame(tick); };
+        if (!document.hidden) resume();
       },
       undefined,
       () => {
@@ -291,20 +422,9 @@ export default function JeromeBuddyOverlay({
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', syncSize);
       reducedMotionMQ.removeEventListener('change', onRMChange);
-      if (rigRef.current) {
-        rigRef.current.root.traverse((obj) => {
-          const mesh = obj as THREE.Mesh;
-          if (mesh.geometry) mesh.geometry.dispose();
-          const mats = Array.isArray(mesh.material)
-            ? mesh.material
-            : mesh.material
-              ? [mesh.material]
-              : [];
-          for (const mat of mats) {
-            mat.dispose();
-          }
-        });
-      }
+      document.removeEventListener('visibilitychange', visibility);
+      choreoRef.current?.dispose();
+      if (rigRef.current) disposeModel(rigRef.current.root);
       propsRig.dispose();
       occluder.dispose();
       renderer.dispose();
@@ -314,107 +434,44 @@ export default function JeromeBuddyOverlay({
     };
   }, []);
 
-  // Pointer drag state via setPointerCapture (Modern Web Guidance `drag`)
-  const dragSessionRef = useRef<{
-    pointerId: number;
-    startX: number;
-    startY: number;
-    moved: boolean;
-  } | null>(null);
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const control = (e.target as HTMLElement).closest('button');
-    if (e.button !== 0 || (control && control !== handleRef.current)) return;
-    const choreo = choreoRef.current;
-    if (!choreo) return;
-
-    dragSessionRef.current = {
-      pointerId: e.pointerId,
-      startX: e.clientX,
-      startY: e.clientY,
-      moved: false,
-    };
-    handleRef.current?.setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const ses = dragSessionRef.current;
-    if (!ses || ses.pointerId !== e.pointerId) return;
-    if (!handleRef.current?.hasPointerCapture(e.pointerId)) return;
-
-    const choreo = choreoRef.current;
-    if (!choreo) return;
-
-    if (!ses.moved) {
-      const dist = Math.hypot(e.clientX - ses.startX, e.clientY - ses.startY);
-      if (dist >= 5) {
-        ses.moved = true;
-        setDragging(true);
-        choreo.onPointerGrabStart(e.clientX, e.clientY, projRef.current);
-      }
+  const handleSingleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (!clickable || document.querySelector('dialog[open]')) return;
+    if (suppressClick.current && event.detail > 0) {
+      suppressClick.current = false;
+      return;
     }
-    if (ses.moved) {
-      choreo.onPointerDragMove(e.clientX, e.clientY, projRef.current);
+    const action = choreoRef.current?.tap(performance.now() / 1000, audioRef.current.getBeatMetrics().playing);
+    if (action === 'profile') onNavigateToProfilRef.current?.();
+    if (action === 'music') {
+      // Keep playback in the actual user gesture (also required by mobile Safari).
+      if (!audioRef.current.getBeatMetrics().playing) audioRef.current.togglePlay();
+      onNavigateToMusicRef.current?.();
+      setLiveStatus(lang === 'fr' ? 'Ouverture de Musique et lecture du Best of Pocaille' : 'Opening Music and playing Best of Pocaille');
     }
   };
-
-  const finishDragOrClick = (e: React.PointerEvent<HTMLButtonElement>) => {
-    const ses = dragSessionRef.current;
-    if (!ses || ses.pointerId !== e.pointerId) return;
-    dragSessionRef.current = null;
-
-    const choreo = choreoRef.current;
-    if (!choreo) return;
-
-    if (ses.moved) {
-      setDragging(false);
-      choreo.onPointerRelease(projRef.current);
-      setLiveStatus(lang === 'fr' ? 'Jérôme relâché' : 'Released Jérôme');
-    } else {
-      const m = audioRef.current.getBeatMetrics();
-      const wasPlaying = m.playing || m.awake > 0.08;
-      choreo.triggerQuickPoke(wasPlaying, () => audioRef.current.togglePlay());
-      setLiveStatus(
-        wasPlaying
-          ? lang === 'fr'
-            ? 'Nouveau pas de danse'
-            : 'Switched dance move'
-          : lang === 'fr'
-            ? 'Musique lancée — Jérôme danse'
-            : 'Music started — Jérôme is dancing'
-      );
-    }
+  const press = (event: React.PointerEvent<HTMLButtonElement>) => {
+    suppressClick.current = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || peek || reduced || projRef.current.isMobile) return;
+    dragRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY, active: false };
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-    const choreo = choreoRef.current;
-    if (!choreo) return;
-    const step = 18;
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      choreo.nudgeByKeyboard(-step, 0, projRef.current);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      choreo.nudgeByKeyboard(step, 0, projRef.current);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      choreo.nudgeByKeyboard(0, -step, projRef.current);
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      choreo.nudgeByKeyboard(0, step, projRef.current);
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const m = audioRef.current.getBeatMetrics();
-      choreo.triggerQuickPoke(m.playing || m.awake > 0.08, () =>
-        audioRef.current.togglePlay()
-      );
+  const move = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current, c = choreoRef.current;
+    if (!drag || !c || drag.id !== event.pointerId) return;
+    if (!drag.active && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 6) {
+      c.startDrag(drag.x, drag.y, projRef.current);
+      drag.active = suppressClick.current = true;
     }
+    if (drag.active) c.drag.move(event.clientX, event.clientY, projRef.current);
   };
-
-  const ariaLabel =
-    lang === 'fr'
-      ? 'Double 3D de Jérôme LeBel. Cliquer pour lancer la musique ou changer de pas, glisser pour déplacer, flèches du clavier pour ajuster.'
-      : 'Jérôme LeBel 3D avatar. Click to play music or switch moves, drag to throw, arrow keys to move.';
+  const release = () => {
+    choreoRef.current?.drag.release();
+    dragRef.current = null;
+  };
+  const canClick = buddyVisible && clickable;
+  const ariaLabel = lang === 'fr'
+    ? peek ? 'Découvrir le profil de Jérôme' : 'Interagir avec Jérôme. Quatre clics sans musique lancent le Best of Pocaille.'
+    : peek ? 'Discover Jérôme’s profile' : 'Interact with Jérôme. Four clicks while silent start Best of Pocaille.';
 
   return (
     <div className="jerome-buddy-layer" data-ready={ready ? 'true' : 'false'}>
@@ -422,32 +479,21 @@ export default function JeromeBuddyOverlay({
 
       <div
         ref={handleGroupRef}
-        className={`jerome-buddy-handle-group ${buddyVisible ? 'is-visible' : ''} ${
-          dragging ? 'is-dragging' : ''
-        }`}
+        className={`jerome-buddy-handle-group ${canClick ? 'is-clickable' : ''}`}
       >
-        <button
-          ref={handleRef}
-          type="button"
-          className={`jerome-buddy-handle ${dragging ? 'dragging' : ''}`}
-          aria-label={ariaLabel}
-          tabIndex={buddyVisible ? 0 : -1}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishDragOrClick}
-          onLostPointerCapture={finishDragOrClick}
-          onKeyDown={handleKeyDown}
-        />
-        <button
-          type="button"
-          tabIndex={buddyVisible ? 0 : -1}
-          className="jerome-buddy-sleep-btn"
-          aria-label={lang === 'fr' ? 'Cacher Jérôme 3D' : 'Hide 3D Jérôme'}
-          title={lang === 'fr' ? 'Envoyer se reposer derrière le coin' : 'Send to rest behind corner'}
-          onClick={() => onSleepChange?.(true)}
-        >
-          ×
-        </button>
+        {canClick && (
+          <button
+            type="button"
+            className="jerome-buddy-handle"
+            aria-label={ariaLabel}
+            onPointerDown={press}
+            onPointerMove={move}
+            onPointerUp={release}
+            onLostPointerCapture={release}
+            onPointerCancel={release}
+            onClick={handleSingleClick}
+          />
+        )}
       </div>
 
       <div className="visually-hidden" aria-live="polite">

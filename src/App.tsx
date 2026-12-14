@@ -27,7 +27,6 @@ import {
   MusicMiniPlayer,
   TopBarAudioMini,
 } from './components/MusicMiniPlayer';
-import { BuddyToggleX } from './components/BuddyToggleX';
 import { useBestOfAudio } from './hooks/useBestOfAudio';
 import { HomeView } from './views/HomeView';
 import { ProjectsListView } from './views/ProjectsListView';
@@ -41,12 +40,12 @@ const ShaderPusherView = lazy(loadShaderPusherView);
 const loadJeromeBuddyOverlay = () => import('./components/JeromeBuddyOverlay');
 const JeromeBuddyOverlay = lazy(loadJeromeBuddyOverlay);
 
-const LANG_STORAGE_KEY = 'jl_portfolio_lang';
 const FX_STORAGE_KEY = 'jl_portfolio_fx';
 const SITE_ORIGIN = 'https://jeromelebel.com';
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/brand/og-cover.jpg`;
 
 interface ParsedLocation {
+  lang: Lang;
   route: RouteId;
   projectId: string | null;
   unknownPath: string | null;
@@ -57,45 +56,51 @@ function parseRouteFromPath(pathname: string, hashRaw = ''): ParsedLocation {
   const lowerPath = cleanPath.toLowerCase();
   const hash = hashRaw.replace(/^#\/?/, '').replace(/\/+$/, '').toLowerCase();
 
-  const segments = lowerPath.split('/').filter(Boolean);
-  const rawSegments = cleanPath.split('/').filter(Boolean);
+  const allSegments = lowerPath.split('/').filter(Boolean);
+  const allRawSegments = cleanPath.split('/').filter(Boolean);
+
+  const isEn = allSegments[0] === 'en';
+  const lang: Lang = isEn ? 'en' : 'fr';
+  const segments = isEn ? allSegments.slice(1) : allSegments;
+  const rawSegments = isEn ? allRawSegments.slice(1) : allRawSegments;
 
   if (segments.length === 0) {
     if (hash) {
-      return parseRouteFromPath(`/${hash}`);
+      const parsedHash = parseRouteFromPath(`/${hash}`);
+      return { ...parsedHash, lang };
     }
-    return { route: 'home', projectId: null, unknownPath: null };
+    return { lang, route: 'home', projectId: null, unknownPath: null };
   }
 
   const head = segments[0];
   const subId = rawSegments.length === 2 ? decodeURIComponent(rawSegments[1]) : null;
 
   if (segments.length === 1) {
-    if (head === 'ravedenuit') return { route: 'ravedenuit', projectId: null, unknownPath: null };
-    if (head === 'pocaille') return { route: 'pocaille', projectId: null, unknownPath: null };
+    if (head === 'ravedenuit') return { lang, route: 'ravedenuit', projectId: null, unknownPath: null };
+    if (head === 'pocaille') return { lang, route: 'pocaille', projectId: null, unknownPath: null };
     if (head === 'motion' || head === 'projets' || head === 'projects' || head === 'scene') {
-      return { route: 'motion', projectId: null, unknownPath: null };
+      return { lang, route: 'motion', projectId: null, unknownPath: null };
     }
-    if (head === 'design') return { route: 'design', projectId: null, unknownPath: null };
+    if (head === 'design') return { lang, route: 'design', projectId: null, unknownPath: null };
     if (head === 'musique' || head === 'music') {
-      return { route: 'musique', projectId: null, unknownPath: null };
+      return { lang, route: 'musique', projectId: null, unknownPath: null };
     }
     if (head === 'outils' || head === 'tools' || head === 'shaderpusher') {
-      return { route: 'outils', projectId: null, unknownPath: null };
+      return { lang, route: 'outils', projectId: null, unknownPath: null };
     }
     if (head === 'profil' || head === 'contact') {
-      return { route: 'profil', projectId: null, unknownPath: null };
+      return { lang, route: 'profil', projectId: null, unknownPath: null };
     }
-    return { route: 'home', projectId: null, unknownPath: cleanPath };
+    return { lang, route: 'home', projectId: null, unknownPath: cleanPath };
   }
 
   if (segments.length === 2 && subId) {
     if (head === 'motion' || head === 'projets' || head === 'projects' || head === 'scene') {
       if (subId === 'praesidium-inis') {
-        return { route: 'outils', projectId: null, unknownPath: null };
+        return { lang, route: 'outils', projectId: null, unknownPath: null };
       }
       const normalizedId = subId === 'demo-vj-2025' ? 'satosphere' : subId;
-      return { route: 'motion', projectId: normalizedId, unknownPath: null };
+      return { lang, route: 'motion', projectId: normalizedId, unknownPath: null };
     }
     if (head === 'design') {
       const normalizedDesignId =
@@ -108,19 +113,19 @@ function parseRouteFromPath(pathname: string, hashRaw = ''): ParsedLocation {
               subId === 'exotic-mother'
             ? 'pocaille-pochettes'
             : subId;
-      return { route: 'design', projectId: normalizedDesignId, unknownPath: null };
+      return { lang, route: 'design', projectId: normalizedDesignId, unknownPath: null };
     }
     if (head === 'musique' || head === 'music') {
-      return { route: 'musique', projectId: subId, unknownPath: null };
+      return { lang, route: 'musique', projectId: subId, unknownPath: null };
     }
   }
 
-  return { route: 'home', projectId: null, unknownPath: cleanPath };
+  return { lang, route: 'home', projectId: null, unknownPath: cleanPath };
 }
 
 function parseRouteFromLocation(): ParsedLocation {
   if (typeof window === 'undefined') {
-    return { route: 'home', projectId: null, unknownPath: null };
+    return { lang: 'fr', route: 'home', projectId: null, unknownPath: null };
   }
   return parseRouteFromPath(window.location.pathname, window.location.hash);
 }
@@ -195,33 +200,13 @@ function findProject(route: RouteId, projectId: string | null): ProjectCaseStudy
 }
 
 function buildUrlWithLang(path: string, targetLang: Lang): string {
-  const trimmed = path.replace(/\/+$/, '');
+  const withoutLang = path.replace(/^\/en(?=\/|$)/i, '') || '/';
+  const trimmed = withoutLang.replace(/\/+$/, '');
   const clean = !trimmed || trimmed === '/' ? '/' : `${trimmed}/`;
-  return targetLang === 'en' ? `${clean}?lang=en` : clean;
-}
-
-function getLangFromQuery(): Lang | null {
-  if (typeof window === 'undefined') return null;
-  const params = new URLSearchParams(window.location.search);
-  const queryLang = params.get('lang');
-  if (queryLang === 'en' || queryLang === 'fr') return queryLang;
-  return null;
-}
-
-function getInitialLang(): Lang {
-  if (typeof window === 'undefined') return 'fr';
-  const queryLang = getLangFromQuery();
-  if (queryLang) {
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, queryLang);
-    } catch {}
-    return queryLang;
+  if (targetLang === 'en') {
+    return clean === '/' ? '/en/' : `/en${clean}`;
   }
-  try {
-    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (saved === 'en' || saved === 'fr') return saved;
-  } catch {}
-  return 'fr';
+  return clean;
 }
 
 function getInitialFx(): boolean {
@@ -243,19 +228,8 @@ function setMetaTag(selector: string, attrName: string, attrValue: string, conte
   el.setAttribute('content', content);
 }
 
-function setCanonicalLink(href: string) {
-  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!link) {
-    link = document.createElement('link');
-    link.rel = 'canonical';
-    document.head.appendChild(link);
-  }
-  link.href = href;
-}
-
 export function App() {
   const [loc, setLoc] = useState<ParsedLocation>(parseRouteFromLocation);
-  const [lang, setLang] = useState<Lang>(getInitialLang);
   const [fxEnabled] = useState<boolean>(getInitialFx);
   const [activeShaderId, setActiveShaderId] = useState<ShaderId>(() =>
     getDefaultShaderForRoute(parseRouteFromLocation().route)
@@ -263,12 +237,52 @@ export function App() {
   const [showcaseBgId, setShowcaseBgId] = useState<ShowcaseShaderId | null>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [hubReturnRoute, setHubReturnRoute] = useState<MainViewId>('home');
-  const [buddyEnabled, setBuddyEnabled] = useState(false);
+  const [buddyActivated, setBuddyActivated] = useState(false);
   const mainRef = useRef<HTMLElement | null>(null);
   const bestOfAudio = useBestOfAudio();
+  const pauseBestOfAudio = bestOfAudio.pause;
 
-  const { route, projectId, unknownPath } = loc;
+  const handleAudibleVideoPlayChange = useCallback(
+    (playing: boolean) => {
+      setIsVideoPlaying(playing);
+      if (playing) {
+        pauseBestOfAudio();
+      }
+    },
+    [pauseBestOfAudio]
+  );
+
+  // Stop background Best Of music whenever any native <video> or <audio> plays unmuted in the DOM
+  useEffect(() => {
+    const onMediaAudio = (e: Event) => {
+      const target = e.target;
+      if (
+        (target instanceof HTMLVideoElement || target instanceof HTMLAudioElement) &&
+        !target.paused &&
+        !target.muted &&
+        target.volume > 0
+      ) {
+        pauseBestOfAudio();
+      }
+    };
+    document.addEventListener('play', onMediaAudio, true);
+    document.addEventListener('volumechange', onMediaAudio, true);
+    return () => {
+      document.removeEventListener('play', onMediaAudio, true);
+      document.removeEventListener('volumechange', onMediaAudio, true);
+    };
+  }, [pauseBestOfAudio]);
+
+  const { lang, route, projectId, unknownPath } = loc;
   const isStandaloneHub = route === 'ravedenuit' || route === 'pocaille';
+
+  useEffect(() => {
+    if (isStandaloneHub || buddyActivated) return;
+    // Keep the initial navigation independent of the Three.js bundle.
+    const delay = route === 'profil' || bestOfAudio.isPlaying ? 0 : 400;
+    const timer = window.setTimeout(() => setBuddyActivated(true), delay);
+    return () => window.clearTimeout(timer);
+  }, [buddyActivated, isStandaloneHub, route, bestOfAudio.isPlaying]);
   const activeShader = SHADERS[activeShaderId];
   const showcaseOverrideShader: OverrideShaderDef | null = showcaseBgId
     ? (() => {
@@ -293,16 +307,6 @@ export function App() {
     [lang]
   );
 
-  // Keep URL query synchronized with active language on initial load when saved as EN
-  useEffect(() => {
-    const queryLang = getLangFromQuery();
-    if (lang === 'en' && queryLang !== 'en') {
-      const nextUrl = buildUrlWithLang(window.location.pathname || '/', 'en');
-      window.history.replaceState(window.history.state, '', nextUrl);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   useEffect(() => {
     const root = document.documentElement;
     const { theme } = activeShader;
@@ -316,7 +320,7 @@ export function App() {
     root.style.setProperty('--text-muted', theme.textMuted);
   }, [activeShader]);
 
-  // Synchronize document title, description, canonical, and Open Graph metadata
+  // Synchronize document title, description, and Open Graph metadata (never mutate <link rel="canonical">)
   useEffect(() => {
     document.documentElement.lang = lang;
 
@@ -326,10 +330,10 @@ export function App() {
 
     const openProject = findProject(route, projectId);
     if (unknownPath) {
-      pageTitle = `${SITE_CONTENT.modalLabels.pageNotFoundTitle[lang]} — Jérôme LeBel`;
+      pageTitle = `${SITE_CONTENT.modalLabels.pageNotFoundTitle[lang]} - Jérôme LeBel`;
       description = SITE_CONTENT.modalLabels.pageNotFoundText[lang];
     } else if (openProject) {
-      pageTitle = `${openProject.title[lang]} — Jérôme LeBel`;
+      pageTitle = `${openProject.title[lang]} - Jérôme LeBel`;
       description = openProject.summary[lang];
       const relImg = openProject.thumbnailImg || openProject.galleryImages?.[0]?.src;
       if (relImg && relImg.startsWith('/')) {
@@ -352,22 +356,28 @@ export function App() {
       if (tab) {
         pageTitle = tab.pageTitle[lang];
       }
-      if (route === 'outils') {
+      if (route === 'motion') {
+        description = SITE_CONTENT.motion.subtitle[lang];
+      } else if (route === 'outils') {
         description = SITE_CONTENT.shaderpusher.intro[lang];
         ogImage = `${SITE_ORIGIN}/assets/projects/shaderpusher/05-resolume-ffgl.jpg`;
       } else if (route === 'profil') {
         description = SITE_CONTENT.profil.bio[lang];
       } else if (route === 'design') {
         description = SITE_CONTENT.design.subtitle[lang];
+        ogImage = `${SITE_ORIGIN}/assets/projects/northsec/04-tshirt-design.jpg`;
       } else if (route === 'musique') {
         description = SITE_CONTENT.musique.subtitle[lang];
+        ogImage = `${SITE_ORIGIN}/assets/brand/pocaille-lac-des-sauces.jpg`;
       }
     }
 
-    const canonicalPath = unknownPath
+    const isMissingProject = Boolean(projectId && !openProject);
+    const isNotFound = Boolean(unknownPath) || isMissingProject;
+    const pagePath = unknownPath
       ? unknownPath
       : getPathForRoute(route, openProject ? openProject.id : null);
-    const canonicalUrl = `${SITE_ORIGIN}${buildUrlWithLang(canonicalPath, lang)}`;
+    const pageUrl = `${SITE_ORIGIN}${buildUrlWithLang(pagePath, lang)}`;
 
     document.title = pageTitle;
     setMetaTag('meta[name="description"]', 'name', 'description', description);
@@ -375,7 +385,19 @@ export function App() {
       'meta[name="robots"]',
       'name',
       'robots',
-      unknownPath ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+      isNotFound ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+    );
+    setMetaTag(
+      'meta[property="og:locale"]',
+      'property',
+      'og:locale',
+      lang === 'en' ? 'en_CA' : 'fr_CA'
+    );
+    setMetaTag(
+      'meta[property="og:locale:alternate"]',
+      'property',
+      'og:locale:alternate',
+      lang === 'en' ? 'fr_CA' : 'en_CA'
     );
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', pageTitle);
     setMetaTag(
@@ -384,30 +406,18 @@ export function App() {
       'og:description',
       description
     );
-    setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMetaTag('meta[property="og:url"]', 'property', 'og:url', pageUrl);
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage);
     setMetaTag('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', ogImage);
     setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', pageTitle);
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
     setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
-    if (unknownPath) {
-      document.querySelector('link[rel="canonical"]')?.remove();
-    } else {
-      setCanonicalLink(canonicalUrl);
-    }
   }, [route, projectId, unknownPath, lang]);
 
   useEffect(() => {
     const handlePopState = () => {
       const next = parseRouteFromLocation();
-      const queryLang = getLangFromQuery();
-      if (queryLang) {
-        setLang(queryLang);
-        try {
-          window.localStorage.setItem(LANG_STORAGE_KEY, queryLang);
-        } catch {}
-      }
       setLoc(next);
       setActiveShaderId(getDefaultShaderForRoute(next.route));
       setIsVideoPlaying(false);
@@ -437,7 +447,7 @@ export function App() {
         window.history.pushState(nextState, '', targetUrl);
       }
       const changingSection = nextRoute !== route || unknownPath !== null;
-      setLoc({ route: nextRoute, projectId: nextProjectId, unknownPath: null });
+      setLoc({ lang, route: nextRoute, projectId: nextProjectId, unknownPath: null });
       setActiveShaderId(getDefaultShaderForRoute(nextRoute));
       setIsVideoPlaying(false);
       if (changingSection) {
@@ -462,8 +472,8 @@ export function App() {
   const hubBackLabel =
     hubReturnRoute === 'profil'
       ? lang === 'fr'
-        ? '← Profil & Contact'
-        : '← Profile & Contact'
+        ? '← Contact'
+        : '← Contact'
       : hubReturnRoute === 'musique'
         ? lang === 'fr'
           ? '← Musique'
@@ -492,7 +502,7 @@ export function App() {
       if (currentFull !== targetUrl) {
         window.history.pushState({ fromList: true }, '', targetUrl);
       }
-      setLoc({ route: sectionRoute, projectId: nextProjectId, unknownPath: null });
+      setLoc({ lang, route: sectionRoute, projectId: nextProjectId, unknownPath: null });
     },
     [lang]
   );
@@ -504,7 +514,7 @@ export function App() {
         lang
       );
       window.history.replaceState(window.history.state, '', targetUrl);
-      setLoc({ route: sectionRoute, projectId: nextProjectId, unknownPath: null });
+      setLoc({ lang, route: sectionRoute, projectId: nextProjectId, unknownPath: null });
     },
     [lang]
   );
@@ -518,7 +528,7 @@ export function App() {
       }
       const listUrl = buildUrlWithLang(getPathForRoute(sectionRoute), lang);
       window.history.pushState(null, '', listUrl);
-      setLoc({ route: sectionRoute, projectId: null, unknownPath: null });
+      setLoc({ lang, route: sectionRoute, projectId: null, unknownPath: null });
     },
     [lang]
   );
@@ -527,23 +537,16 @@ export function App() {
     (sectionRoute: 'motion' | 'design' | 'musique') => {
       const listUrl = buildUrlWithLang(getPathForRoute(sectionRoute), lang);
       window.history.replaceState(null, '', listUrl);
-      setLoc({ route: sectionRoute, projectId: null, unknownPath: null });
+      setLoc({ lang, route: sectionRoute, projectId: null, unknownPath: null });
     },
     [lang]
   );
 
-  const handleToggleLang = () => {
-    const nextLang: Lang = lang === 'fr' ? 'en' : 'fr';
-    setLang(nextLang);
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
-    } catch {}
-    const currentPath = unknownPath
-      ? unknownPath
-      : getPathForRoute(route, projectId);
-    const nextUrl = buildUrlWithLang(currentPath, nextLang);
-    window.history.replaceState(window.history.state, '', nextUrl);
-  };
+  const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
+  const validProject = findProject(route, projectId);
+  const otherLangHref = unknownPath
+    ? buildUrlWithLang('/', otherLang)
+    : buildUrlWithLang(getPathForRoute(route, validProject ? validProject.id : null), otherLang);
 
   return (
     <div className="app-viewport">
@@ -645,14 +648,14 @@ export function App() {
                   en={profilTab.label.en}
                   lang={lang}
                   isCurrent={route === 'profil' && !unknownPath}
-                  className="nav-tab-btn desktop-only-tab"
+                  className="nav-tab-btn desktop-only-tab nav-bookend-btn"
                   onNavigate={() => navigateToRoute('profil')}
                 />
               )}
               <LangNavButton
                 lang={lang}
+                href={otherLangHref}
                 ariaLabel={chrome.langSwitchAria[lang]}
-                onToggle={handleToggleLang}
               />
             </div>
           </div>
@@ -747,7 +750,13 @@ export function App() {
           ) : (
             <>
               {route === 'home' && (
-                <HomeView lang={lang} onVideoPlayChange={setIsVideoPlaying} />
+                <HomeView
+                  lang={lang}
+                  onVideoPlayChange={setIsVideoPlaying}
+                  onVideoSoundPlayChange={(playingWithSound) => {
+                    if (playingWithSound) pauseBestOfAudio();
+                  }}
+                />
               )}
 
               {route === 'motion' && (
@@ -765,7 +774,7 @@ export function App() {
                   onStepProject={(id) => handleStepProject('motion', id)}
                   onCloseProject={() => handleCloseProject('motion')}
                   onClearUnknownProject={() => handleClearUnknownProject('motion')}
-                  onVideoPlayChange={setIsVideoPlaying}
+                  onVideoPlayChange={handleAudibleVideoPlayChange}
                 />
               )}
 
@@ -784,7 +793,7 @@ export function App() {
                   onStepProject={(id) => handleStepProject('design', id)}
                   onCloseProject={() => handleCloseProject('design')}
                   onClearUnknownProject={() => handleClearUnknownProject('design')}
-                  onVideoPlayChange={setIsVideoPlaying}
+                  onVideoPlayChange={handleAudibleVideoPlayChange}
                   onInternalNavigate={navigateByPath}
                 />
               )}
@@ -807,7 +816,7 @@ export function App() {
                   onStepProject={(id) => handleStepProject('musique', id)}
                   onCloseProject={() => handleCloseProject('musique')}
                   onClearUnknownProject={() => handleClearUnknownProject('musique')}
-                  onVideoPlayChange={setIsVideoPlaying}
+                  onVideoPlayChange={handleAudibleVideoPlayChange}
                   onInternalNavigate={navigateByPath}
                 />
               )}
@@ -820,7 +829,7 @@ export function App() {
                     audioPlaying={bestOfAudio.isPlaying}
                     bgOverrideId={showcaseBgId}
                     onToggleBgOverride={setShowcaseBgId}
-                    onVideoPlayChange={setIsVideoPlaying}
+                    onVideoPlayChange={handleAudibleVideoPlayChange}
                   />
                 </Suspense>
               )}
@@ -830,7 +839,7 @@ export function App() {
                   lang={lang}
                   onNavigateHub={(h) => navigateToRoute(h)}
                   buildHref={buildHref}
-                  buddyEnabled={buddyEnabled}
+                  buddyEnabled={true}
                 />
               )}
 
@@ -838,6 +847,7 @@ export function App() {
                 <StandaloneHubView
                   config={RAVE_DE_NUIT_HUB}
                   lang={lang}
+                  buildHref={buildHref}
                   onInternalNavigate={navigateByPath}
                 />
               )}
@@ -846,6 +856,7 @@ export function App() {
                 <StandaloneHubView
                   config={POCAILLE_HUB}
                   lang={lang}
+                  buildHref={buildHref}
                   onInternalNavigate={navigateByPath}
                 />
               )}
@@ -853,26 +864,16 @@ export function App() {
           )}
         </main>
       </div>
-      {!isStandaloneHub && (
-        <BuddyToggleX
-          active={buddyEnabled}
-          isMusicPlaying={bestOfAudio.isPlaying}
-          getAudioMetrics={bestOfAudio.getBeatMetrics}
-          lang={lang}
-          onToggle={() => setBuddyEnabled((prev) => !prev)}
-        />
-      )}
-      {!isStandaloneHub && buddyEnabled && (
+      {!isStandaloneHub && buddyActivated && (
         <Suspense fallback={null}>
           <JeromeBuddyOverlay
             route={route as MainViewId}
             lang={lang}
             activeShader={activeShader}
             audio={bestOfAudio}
-            isSleepingRequested={false}
-            onSleepChange={(sleeping) => {
-              if (sleeping) setBuddyEnabled(false);
-            }}
+            videoPlaying={isVideoPlaying}
+            onNavigateToMusic={() => navigateToRoute('musique')}
+            onNavigateToProfil={() => navigateToRoute('profil')}
           />
         </Suspense>
       )}

@@ -466,7 +466,7 @@ export function ShowcaseShaderPlayer({
           ref={canvasRef}
           className="showcase-canvas"
           style={{ opacity: isBgMode ? 0 : 1 }}
-          aria-label={`ShaderPusher WebGL2 — ${activeShader.name}`}
+          aria-label={`ShaderPusher WebGL2 - ${activeShader.name}`}
         />
         {shaderIncompatible && (
           <div className="showcase-incompatible-overlay" role="status">

@@ -27,6 +27,7 @@ export interface DomPlatform {
   pxLeft: number;
   pxRight: number;
   pxTop: number;
+  element?: HTMLElement;
   /** Nearest enclosing element or console border X for corner peeks / hides */
   leftCornerX: number;
   rightCornerX: number;
@@ -39,8 +40,8 @@ export function computeViewportProjection(
   const safeW = Math.max(320, widthPx);
   const safeH = Math.max(320, heightPx);
   const isMobile = safeW <= 700;
-  // ~190px tall on desktop (~1.70m * 112), ~140px compact on mobile (~1.70m * 82)
-  const pxPerMeter = isMobile ? 82 : 112;
+  const height = isMobile ? clamp(safeW * .245, 80, 110) : clamp(Math.min(safeW * .17, safeH * .255), 160, 260);
+  const pxPerMeter = height / 1.7;
   const worldHeight = safeH / pxPerMeter;
   const worldWidth = safeW / pxPerMeter;
   const fovDeg = 26;
@@ -137,12 +138,21 @@ export function getProfilHomePlatform(proj: ViewportProjection): DomPlatform | n
   }
 
   const clampedFloorPxY = clamp(rawFloorPxY, minVisibleY, maxVisibleY);
-  const pxLeft = stageRect.left + 32;
-  const pxRight = stageRect.right - 32;
-  const centerPxX = stageRect.left + Math.min(stageRect.width * 0.38, 220);
+  const remoteEl =
+    typeof stage.querySelector === 'function'
+      ? stage.querySelector<HTMLElement>('.buddy-remote-panel')
+      : null;
+  const remoteRect = remoteEl ? remoteEl.getBoundingClientRect() : null;
+  const pxLeft =
+    !proj.isMobile && remoteRect && remoteRect.width > 0
+      ? Math.max(stageRect.left + 32, remoteRect.right + 44)
+      : stageRect.left + 32;
+  const pxRight = Math.max(pxLeft + 60, stageRect.right - 32);
+  const centerPxX = (pxLeft + pxRight) * 0.5;
 
   return {
     id: 'profil-home',
+    element: stage,
     kind: 'home-floor',
     centerX: pxToWorldX(centerPxX, proj),
     minX: pxToWorldX(pxLeft, proj),
@@ -168,17 +178,17 @@ export function scanSectionPlatforms(proj: ViewportProjection): DomPlatform[] {
   const mainBottomPx = mainEl ? mainEl.getBoundingClientRect().bottom : shellRect.pxBottom;
   // Require enough vertical headroom so Jérôme's full height stays below .console-topbar
   const minSurfacePxY = Math.max(
-    shellRect.pxTop + (proj.isMobile ? 150 : 198),
-    mainTopPx + 85
+    shellRect.pxTop + proj.pxPerMeter * 1.7,
+    mainTopPx + proj.pxPerMeter * 1.7
   );
 
   // Always include console bottom inner ledge as a guaranteed reliable floor
-  const consoleFloorPxY = mainBottomPx - 8;
+  const consoleFloorPxY = Math.min(mainBottomPx, proj.heightPx) - (proj.isMobile ? 30 : 10);
   platforms.push({
     id: 'console-floor',
     kind: 'console-floor',
     centerX: pxToWorldX(
-      proj.isMobile ? proj.widthPx * 0.72 : Math.max(shellRect.pxLeft + 180, shellRect.pxRight - 440),
+      shellRect.pxRight - proj.pxPerMeter * .53,
       proj
     ),
     minX: shellRect.left + 0.35,
@@ -199,6 +209,7 @@ export function scanSectionPlatforms(proj: ViewportProjection): DomPlatform[] {
       const perchPxX = r.right - Math.min(72, r.width * 0.14);
       platforms.push({
         id: 'music-mini-player',
+        element: miniPlayer,
         kind: 'mini-player',
         centerX: pxToWorldX(perchPxX, proj),
         minX: pxToWorldX(r.right - r.width * 0.36, proj),
@@ -216,8 +227,9 @@ export function scanSectionPlatforms(proj: ViewportProjection): DomPlatform[] {
   // Non-blocking outer corners of visible cards & video frames
   const selectors = [
     '.home-video-stage',
-    '.showcase-player-card',
-    '.ai-tool-card',
+    '.sp-album-stage',
+    '.tool-project-card',
+    '.showcase-player',
     '.project-row-btn',
     '.profil-contact-strip',
     '.other-project-card',
@@ -226,6 +238,7 @@ export function scanSectionPlatforms(proj: ViewportProjection): DomPlatform[] {
   let cardIdx = 0;
 
   for (const el of candidates) {
+    const index = cardIdx++;
     const r = el.getBoundingClientRect();
     // Need full character headroom above card top
     if (r.width < 180 || r.top < minSurfacePxY || r.top > mainBottomPx - 36) {
@@ -238,7 +251,8 @@ export function scanSectionPlatforms(proj: ViewportProjection): DomPlatform[] {
 
     const standCenter = (standLeft + standRight) * 0.5;
     platforms.push({
-      id: `card-${cardIdx++}`,
+      id: 'card-' + (el.dataset.projectId ?? el.getAttribute('href') ?? index),
+      element: el,
       kind: 'card-corner',
       centerX: pxToWorldX(standCenter, proj),
       minX: pxToWorldX(standLeft, proj),
@@ -250,10 +264,31 @@ export function scanSectionPlatforms(proj: ViewportProjection): DomPlatform[] {
       leftCornerX: pxToWorldX(r.left, proj),
       rightCornerX: pxToWorldX(r.right, proj),
     });
-    if (cardIdx >= 8) break;
+    if (platforms.length >= 12) break;
   }
 
   return platforms;
+}
+
+// Measure the glyph lines, not the full-width row boxes. Only use this at a
+// route/ledge decision, never in the per-frame follow or drag solver.
+export function canStandHere(proj: ViewportProjection, x: number, y: number, height = 1.7) {
+  if (!document.createRange) return true;
+  const cx = worldToPxX(x, proj), bottom = worldToPxY(y, proj) - 2;
+  const top = bottom - height * proj.pxPerMeter;
+  const halfWidth = Math.max(22, .32 * proj.pxPerMeter);
+  const blocked = (r: DOMRect) => r.width > 0 && r.height > 0 && r.top < bottom && r.bottom > top &&
+    r.left < cx + halfWidth && r.right > cx - halfWidth;
+  const range = document.createRange();
+  for (const el of document.querySelectorAll<HTMLElement>(
+    '.console-main :is(.locked-block-live, .row-year, .tool-project-copy, .section-title, button, input)'
+  )) {
+    if (!blocked(el.getBoundingClientRect())) continue;
+    if (el.matches('button, input, .row-year')) return false;
+    range.selectNodeContents(el);
+    if (Array.from(range.getClientRects()).some(blocked)) return false;
+  }
+  return true;
 }
 
 /**
@@ -284,6 +319,16 @@ export class CornerDepthOccluder {
     const h = Math.max(0.5, r.top - r.bottom);
     this.mesh.position.set((r.left + r.right) * 0.5, (r.top + r.bottom) * 0.5, zPlane);
     this.mesh.scale.set(w, h, 1);
+  }
+
+  // Depth-mask the entire lower body, including toe/coat protrusions, below
+  // the actual DOM ledge. Its upper edge is projected at the same pixel Y.
+  maskBelow(y: number, proj: ViewportProjection) {
+    const z = .75;
+    const scale = 1 - z / proj.cameraZ;
+    this.mesh.visible = true;
+    this.mesh.position.set(0, y * scale - proj.worldHeight / 2, z);
+    this.mesh.scale.set(proj.worldWidth * 1.2, proj.worldHeight, 1);
   }
 
   dispose(): void {

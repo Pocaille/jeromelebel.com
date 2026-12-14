@@ -39,6 +39,7 @@ export const ZERO_AUDIO_METRICS: AudioBeatMetrics = {
   beatInBar: 1,
   barIndex: 0,
   activeCue: null,
+  buildup: 0,
   cueImpulse: 0,
   cueMoveHint: null,
 };
